@@ -547,7 +547,7 @@
     .train-calendar-wrap .train-calendar-table td{padding:7px 8px;display:flex;align-items:center;white-space:normal;overflow-wrap:anywhere}
     .train-calendar-table td:nth-child(2){grid-column:2/4;justify-content:flex-end;color:var(--ash-dim)}
     .train-calendar-table .calendar-player{grid-column:1/3}
-    .train-calendar-table .calendar-player::before{content:'Машинист';flex:0 0 78px;color:var(--gold);font-size:12px}
+    .train-calendar-table .calendar-player::before{content:var(--driver,'Машинист');flex:0 0 78px;color:var(--gold);font-size:12px}
     .train-calendar-table td.calendar-player:nth-child(5)::before{content:'VIP'}
   }
   /* GoldenDRAGON — руководство */
@@ -833,6 +833,59 @@
 }
 </style>
 
+<style>
+.lang-picker{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;height:38px;border:1px solid #76542b;background:#191109;color:#f4c86a;font:bold 13px Arial,sans-serif;letter-spacing:.5px;border-radius:4px;flex:none}
+.lang-picker::after{content:"";width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;margin:-3px 1px 0 2px}
+.lang-picker:focus-within,.lang-picker:hover{outline:1px solid var(--gold)}
+.lang-picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.nav-inner{gap:12px}
+.nav-links{margin-left:auto}
+.nav-links a{padding-inline:8px}
+@media(min-width:901px){.lang-picker{order:3}}
+@media(min-width:901px) and (max-width:1100px){
+ .nav-inner{width:97%;gap:6px}.nav-links{gap:1px;font-size:15px}.nav-links a{padding-inline:4px}
+ .nav-brand .server-tag{display:none}.nav-brand{font-size:14px}
+}
+@media(max-width:900px){
+ .lang-picker{margin-left:auto}.nav-toggle{height:38px}
+ .nav-links{max-height:calc(100dvh - 62px);overflow:auto;flex-wrap:nowrap}
+ .train-calendar-table .calendar-player::before{flex-basis:88px}
+}
+@media(max-width:420px){
+ .nav-inner{gap:6px}.lang-picker{padding:0 7px;gap:4px}
+ .nav-brand{font-size:12px;gap:4px}.nav-logo{width:32px;height:32px}
+ .nav-toggle{padding-inline:7px}
+}
+@media(max-width:350px){.lang-picker svg{display:none}.nav-brand{font-size:11px}}
+/* Keep the translated lettering aligned with both center-cropped covers. */
+.hero{container-type:size}
+.cover-copy{display:none}
+html:not(:lang(ru)) .cover-copy{
+  --unit:max(1cqh,.5628cqw);
+  position:absolute;display:block;inset:0;z-index:2;pointer-events:none
+}
+.cover-copy span{
+  display:grid;place-items:center;position:absolute;left:50%;transform:translate(-50%,-50%);
+  background:linear-gradient(90deg,transparent,#0d0b0afc 7%,#0d0b0a 20% 80%,#0d0b0afc 93%,transparent);
+  text-align:center;font:normal min(calc(var(--unit)*2.75),3.9cqw)/1 Georgia,serif;
+  color:#ffebc5;letter-spacing:.15em;white-space:nowrap;text-shadow:0 0 7px #e59d4144;
+  width:calc(52 * var(--unit));height:calc(4.4 * var(--unit));top:calc(50% + 13.85 * var(--unit))
+}
+.cover-copy span+span{
+  top:calc(50% + 19.32 * var(--unit));width:calc(62 * var(--unit));height:calc(4.05 * var(--unit));
+  color:#efb760;font-size:min(calc(2.12 * var(--unit)),3.2cqw);letter-spacing:.13em
+}
+@media(max-width:900px){
+  html:not(:lang(ru)) .cover-copy{--unit:max(1cqh,1.5cqw)}
+  .cover-copy span{top:calc(50% + 13.55 * var(--unit));width:calc(31 * var(--unit));height:calc(2.94 * var(--unit));font-size:min(calc(1.8 * var(--unit)),3.2cqw);letter-spacing:.09em}
+  .cover-copy span+span{top:calc(50% + 17.14 * var(--unit));width:calc(39 * var(--unit));height:calc(3.3 * var(--unit));font-size:min(calc(1.43 * var(--unit)),2.8cqw)}
+}
+@media(max-width:900px) and (orientation:landscape){
+  html:not(:lang(ru)) .hero{background-position:50% 60%}
+  .cover-copy span{top:calc(60% + 3.55 * var(--unit))}
+  .cover-copy span+span{top:calc(60% + 7.14 * var(--unit))}
+}
+</style>
 </head>
 <body>
 <nav>
@@ -841,6 +894,16 @@
 <img alt="" class="nav-logo" src="data:image/png;base64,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"/>
 <span class="clan-title">GoldenDRAGON</span> <span class="server-tag" style="color:var(--ash-dim); font-weight:400; font-family:'Cormorant Garamond',serif; font-size:15px;">· 104</span>
 </span>
+<label class="lang-picker">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+<span aria-hidden="true" id="lang-code">RU</span>
+<select id="site-language" aria-label="Язык">
+<option value="ru" lang="ru">Русский</option>
+<option value="en" lang="en">English</option>
+<option value="es" lang="es">Español</option>
+<option value="tr" lang="tr">Türkçe</option>
+</select>
+</label>
 <button aria-controls="site-menu" aria-expanded="false" class="nav-toggle" type="button">Меню</button>
 <div class="nav-links" id="site-menu">
 <a href="#vs-week">VS</a>
@@ -853,6 +916,7 @@
 </div>
 </nav>
 <header class="hero">
+<div class="cover-copy"><span>[DraG] · SERVER 104</span><span>ВМЕСТЕ МЫ СИЛЬНЕЕ</span></div>
 <div aria-hidden="true" class="hero-frame"></div>
 <div aria-hidden="true" class="mobile-title-bright">
 <div class="m-title">GOLDEN DRAGON</div>
@@ -1235,10 +1299,17 @@
     for (const {row, date} of rows) row.hidden = date < start;
     const first = rows.find(item => !item.row.hidden);
     wrap.hidden = !first;
+    const messages = {
+      ru: ['прочерк означает, что данных нет', 'Новых назначений пока нет'],
+      en: ['a dash means no data', 'No new assignments yet'],
+      es: ['un guion indica que no hay datos', 'Todavía no hay turnos nuevos'],
+      tr: ['çizgi veri olmadığını gösterir', 'Henüz yeni görev yok']
+    }[document.documentElement.lang];
     summary.textContent = first
-      ? first.label + ' — ' + rows[rows.length - 1].label + ' · прочерк означает, что данных нет'
-      : 'Новых назначений пока нет';
+      ? first.label + ' — ' + rows[rows.length - 1].label + ' · ' + messages[0]
+      : messages[1];
   }
+  document.addEventListener('dragon-language', () => { lastStart = null; refresh(); });
   refresh();
   setInterval(refresh, 60000);
   document.addEventListener('visibilitychange', refresh);
@@ -1666,5 +1737,2657 @@
   }));
 })();
 </script>
+<script>
+(() => {
+  const dictionary = {
+  "GoldenDRAGON – Альянс, сервер 104": [
+    "GoldenDRAGON – Alliance, Server 104",
+    "GoldenDRAGON – Alianza, servidor 104",
+    "GoldenDRAGON – İttifak, sunucu 104"
+  ],
+  "Меню": [
+    "Menu",
+    "Menú",
+    "Menü"
+  ],
+  "Руководство": [
+    "Leadership",
+    "Líderes",
+    "Yönetim"
+  ],
+  "Поезд": [
+    "Train",
+    "Tren",
+    "Tren"
+  ],
+  "Правила": [
+    "Rules",
+    "Reglas",
+    "Kurallar"
+  ],
+  "Тактика": [
+    "Tactics",
+    "Tácticas",
+    "Taktikler"
+  ],
+  "Season 1": [
+    "Season 1",
+    "Temporada 1",
+    "1. Sezon"
+  ],
+  "Новости": [
+    "News",
+    "Noticias",
+    "Haberler"
+  ],
+  "ВМЕСТЕ МЫ СИЛЬНЕЕ": [
+    "STRONGER TOGETHER",
+    "JUNTOS SOMOS MÁS FUERTES",
+    "BİRLİKTE DAHA GÜÇLÜYÜZ"
+  ],
+  "АЛЬЯНС • 104 СЕРВЕР": [
+    "ALLIANCE • SERVER 104",
+    "ALIANZA • SERVIDOR 104",
+    "İTTİFAK • SUNUCU 104"
+  ],
+  "[DraG] ОДНА КОМАНДА · ОДНА ЦЕЛЬ": [
+    "[DraG] ONE TEAM · ONE GOAL",
+    "[DraG] UN EQUIPO · UNA META",
+    "[DraG] TEK TAKIM · TEK HEDEF"
+  ],
+  "Вместе мы сильнее. Одна команда, одна цель, одна победа – а по пути ещё и мемы.": [
+    "Stronger together. One team, one goal, one victory — and a few memes along the way.",
+    "Juntos somos más fuertes. Un equipo, una meta, una victoria y unos cuantos memes por el camino.",
+    "Birlikte daha güçlüyüz. Tek takım, tek hedef, tek zafer ve yol boyunca bolca mizah."
+  ],
+  "О нас": [
+    "About us",
+    "Quiénes somos",
+    "Hakkımızda"
+  ],
+  "Штаб альянса, где правила понятны, поезд расписан, а мемы считаются стратегическим ресурсом.": [
+    "Alliance HQ, where the rules are clear, trains run on schedule and memes are a strategic resource.",
+    "La sede de la alianza, donde las reglas están claras, el tren tiene horario y los memes son un recurso estratégico.",
+    "Kuralların net, tren saatlerinin belli, mizahın stratejik kaynak olduğu ittifak merkezi."
+  ],
+  "Торгуем": [
+    "We trade in",
+    "Repartimos",
+    "Bizim işimiz"
+  ],
+  ", собираем трофеи, проводим независимую экспертизу чувства юмора. Вход – с улыбкой и фото-доказательствами.": [
+    ", collect trophies and independently assess your sense of humor. Bring a smile and photographic evidence.",
+    ", coleccionamos trofeos y evaluamos tu sentido del humor con total imparcialidad. Entra con una sonrisa y pruebas fotográficas.",
+    ". Kupa toplar, mizah anlayışını tarafsızca değerlendiririz. Giriş için bir gülümseme ve fotoğraflı kanıt şart."
+  ],
+  "хорошим настроением": [
+    "good vibes",
+    "buen rollo",
+    "neşe dağıtmak"
+  ],
+  "Любим поболтать,": [
+    "We love to chat,",
+    "Nos encanta charlar,",
+    "Sohbet etmeyi,"
+  ],
+  "и создавать мемы быстрее, чем доходим до раскопок.": [
+    "and make memes faster than we get to dig sites.",
+    "y crear memes más rápido de lo que llegamos a las excavaciones.",
+    "ve kazı alanına varmadan espri üretmeyi seviyoruz."
+  ],
+  "пожечь врагов": [
+    "set enemies ablaze",
+    "prender fuego al enemigo",
+    "düşmanları ateşe vermeyi"
+  ],
+  "Оглавление": [
+    "Contents",
+    "Índice",
+    "İçindekiler"
+  ],
+  "С чего начать знакомство с альянсом": [
+    "Getting to know the alliance",
+    "Conoce la alianza",
+    "İttifakı tanıyın"
+  ],
+  "Главное": [
+    "Highlights",
+    "Destacado",
+    "Öne çıkanlar"
+  ],
+  "Главные события альянса, объявления и свежие изменения – всё, что стоит знать прямо сейчас.": [
+    "Alliance events, announcements and recent changes at a glance.",
+    "Eventos, avisos y novedades de la alianza de un vistazo.",
+    "İttifak etkinlikleri, duyurular ve son değişiklikler."
+  ],
+  "Что делать каждый день VS-события – от воскресенья до пятницы, по порядку.": [
+    "Daily VS tasks in order, from Sunday to Friday.",
+    "Tareas diarias de VS en orden, de domingo a viernes.",
+    "Pazardan cumaya sırayla günlük VS görevleri."
+  ],
+  "Команда": [
+    "Team",
+    "Equipo",
+    "Ekip"
+  ],
+  "Кто отвечает за альянс и его развитие.": [
+    "Who leads the alliance and helps it grow.",
+    "Quién dirige la alianza e impulsa su crecimiento.",
+    "İttifakı yöneten ve geliştiren ekip."
+  ],
+  "Расписание поезда": [
+    "Train schedule",
+    "Horario del tren",
+    "Tren takvimi"
+  ],
+  "Кто садится в состав по дням недели – мест всего 20, даже если билет на руках.": [
+    "Daily passenger lists. Only 20 seats, even with a ticket.",
+    "Listas diarias de pasajeros. Solo hay 20 plazas, aunque tengas billete.",
+    "Günlük yolcu listeleri. Biletiniz olsa bile sadece 20 koltuk var."
+  ],
+  "Правила сервера, городов и взаимодействия между альянсами.": [
+    "Server rules, city control and relations between alliances.",
+    "Reglas del servidor, control de ciudades y relaciones entre alianzas.",
+    "Sunucu, şehir yönetimi ve ittifaklar arası ilişkiler için kurallar."
+  ],
+  "Все гайды альянса: строительство, снаряжение, исследования, солдаты и герои.": [
+    "Alliance guides to construction, gear, research, troops and heroes.",
+    "Guías de construcción, equipo, investigación, tropas y héroes.",
+    "İnşaat, ekipman, araştırma, asker ve kahraman rehberleri."
+  ],
+  "Вирус, сопротивление, сезонные здания, захват городов и заражённая земля.": [
+    "Virus resistance, seasonal buildings, city capture and infected land.",
+    "Virus, resistencia, edificios de temporada, conquista y terreno infectado.",
+    "Virüs, direnç, sezon binaları, şehir ele geçirme ve enfekte arazi."
+  ],
+  "Глава альянса": [
+    "Alliance leader",
+    "Líder de la alianza",
+    "İttifak lideri"
+  ],
+  "Дворецкий": [
+    "Steward",
+    "Mayordomo",
+    "Kâhya"
+  ],
+  "Богиня": [
+    "Goddess",
+    "Diosa",
+    "Tanrıça"
+  ],
+  "Рекрутер": [
+    "Recruiter",
+    "Reclutador",
+    "Üye sorumlusu"
+  ],
+  "Полководец": [
+    "Commander",
+    "Comandante",
+    "Komutan"
+  ],
+  "Раздел 01": [
+    "Section 01",
+    "Sección 01",
+    "Bölüm 01"
+  ],
+  "Общий план на всю неделю события VS. Порядок принципиален – не переучиваем солдат раньше пятницы и не снимаем галочки со строений раньше вторника.": [
+    "Weekly VS plan. Timing matters. Wait until Friday to promote troops and until Tuesday to claim completed buildings.",
+    "Plan semanal de VS. Respeta el orden. Espera al viernes para ascender tropas y al martes para recoger los edificios terminados.",
+    "Haftalık VS planı. Sıra önemli. Askerleri cuma gününden önce terfi ettirmeyin. Binalardaki onay işaretlerini salıdan önce kaldırmayın."
+  ],
+  "Время готовности к миссии": [
+    "Mission readiness",
+    "Preparación de misiones",
+    "Göreve hazırlık"
+  ],
+  "Рекомендуемое время выполнения заданий · МСК": [
+    "Recommended task times · Moscow time",
+    "Horario recomendado · Hora de Moscú",
+    "Önerilen görev saatleri · Moskova saati"
+  ],
+  "Нажмите на день, чтобы развернуть подробности.": [
+    "Tap a day for details.",
+    "Toca un día para ver los detalles.",
+    "Ayrıntılar için bir güne dokunun."
+  ],
+  "Воскресенье": [
+    "Sunday",
+    "Domingo",
+    "Pazar"
+  ],
+  "Копим радар.": [
+    "Save up radar missions.",
+    "Acumula misiones de radar.",
+    "Radar görevlerini biriktirin."
+  ],
+  "Вечером отправляем отряды на сбор ресурсов так, чтобы они вернулись не раньше 5:00 мск.": [
+    "Send squads out to gather in the evening so they return no earlier than 05:00 Moscow time.",
+    "Envía escuadrones a recolectar por la noche para que vuelvan a partir de las 05:00 de Moscú.",
+    "Akşam birlikleri kaynak toplamaya gönderin. Moskova saatiyle 05.00’ten önce dönmesinler."
+  ],
+  "Строим, но галочки со строений не снимаем до вторника.": [
+    "Build, but leave the completion check marks until Tuesday.",
+    "Construye, pero deja las marcas de finalización hasta el martes.",
+    "İnşa edin ama salıya kadar onay işaretlerine dokunmayın."
+  ],
+  "Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (в пятницу улучшаем по порядку Р3 → Р4 → Р5 → Р6 → Р7, а не с Р3 сразу на Р7 – для этого нужны казармы разного уровня).": [
+    "Train lower-tier troops and wait until Friday to promote them one tier at a time, R3 → R4 → R5 → R6 → R7. Never jump from R3 to R7. You need barracks at different levels.",
+    "Entrena tropas de rango bajo y espera al viernes para ascenderlas paso a paso, R3 → R4 → R5 → R6 → R7. No saltes de R3 a R7. Necesitas cuarteles de distintos niveles.",
+    "Düşük rütbeli asker yetiştirin. Cuma günü R3 → R4 → R5 → R6 → R7 sırasıyla terfi ettirin. R3’ten R7’ye atlamayın. Bunun için farklı seviyelerde kışlalar gerekir."
+  ],
+  "Понедельник": [
+    "Monday",
+    "Lunes",
+    "Pazartesi"
+  ],
+  "Собираем радар.": [
+    "Claim radar rewards.",
+    "Recoge las recompensas del radar.",
+    "Radar ödüllerini alın."
+  ],
+  "Весь день собираем ресурсы на плитках.": [
+    "Gather resources on tiles all day.",
+    "Recolecta recursos en las casillas todo el día.",
+    "Gün boyunca kaynak noktalarında toplama yapın."
+  ],
+  "Улучшаем самолёт.": [
+    "Upgrade the aircraft.",
+    "Mejora el avión.",
+    "Uçağı geliştirin."
+  ],
+  "Опыт не тратим, но если не хватает до 9 сундуков – можно влить.": [
+    "Save XP unless you need it to reach all 9 chests.",
+    "Guarda la EXP salvo que la necesites para conseguir los 9 cofres.",
+    "9 sandığa ulaşmak için gerekmedikçe deneyim puanı harcamayın."
+  ],
+  "Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (порядок обучения – Р3 → Р4 → Р5 → Р6 → Р7).": [
+    "Train lower-tier troops. Wait until Friday to promote them in order, R3 → R4 → R5 → R6 → R7.",
+    "Entrena tropas de rango bajo. El viernes asciéndelas en orden, R3 → R4 → R5 → R6 → R7.",
+    "Düşük rütbeli asker yetiştirin. Cuma günü R3 → R4 → R5 → R6 → R7 sırasıyla terfi ettirin."
+  ],
+  "Вторник": [
+    "Tuesday",
+    "Martes",
+    "Salı"
+  ],
+  "Отправляем золотые спецоперации и грузовики.": [
+    "Dispatch gold special ops and trucks.",
+    "Envía operaciones especiales y camiones dorados.",
+    "Altın özel operasyonları ve kamyonları gönderin."
+  ],
+  "Снимаем галочки с построек.": [
+    "Tap the check marks on completed buildings.",
+    "Pulsa las marcas de los edificios terminados.",
+    "Tamamlanan binaların onay işaretlerine dokunun."
+  ],
+  "Ускоряем постройки.": [
+    "Speed up construction.",
+    "Acelera la construcción.",
+    "İnşaatı hızlandırın."
+  ],
+  "Нанимаем выживших.": [
+    "Recruit survivors.",
+    "Recluta supervivientes.",
+    "Hayatta kalanları işe alın."
+  ],
+  "Среда": [
+    "Wednesday",
+    "Miércoles",
+    "Çarşamba"
+  ],
+  "Исследования – в приоритете вкладка VS.": [
+    "Prioritize the VS research tab.",
+    "Prioriza la pestaña VS de investigación.",
+    "Araştırmada VS sekmesine öncelik verin."
+  ],
+  "Открываем сундуки с компонентами самолёта.": [
+    "Open aircraft component chests.",
+    "Abre cofres de componentes del avión.",
+    "Uçak parçası sandıklarını açın."
+  ],
+  "Строим, но галочки со строений не снимаем.": [
+    "Build but leave the check marks untouched.",
+    "Construye sin tocar las marcas de finalización.",
+    "İnşa edin ama onay işaretlerine dokunmayın."
+  ],
+  "Четверг": [
+    "Thursday",
+    "Jueves",
+    "Perşembe"
+  ],
+  "Нанимаем героев.": [
+    "Recruit heroes.",
+    "Recluta héroes.",
+    "Kahraman alın."
+  ],
+  "Прокачиваем навыки героев (только 1-го отряда).": [
+    "Upgrade hero skills in squad 1 only.",
+    "Mejora las habilidades de los héroes solo del primer escuadrón.",
+    "Yalnızca ilk birlikteki kahramanların becerilerini geliştirin."
+  ],
+  "Повышаем уровень героев.": [
+    "Level up heroes.",
+    "Sube de nivel a los héroes.",
+    "Kahramanların seviyesini yükseltin."
+  ],
+  "Пятница": [
+    "Friday",
+    "Viernes",
+    "Cuma"
+  ],
+  "Обучаем солдат, которых рожали всю неделю, строго по порядку: Р3 → Р4 → Р5 → Р6 → Р7 – не перескакиваем с Р3 сразу на Р7, для этого нужны казармы разного уровня.": [
+    "Promote the troops trained this week in order, R3 → R4 → R5 → R6 → R7. Use barracks of different levels and never skip straight from R3 to R7.",
+    "Asciende las tropas de la semana en orden, R3 → R4 → R5 → R6 → R7. Usa cuarteles de distintos niveles sin saltar de R3 a R7.",
+    "Hafta boyunca yetiştirdiğiniz askerleri R3 → R4 → R5 → R6 → R7 sırasıyla terfi ettirin. Farklı seviyelerde kışlalar kullanın, R3’ten R7’ye atlamayın."
+  ],
+  "Если вы закрыли все 9 сундуков и альянс побеждает - откладывайте ресурсы на следующую неделю.": [
+    "If you have all 9 chests and the alliance is winning, save resources for next week.",
+    "Si ya tienes los 9 cofres y la alianza va ganando, guarda recursos para la semana que viene.",
+    "9 sandığı aldıysanız ve ittifak öndeyse kaynakları gelecek haftaya saklayın."
+  ],
+  "↑ Наверх, к оглавлению": [
+    "↑ Back to contents",
+    "↑ Volver al índice",
+    "↑ İçindekilere dön"
+  ],
+  "Раздел 02": [
+    "Section 02",
+    "Sección 02",
+    "Bölüm 02"
+  ],
+  "В будни состав закреплён за своим днём: по 19 участников на каждый рейс. В субботу и воскресенье состав выбирается случайно из активных участников. Очередь VIP идёт без остановок и продолжается также в выходные; машинист на выходные назначается отдельно по заслугам.": [
+    "Each weekday has a fixed roster of 19 passengers. On weekends passengers are drawn randomly from active members. The VIP queue runs every day. Weekend drivers are chosen separately on merit.",
+    "Cada día laborable tiene una lista fija de 19 pasajeros. Los fines de semana se eligen al azar entre los miembros activos. El turno VIP sigue todos los días. El maquinista del fin de semana se elige por méritos.",
+    "Hafta içi her günün 19 kişilik sabit listesi var. Hafta sonu yolcular aktif üyeler arasından rastgele seçilir. VIP sırası her gün devam eder. Hafta sonu makinisti katkısına göre ayrıca seçilir."
+  ],
+  "19 человек": [
+    "19 passengers",
+    "19 pasajeros",
+    "19 yolcu"
+  ],
+  "Суббота · Воскресенье": [
+    "Saturday · Sunday",
+    "Sábado · Domingo",
+    "Cumartesi · Pazar"
+  ],
+  "20 мест · свободный состав": [
+    "20 seats · Open roster",
+    "20 plazas · Lista abierta",
+    "20 koltuk · Serbest liste"
+  ],
+  "Фиксированного списка участников нет. VIP-очередь продолжается по календарю, а машинист определяется отдельно.": [
+    "No fixed roster. VIP turns follow the calendar. The driver is chosen separately.",
+    "Sin lista fija. Los turnos VIP siguen el calendario. El maquinista se elige por separado.",
+    "Sabit liste yok. VIP sırası takvime göre devam eder. Makinist ayrıca seçilir."
+  ],
+  "Календарь машинистов и VIP": [
+    "Driver and VIP calendar",
+    "Calendario de maquinistas y VIP",
+    "Makinist ve VIP takvimi"
+  ],
+  "Дата": [
+    "Date",
+    "Fecha",
+    "Tarih"
+  ],
+  "День недели": [
+    "Day",
+    "Día",
+    "Gün"
+  ],
+  "Машинист": [
+    "Driver",
+    "Maquinista",
+    "Makinist"
+  ],
+  "Ранг": [
+    "Rank",
+    "Rango",
+    "Rütbe"
+  ],
+  "р4": [
+    "R4",
+    "R4",
+    "R4"
+  ],
+  "р5": [
+    "R5",
+    "R5",
+    "R5"
+  ],
+  "р3": [
+    "R3",
+    "R3",
+    "R3"
+  ],
+  "Суббота": [
+    "Saturday",
+    "Sábado",
+    "Cumartesi"
+  ],
+  "р2": [
+    "R2",
+    "R2",
+    "R2"
+  ],
+  "р1": [
+    "R1",
+    "R1",
+    "R1"
+  ],
+  "Раздел 03": [
+    "Section 03",
+    "Sección 03",
+    "Bölüm 03"
+  ],
+  "Свод правил альянсов на сервере. Раздел можно развернуть полностью, когда нужно ознакомиться с условиями.": [
+    "Server rules for alliances. Expand to read the full terms.",
+    "Reglas del servidor para las alianzas. Despliega para leerlas completas.",
+    "İttifaklar için sunucu kuralları. Tamamını okumak için açın."
+  ],
+  "Открыть свод правил": [
+    "View rules",
+    "Ver reglas",
+    "Kuralları göster"
+  ],
+  "11 правил · нажмите, чтобы развернуть": [
+    "11 rules · Tap to expand",
+    "11 reglas · Toca para abrir",
+    "11 kural · Açmak için dokunun"
+  ],
+  "Атака на базы во время атаки на города запрещена": [
+    "No base attacks during city battles",
+    "Prohibido atacar bases durante las batallas por ciudades",
+    "Şehir savaşında üs saldırısı yasaktır"
+  ],
+  "Наказание: если атака, со стороны захватчика, атака прекращается, город остается у альянса защитника. Если атака от альянса защитника, город отдается без боя. Фактом нарушения будет отчет о нападении.": [
+    "If the attacking side breaks this rule, the attack stops and the defenders keep the city. If the defenders break it, they surrender the city without a fight. An attack report is proof.",
+    "Si infringe la regla el atacante, se detiene el ataque y el defensor conserva la ciudad. Si la infringe el defensor, entrega la ciudad sin luchar. El informe del ataque sirve de prueba.",
+    "Saldıran taraf ihlal ederse saldırı durur, şehir savunanda kalır. Savunan ihlal ederse şehri savaşmadan teslim eder. Saldırı raporu kanıttır."
+  ],
+  "Города 6 уровня": [
+    "Level 6 cities",
+    "Ciudades de nivel 6",
+    "6. seviye şehirler"
+  ],
+  "Города 6 уровня принадлежат топ-3 альянсам с возможностью их передачи между друг другом по договоренности каждую неделю.": [
+    "The top 3 alliances hold level 6 cities and may swap them weekly by agreement.",
+    "Las ciudades de nivel 6 pertenecen a las 3 mejores alianzas, que pueden intercambiarlas semanalmente de común acuerdo.",
+    "6. seviye şehirler ilk 3 ittifaka aittir. Aralarında anlaşarak her hafta şehirleri devredebilirler."
+  ],
+  "Лимит городов": [
+    "City limit",
+    "Límite de ciudades",
+    "Şehir sınırı"
+  ],
+  "Каждый альянс может иметь во владении не больше 4 городов. Альянс с 3мя городами нападению не подлежит.": [
+    "Each alliance may hold up to 4 cities. An alliance with 3 cities cannot be attacked.",
+    "Cada alianza puede tener hasta 4 ciudades. No se puede atacar a una alianza con 3 ciudades.",
+    "Bir ittifak en fazla 4 şehre sahip olabilir. 3 şehri olan ittifaka saldırılamaz."
+  ],
+  "всего на карте 90 городов. 6ур.-3 шт.; 5 ур.-4 шт.; 4 ур.-7 шт.; 3ур.-13 шт.; 2 ур.-23 шт.; 1 ур. -40 шт. 90 городов на 20 альянсов это каждому 4 города, остаток 10 городов для ниже топ-20.": [
+    "The map has 90 cities. Levels 6 to 1 have 3, 4, 7, 13, 23 and 40 cities respectively. With 4 cities each for the top 20 alliances, 10 remain for the rest.",
+    "El mapa tiene 90 ciudades. Del nivel 6 al 1 hay 3, 4, 7, 13, 23 y 40 ciudades respectivamente. Si las 20 primeras alianzas tienen 4 cada una, quedan 10 para las demás.",
+    "Haritada 90 şehir var. 6. seviyeden 1. seviyeye sırasıyla 3, 4, 7, 13, 23 ve 40 şehir bulunuyor. İlk 20 ittifaka dörder şehir ayrıldığında diğerlerine 10 şehir kalır."
+  ],
+  "Для справки, не входит в правила:": [
+    "For reference only, outside the rules:",
+    "Solo como referencia, fuera del reglamento:",
+    "Yalnızca bilgi amaçlıdır, kural değildir:"
+  ],
+  "Города без хозяина": [
+    "Unclaimed cities",
+    "Ciudades sin dueño",
+    "Sahipsiz şehirler"
+  ],
+  "Города без хозяина захватываются без каких либо договоренностей, кто успел, того и тапки.": [
+    "No agreement is needed. First come, first served.",
+    "No hace falta acuerdo. Se la queda quien llegue primero.",
+    "Anlaşma gerekmez. İlk gelen alır."
+  ],
+  "Запрет на грабежи и нападения на своем сервере": [
+    "No plundering or tile attacks on our server",
+    "Prohibido saquear o atacar casillas en nuestro servidor",
+    "Kendi sunucumuzda yağma ve kaynak noktalarına saldırı yasağı"
+  ],
+  "Нельзя грабить спец-ии/транспорт/поезда и нападать на плитки (за исключением договорных боев) на своем сервере.": [
+    "Do not loot special ops, transport or trains on our server. Tile attacks are banned except for arranged fights.",
+    "No saquees operaciones especiales, transportes ni trenes del servidor. No ataques casillas salvo en combates pactados.",
+    "Sunucumuzdaki özel operasyonları, araçları ve trenleri yağmalamayın. Anlaşmalı savaşlar dışında kaynak noktalarına saldırmayın."
+  ],
+  "Участие в защите и атаке города": [
+    "Attacking and defending cities",
+    "Ataque y defensa de ciudades",
+    "Şehir saldırısı ve savunması"
+  ],
+  "В неделю у каждого альянса есть одна атака/защита города, от которой сопернику нельзя отказаться. Всё, что свыше – только по обоюдному согласию.": [
+    "Each alliance gets one city attack or defense per week that the opponent cannot refuse. Additional battles require mutual consent.",
+    "Cada alianza tiene un ataque o defensa de ciudad semanal que el rival no puede rechazar. Los demás combates requieren acuerdo mutuo.",
+    "Her ittifakın haftada bir kez rakibin reddedemeyeceği şehir saldırısı veya savunması hakkı vardır. Ek savaşlar karşılıklı onay gerektirir."
+  ],
+  "Важно: если другой альянс уже договорился об атаке города с альянсом, который вы тоже хотели атаковать, вам могут законно отказать – приоритет за первой договорённостью, вы же становитесь в очередь следующими (выбираете время на следующей неделе и фиксируете его).": [
+    "If another alliance has already arranged a battle with your target, they may refuse you. The first agreement takes priority. You are next in line. Agree on a time for next week and record it.",
+    "Si otra alianza ya ha acordado una batalla con tu objetivo, pueden rechazarte. El primer acuerdo tiene prioridad. Serás el siguiente. Fija y registra una hora para la próxima semana.",
+    "Hedefiniz başka bir ittifakla savaş için anlaştıysa teklifinizi reddedebilir. İlk anlaşma önceliklidir. Sıra size gelir. Gelecek hafta için saat belirleyip kaydedin."
+  ],
+  "Если руководство альянсов не смогло договориться о дате и времени битвы на неделе, битва переносится на следующую. Если договориться не получилось и на следующей неделе – оба клана освобождают по одному городу.": [
+    "If leaders cannot agree on a date and time this week, defer to next week. If talks fail again, each alliance must give up one city.",
+    "Si los líderes no acuerdan fecha y hora esta semana, se aplaza a la siguiente. Si tampoco hay acuerdo entonces, cada alianza debe liberar una ciudad.",
+    "Yönetimler bu hafta tarih ve saatte anlaşamazsa savaş gelecek haftaya ertelenir. Yine anlaşamazlarsa iki ittifak da birer şehir bırakır."
+  ],
+  "Если защитник до времени атаки не подтвердил битву и не предложил своё время, город можно атаковать без защиты.": [
+    "If the defender has neither confirmed nor offered another time by the scheduled start, the city may be attacked undefended.",
+    "Si el defensor no confirma ni propone otra hora antes del inicio, se puede atacar la ciudad sin defensa.",
+    "Savunan taraf saldırı saatine kadar onay vermez ve başka saat önermezse şehre savunmasız saldırılabilir."
+  ],
+  "Все спорные моменты, не предусмотренные этим правилом, решаются в чате совета сервера.": [
+    "The server council chat settles disputes not covered here.",
+    "El chat del consejo del servidor resuelve los casos no previstos.",
+    "Burada belirtilmeyen anlaşmazlıklar sunucu konseyi sohbetinde çözülür."
+  ],
+  "Разовое и неоднократное нарушение": [
+    "First and repeat offenses",
+    "Infracciones aisladas y repetidas",
+    "İlk ve tekrarlanan ihlaller"
+  ],
+  "Игрок, разово допустивший нарушение правил, возмещает причененный ущерб своими золотыми спецоперациями, грузовиками или ресурсами (на усмотрение сторон) в случае отказа - сжегание базы нарушителя до фундамента силами клана, с уведомлением главы нарушителя (нарушители бывают разными). В случае неоднократных нарушений правил - изгнание из клана.": [
+    "For a first offense, compensate the damage with gold special ops, trucks or resources as agreed. On refusal, notify the offender’s leader and the clan burns the base to the ground. Repeat offenders are expelled.",
+    "La primera infracción se compensa con operaciones especiales doradas, camiones o recursos según lo acordado. Si se niega, se avisa a su líder y el clan quema la base hasta los cimientos. La reincidencia supone expulsión.",
+    "İlk ihlalde zarar, tarafların anlaşmasına göre altın özel operasyonlar, kamyonlar veya kaynaklarla karşılanır. Reddedilirse oyuncunun liderine haber verilir ve klan üssü tamamen yakar. Tekrarlayanlar klandan atılır."
+  ],
+  "Нарушение со стороны клана": [
+    "Clan violations",
+    "Infracciones del clan",
+    "Klan ihlalleri"
+  ],
+  "Клан, допустивший нарушение правил (массовые нарушения 2мя и более игроками клана), либо изгоняет нарушителей, либо выкладывает в чат мира активом клана (не менее 10 игроков) координаты золотых спецопераций и грузовиков, которые подлежат разграблению всем сервером.": [
+    "If 2 or more clan members violate the rules collectively, expel them or have at least 10 active members post coordinates of gold special ops and trucks in world chat for the whole server to loot.",
+    "Si 2 o más miembros infringen las reglas en grupo, el clan debe expulsarlos o hacer que al menos 10 miembros activos publiquen en el chat mundial coordenadas de operaciones doradas y camiones para que todo el servidor los saquee.",
+    "2 veya daha fazla üye topluca kural ihlali yaparsa klan onları atmalı ya da en az 10 aktif üye tüm sunucunun yağmalayabileceği altın özel operasyon ve kamyon koordinatlarını dünya sohbetinde paylaşmalıdır."
+  ],
+  "В случае отказа, клан находится вне правил и с ним могут всякое вытворять и кто желает), до выполнения выше указанного условия.": [
+    "A clan that refuses loses all protection under the rules until it complies.",
+    "Si se niega, el clan pierde toda protección de las reglas hasta que cumpla.",
+    "Reddeden klan şartı yerine getirene kadar kuralların koruması dışında kalır."
+  ],
+  "Нападения на базы": [
+    "Base attacks",
+    "Ataques a bases",
+    "Üs saldırıları"
+  ],
+  "На сервере отсутствует нап. Атаки на базы, состоящие в клане запрещены (за исключением договорных боев). Без клана - можно атаковать любую базу, а так же с ником командора при нахождении в клане, если он не ответил на личное сообщение.": [
+    "There is no NAP. Clan bases are protected except in arranged fights. Unaffiliated bases may be attacked, as may clan members with the default Commander name who ignore a private message.",
+    "No hay pacto de no agresión. No ataques bases de clan salvo en combates pactados. Se pueden atacar bases sin clan y miembros con el nombre predeterminado de Comandante que no respondan a un mensaje privado.",
+    "Sunucuda saldırmazlık paktı yoktur. Anlaşmalı savaşlar dışında klan üslerine saldırmak yasaktır. Klansız üslere ve özel mesaja yanıt vermeyen varsayılan Komutan adlı klan üyelerine saldırılabilir."
+  ],
+  "Оскорбления в чатах": [
+    "Chat insults",
+    "Insultos en el chat",
+    "Sohbette hakaret"
+  ],
+  "Оскорбления в чатах, дело двух игроков, сами разберутся. В случае атаки базы, клан имеет право крепить, атаковать имеют право друг друга только эти два собеседника.": [
+    "The two players settle disputes themselves. Only they may attack each other. Clans may reinforce a base under attack.",
+    "Los dos jugadores resuelven el conflicto entre ellos. Solo ellos pueden atacarse. El clan puede reforzar la base atacada.",
+    "Anlaşmazlığı iki oyuncu kendi arasında çözer. Yalnızca onlar birbirine saldırabilir. Klan saldırıya uğrayan üsse takviye gönderebilir."
+  ],
+  "Столица и ротация топ-3": [
+    "Capital rotation among the top 3",
+    "Rotación de la capital entre las 3 mejores alianzas",
+    "İlk 3 arasında başkent rotasyonu"
+  ],
+  "Столица: ротация каждые 2 недели между альянсами топ-3. Падение рейтинга (БМ): если альянс из топ3 опустился в рейтинге БМ и не вернул свой рейтинг по четверг включительно, в пятницу он передает город 6у новому клану топ3 без боя.": [
+    "The top 3 rotate the capital every 2 weeks. An alliance that drops out of the top 3 in combat power and fails to return by the end of Thursday must hand its level 6 city to the newcomer on Friday without a fight.",
+    "La capital rota cada 2 semanas entre las 3 primeras alianzas. Si una sale del top 3 por poder de combate y no vuelve antes de terminar el jueves, el viernes entrega su ciudad de nivel 6 a la nueva integrante sin luchar.",
+    "Başkent 2 haftada bir ilk 3 ittifak arasında el değiştirir. Savaş gücünde ilk 3’ten düşen ve perşembe sonuna kadar geri dönemeyen ittifak cuma günü 6. seviye şehrini yeni giren ittifaka savaşmadan verir."
+  ],
+  "Раздел 04": [
+    "Section 04",
+    "Sección 04",
+    "Bölüm 04"
+  ],
+  "Практические гайды по развитию базы, солдат, снаряжения и героев, а также тактике и прокачке.": [
+    "Practical guides to base development, troops, gear, heroes, tactics and upgrades.",
+    "Guías prácticas de base, tropas, equipo, héroes, tácticas y mejoras.",
+    "Üs, asker, ekipman, kahraman, taktik ve geliştirme rehberleri."
+  ],
+  "Строительство": [
+    "Construction",
+    "Construcción",
+    "İnşaat"
+  ],
+  "Приоритет зданий · развитие базы до 27+ уровня": [
+    "Building priorities · Base level 27 and beyond",
+    "Prioridad de edificios · Base de nivel 27 y superior",
+    "Bina öncelikleri · 27. seviye ve sonrası"
+  ],
+  "в игре много зданий, но здесь выделены ключевые – те, которые позволяют эффективнее набирать мощь. При развитии базы ориентируйтесь на порядок ниже и не распыляйте ускорения и ресурсы на второстепенные постройки.": [
+    "focus on the buildings that increase power most efficiently. Follow this order and save speedups and resources for key upgrades.",
+    "prioriza los edificios que más poder aportan. Sigue este orden y reserva recursos y aceleradores para las mejoras clave.",
+    "gücü en verimli artıran binalara odaklanın. Aşağıdaki sırayı izleyin, hızlandırmaları ve kaynakları önemli binalara saklayın."
+  ],
+  "Суть гайда:": [
+    "Core strategy:",
+    "Estrategia principal:",
+    "Ana strateji:"
+  ],
+  "когда прокачали до максимума описанные ниже здания, меняйте вектор развития в сторону исследований. Стройку при этом закрывайте на минимальный уровень.": [
+    "once these buildings reach their cap, focus on research and keep construction to the minimum required.",
+    "cuando estos edificios alcancen su límite, céntrate en investigar y construye solo lo imprescindible.",
+    "bu binalar sınıra ulaşınca araştırmaya odaklanın, yalnızca gerekli inşaatları yapın."
+  ],
+  "Важное дополнение:": [
+    "Important note:",
+    "Nota importante:",
+    "Önemli not:"
+  ],
+  "0. Казармы – не в максимум": [
+    "0. Do not max out all barracks",
+    "0. No subas todos los cuarteles al máximo",
+    "0. Tüm kışlaları en üst seviyeye çıkarmayın"
+  ],
+  "Не стройте казармы в максимальный уровень. Вам необходимы казармы 4 разных уровней для более выгодного обучения армии (": [
+    "Keep barracks at 4 different levels for more efficient troop training (",
+    "Mantén cuarteles de 4 niveles distintos para entrenar con más eficiencia (",
+    "Verimli eğitim için kışlaları 4 farklı seviyede tutun ("
+  ],
+  "Казарма": [
+    "Barracks",
+    "Cuartel",
+    "Kışla"
+  ],
+  "На раннем этапе не требуется выводить казармы в максимум. Ориентир гайда – одна казарма 16 уровня.": [
+    "Early on, aim for one level 16 barracks. No need to max them all.",
+    "Al principio basta con un cuartel de nivel 16. No hace falta subirlos todos al máximo.",
+    "Başlangıçta bir kışlayı 16. seviyeye getirin. Hepsini son seviyeye çıkarmak gerekmez."
+  ],
+  "1. До города 27 уровня": [
+    "1. Up to city level 27",
+    "1. Hasta el nivel 27 de ciudad",
+    "1. Şehir seviyesi 27’ye kadar"
+  ],
+  "На этом этапе прокачивайте исключительно те здания, которые необходимы по таблице требований ниже.": [
+    "Only upgrade the buildings required in the table below.",
+    "Mejora solo los edificios exigidos en la tabla.",
+    "Yalnızca aşağıdaki tabloda gereken binaları geliştirin."
+  ],
+  "Главная цель – дойти до города 27 уровня и открыть Т9 солдат.": [
+    "Reach city level 27 to unlock T9 troops.",
+    "Llega al nivel 27 de ciudad para desbloquear tropas T9.",
+    "T9 askerlerini açmak için şehir seviyesini 27’ye çıkarın."
+  ],
+  "Уровень базы": [
+    "Base level",
+    "Nivel de base",
+    "Üs seviyesi"
+  ],
+  "Условие 1": [
+    "Requirement 1",
+    "Requisito 1",
+    "Koşul 1"
+  ],
+  "Условие 2": [
+    "Requirement 2",
+    "Requisito 2",
+    "Koşul 2"
+  ],
+  "Условия возвышения базы · ориентир для обязательных построек": [
+    "Base upgrade requirements · Essential buildings",
+    "Requisitos de mejora de la base · Edificios necesarios",
+    "Üs yükseltme koşulları · Zorunlu binalar"
+  ],
+  "Город": [
+    "City",
+    "Ciudad",
+    "Şehir"
+  ],
+  "2. После 27 уровня – Т9 и солдаты": [
+    "2. After level 27 · T9 troops",
+    "2. Tras el nivel 27 · Tropas T9",
+    "2. 27. seviyeden sonra · T9 askerleri"
+  ],
+  "После 27 города нужно открыть": [
+    "At city level 27, unlock",
+    "Al nivel 27 de ciudad, desbloquea",
+    "Şehir seviyesi 27 olduğunda hedefiniz"
+  ],
+  "солдаты это ваша главная огневая мощь. Для этого нужна": [
+    "troops are your main source of damage. You need",
+    "las tropas son tu principal fuente de daño. Necesitas",
+    "askerler en büyük hasar kaynağınızdır. Gereken bina"
+  ],
+  "Т9 потому что": [
+    "T9 because",
+    "T9 porque",
+    "T9 olmalı çünkü"
+  ],
+  "одна казарма 27 уровня": [
+    "one level 27 barracks",
+    "un cuartel de nivel 27",
+    "bir adet 27. seviye kışla"
+  ],
+  "Т9": [
+    "T9",
+    "T9",
+    "T9"
+  ],
+  "Одна казарма 27 уровня": [
+    "One level 27 barracks",
+    "Un cuartel de nivel 27",
+    "Bir adet 27. seviye kışla"
+  ],
+  "Этого достаточно для открытия Т9 по логике гайда.": [
+    "This is enough to unlock T9.",
+    "Con esto basta para desbloquear T9.",
+    "T9 için bu yeterlidir."
+  ],
+  "Стройка": [
+    "Construction",
+    "Construcción",
+    "İnşaat"
+  ],
+  "Казармы: 27 · 24 · 20 · 19": [
+    "Barracks · 27 · 24 · 20 · 19",
+    "Cuarteles · 27 · 24 · 20 · 19",
+    "Kışlalar · 27 · 24 · 20 · 19"
+  ],
+  "Не забывайте про обучение солдат: казармы должны быть такого уровня.": [
+    "Keep these barracks levels for troop training.",
+    "Mantén estos niveles para entrenar tropas.",
+    "Asker eğitimi için kışlaları bu seviyelerde tutun."
+  ],
+  "3. Главные ускорители развития": [
+    "3. Key ways to speed up growth",
+    "3. Claves para acelerar el desarrollo",
+    "3. Gelişimi hızlandıran binalar"
+  ],
+  "– ключевые постройки после 27 уровня. Дальше стройка становится очень долгой, поэтому эти здания помогают сократить затрачиваемое время.": [
+    "are key after level 27. Build times get much longer and these buildings reduce the wait.",
+    "son clave tras el nivel 27. Reducen los tiempos de construcción, que aumentan mucho.",
+    "27. seviyeden sonra çok önemlidir. Uzayan inşaat sürelerini kısaltırlar."
+  ],
+  "Здание альянса и инженерный отдел": [
+    "The Alliance Center and Engineering Department",
+    "El centro de la alianza y el departamento de ingeniería",
+    "İttifak Merkezi ve Mühendislik Bölümü"
+  ],
+  "Здание альянса": [
+    "Alliance Center",
+    "Centro de la alianza",
+    "İttifak Merkezi"
+  ],
+  "Прокачивайте равномерно и по очереди, пока не упрётесь в лимит уровня.": [
+    "Alternate upgrades evenly until you hit the cap.",
+    "Alterna las mejoras por igual hasta llegar al límite.",
+    "Sınıra kadar sırayla ve dengeli geliştirin."
+  ],
+  "Инженерный отдел": [
+    "Engineering Department",
+    "Departamento de ingeniería",
+    "Mühendislik Bölümü"
+  ],
+  "Один из главных элементов эффективного развития после 27 уровня.": [
+    "Essential for efficient growth after level 27.",
+    "Clave para progresar tras el nivel 27.",
+    "27. seviyeden sonra verimli gelişim için önemlidir."
+  ],
+  "4. Центры специальной подготовки": [
+    "4. Special training centers",
+    "4. Centros de entrenamiento especial",
+    "4. Özel eğitim merkezleri"
+  ],
+  "Следующий приоритет –": [
+    "Next, prioritize the",
+    "La siguiente prioridad es el",
+    "Sıradaki öncelikler"
+  ],
+  "и": [
+    "and",
+    "y el",
+    "ve"
+  ],
+  ". Их нужно прокачивать равномерно и по очереди, пока не упрётесь в лимит по уровню базы.": [
+    ". Alternate evenly until both reach the cap for your base level.",
+    ". Alterna las mejoras hasta el límite de tu base.",
+    ". Üs seviyesi sınırına kadar ikisini sırayla geliştirin."
+  ],
+  "центр спецподготовки воинов": [
+    "Warrior Training Center",
+    "centro de entrenamiento de guerreros",
+    "Savaşçı Eğitim Merkezi"
+  ],
+  "центр спецподготовки тактиков": [
+    "Tactician Training Center",
+    "centro de entrenamiento de estrategas",
+    "Taktikçi Eğitim Merkezi"
+  ],
+  "Центр спец подготовки воинов": [
+    "Warrior Training Center",
+    "Centro de entrenamiento de guerreros",
+    "Savaşçı Eğitim Merkezi"
+  ],
+  "Центр спецподготовки воинов": [
+    "Warrior Training Center",
+    "Centro de entrenamiento de guerreros",
+    "Savaşçı Eğitim Merkezi"
+  ],
+  "Усиливает отряды; прокачивайте равномерно и по очереди с центром тактиков.": [
+    "Strengthens squads. Alternate with the Tactician Center.",
+    "Refuerza escuadrones. Altérnalo con el centro de estrategas.",
+    "Birlikleri güçlendirir. Taktikçi merkeziyle dönüşümlü geliştirin."
+  ],
+  "Центр спец подготовки тактиков": [
+    "Tactician Training Center",
+    "Centro de entrenamiento de estrategas",
+    "Taktikçi Eğitim Merkezi"
+  ],
+  "Центр спецподготовки тактиков": [
+    "Tactician Training Center",
+    "Centro de entrenamiento de estrategas",
+    "Taktikçi Eğitim Merkezi"
+  ],
+  "Эти здания второй ключевой источник БМ после т9.": [
+    "These buildings are the second largest source of combat power after T9.",
+    "Son la segunda fuente de poder de combate tras T9.",
+    "T9’dan sonra en büyük ikinci savaş gücü kaynağıdır."
+  ],
+  "5. Когда ключевые здания дошли до лимита": [
+    "5. When key buildings reach the cap",
+    "5. Al llegar al límite de los edificios clave",
+    "5. Önemli binalar sınıra ulaşınca"
+  ],
+  "Как только все перечисленные ключевые здания прокачаны до лимита, можно переходить на следующий уровень базы. При этом": [
+    "Once all key buildings reach their cap, upgrade your base. However,",
+    "Cuando todos lleguen al límite, sube la base de nivel, pero",
+    "Tüm önemli binalar sınıra ulaşınca üssü yükseltin. Ancak"
+  ],
+  "на 30 уровень не переходим": [
+    "do not advance to level 30",
+    "no pases al nivel 30",
+    "30. seviyeye geçmeyin"
+  ],
+  "↩ К таблице из пункта 1": [
+    "↩ Back to the table in step 1",
+    "↩ Volver a la tabla del paso 1",
+    "↩ İlk adımdaki tabloya dön"
+  ],
+  "6. Второй строитель – на полезные здания": [
+    "6. Put spare builders to work",
+    "6. Aprovecha al segundo constructor",
+    "6. İkinci inşaatçıyı değerlendirin"
+  ],
+  "Строителей у вас несколько –": [
+    "Use multiple builders,",
+    "Usa varios constructores,",
+    "Birden fazla inşaatçı kullanın,"
+  ],
+  ". Пока часть занята ключевыми зданиями, одного можно отправлять на следующие по полезности постройки.": [
+    ". While others work on key buildings, assign one to these secondary priorities.",
+    ". Mientras los demás trabajan en edificios clave, asigna uno a estas prioridades secundarias.",
+    ". Diğerleri ana binalarla ilgilenirken birini aşağıdaki binalara ayırın."
+  ],
+  "желательно иметь минимум троих": [
+    "ideally at least three",
+    "a ser posible tres o más",
+    "tercihen en az üç"
+  ],
+  "Ферма изоленты": [
+    "Tape farm",
+    "Granja de cinta aislante",
+    "Bant çiftliği"
+  ],
+  "Ферма нефти": [
+    "Oil field",
+    "Pozo de petróleo",
+    "Petrol sahası"
+  ],
+  "Ферма железа": [
+    "Iron mine",
+    "Mina de hierro",
+    "Demir madeni"
+  ],
+  "Ферма пшеницы": [
+    "Wheat farm",
+    "Granja de trigo",
+    "Buğday çiftliği"
+  ],
+  "Госпиталь": [
+    "Hospital",
+    "Hospital",
+    "Hastane"
+  ],
+  "Т9 и солдаты → здание альянса + инженерный отдел → центры спецподготовки воинов и тактиков → следующий уровень базы.": [
+    "T9 troops → Alliance Center + Engineering → Warrior and Tactician Training Centers → next base level.",
+    "Tropas T9 → Centro de la alianza + Ingeniería → Centros de guerreros y estrategas → Siguiente nivel de base.",
+    "T9 askerleri → İttifak Merkezi + Mühendislik → Savaşçı ve Taktikçi Eğitim Merkezleri → Sonraki üs seviyesi."
+  ],
+  "Итоговый приоритет:": [
+    "Priority order:",
+    "Orden de prioridad:",
+    "Öncelik sırası:"
+  ],
+  "те, что не вошли в гайд, можно не приоритизировать – по исходнику они лишь расходуют ускорения и ресурсы.": [
+    "buildings outside this guide can wait. They consume resources and speedups.",
+    "los que no aparecen aquí pueden esperar. Consumen recursos y aceleradores.",
+    "rehber dışındaki binalar bekleyebilir. Kaynak ve hızlandırma tüketirler."
+  ],
+  "Остальные здания:": [
+    "Other buildings:",
+    "Otros edificios:",
+    "Diğer binalar:"
+  ],
+  "Снаряжение": [
+    "Gear",
+    "Equipo",
+    "Ekipman"
+  ],
+  "Порядок вложения ресурсов · сверху вниз": [
+    "Investment order · Top to bottom",
+    "Orden de inversión · De arriba abajo",
+    "Kaynak sırası · Yukarıdan aşağıya"
+  ],
+  "порядок прокачки идёт сверху вниз. Даже если в отряде пока нет кого-то из перечисленных героев, снаряжение прокачивается в том же порядке – герою, который заменяет отсутствующего.": [
+    "upgrade from top to bottom. If a listed hero is missing, upgrade their substitute’s gear in the same order.",
+    "mejora de arriba abajo. Si falta un héroe, mejora el equipo de su sustituto en el mismo orden.",
+    "yukarıdan aşağıya ilerleyin. Eksik kahramanın yerine kullandığınız kişinin ekipmanını aynı sırayla geliştirin."
+  ],
+  "Главное правило:": [
+    "Main rule:",
+    "Regla principal:",
+    "Temel kural:"
+  ],
+  "Обозначения снаряжения": [
+    "Gear icons",
+    "Iconos de equipo",
+    "Ekipman simgeleri"
+  ],
+  "Пушка": [
+    "Gun",
+    "Arma",
+    "Silah"
+  ],
+  "Прицел": [
+    "Scope",
+    "Mira",
+    "Dürbün"
+  ],
+  "Броник": [
+    "Armor",
+    "Armadura",
+    "Zırh"
+  ],
+  "Шлем": [
+    "Helmet",
+    "Casco",
+    "Miğfer"
+  ],
+  "Роль": [
+    "Role",
+    "Rol",
+    "Rol"
+  ],
+  "⚔ Воины": [
+    "⚔ Warriors",
+    "⚔ Guerreros",
+    "⚔ Savaşçılar"
+  ],
+  "♜ Тактики": [
+    "♜ Tacticians",
+    "♜ Estrategas",
+    "♜ Taktikçiler"
+  ],
+  "Воины": [
+    "Warriors",
+    "Guerreros",
+    "Savaşçılar"
+  ],
+  "Порядок прокачки по исходному гайду.": [
+    "Upgrade order from the original guide.",
+    "Orden de mejora de la guía original.",
+    "Orijinal rehberdeki geliştirme sırası."
+  ],
+  "Монро": [
+    "Monroe",
+    "Monroe",
+    "Monroe"
+  ],
+  "Дирк": [
+    "Dirk",
+    "Dirk",
+    "Dirk"
+  ],
+  "Арнольд": [
+    "Arnold",
+    "Arnold",
+    "Arnold"
+  ],
+  "Люциан": [
+    "Lucian",
+    "Lucian",
+    "Lucian"
+  ],
+  "Картер": [
+    "Carter",
+    "Carter",
+    "Carter"
+  ],
+  "Точка перехода": [
+    "Switch point",
+    "Punto de cambio",
+    "Geçiş noktası"
+  ],
+  "На этом этапе лучше переходить качать тактиков (ссылка на гайд снаряжения для тактиков) или же прокачивать воинов далее:": [
+    "We recommend switching to Tacticians here. You can also continue with Warriors below.:",
+    "Recomendamos pasar a estrategas ahora. También puedes seguir con los guerreros a continuación.:",
+    "Burada taktikçilere geçmenizi öneririz. İsterseniz aşağıdaki savaşçılarla devam edin.:"
+  ],
+  "↔ Перейти к тактикам": [
+    "↔ Go to Tacticians",
+    "↔ Ir a estrategas",
+    "↔ Taktikçilere geç"
+  ],
+  "Тактики": [
+    "Tacticians",
+    "Estrategas",
+    "Taktikçiler"
+  ],
+  "Лия": [
+    "Leah",
+    "Leah",
+    "Leah"
+  ],
+  "Вирджилио": [
+    "Virgilio",
+    "Virgilio",
+    "Virgilio"
+  ],
+  "Бекка": [
+    "Becca",
+    "Becca",
+    "Becca"
+  ],
+  "Сайлас": [
+    "Silas",
+    "Silas",
+    "Silas"
+  ],
+  "Катя": [
+    "Katya",
+    "Katya",
+    "Katya"
+  ],
+  "На этом этапе лучше переходить качать воинов (ссылка на гайд снаряжения для воинов) или же прокачивать тактиков далее:": [
+    "We recommend switching to Warriors here. You can also continue with Tacticians below.:",
+    "Recomendamos pasar a guerreros ahora. También puedes seguir con los estrategas a continuación.:",
+    "Burada savaşçılara geçmenizi öneririz. İsterseniz aşağıdaki taktikçilerle devam edin.:"
+  ],
+  "↔ Перейти к воинам": [
+    "↔ Go to Warriors",
+    "↔ Ir a guerreros",
+    "↔ Savaşçılara geç"
+  ],
+  "Исследования": [
+    "Research",
+    "Investigación",
+    "Araştırma"
+  ],
+  "В разработке.": [
+    "Coming soon.",
+    "En desarrollo.",
+    "Hazırlanıyor."
+  ],
+  "Солдаты": [
+    "Troops",
+    "Tropas",
+    "Askerler"
+  ],
+  "Казармы · ранги P1–P10 · эффективное обучение": [
+    "Barracks · Ranks P1–P10 · Efficient training",
+    "Cuarteles · Rangos P1–P10 · Entrenamiento eficiente",
+    "Kışlalar · P1–P10 rütbeleri · Verimli eğitim"
+  ],
+  "для правильного и наиболее эффективного обучения солдат нужны четыре казармы разных уровней. В течение недели создаём солдат на один ранг ниже доступного для обучения, а в пятницу последовательно повышаем их ранг циклами.": [
+    "use four barracks at different levels. During the week recruit troops one rank below the available training rank, then promote them in stages on Friday.",
+    "usa cuatro cuarteles de distintos niveles. Entre semana crea tropas un rango por debajo del disponible para entrenar y asciéndelas por etapas el viernes.",
+    "farklı seviyelerde dört kışla kullanın. Hafta boyunca eğitim rütbesinin bir altından asker üretin. Cuma günü aşamalı terfi ettirin."
+  ],
+  "Главная идея:": [
+    "Core idea:",
+    "Idea principal:",
+    "Temel fikir:"
+  ],
+  "Тренировочный лагерь солдат": [
+    "Troop training camp",
+    "Campo de entrenamiento",
+    "Asker eğitim kampı"
+  ],
+  "1. Уровни казарм и ранги солдат": [
+    "1. Barracks levels and troop ranks",
+    "1. Niveles de cuartel y rangos de tropas",
+    "1. Kışla seviyeleri ve asker rütbeleri"
+  ],
+  "Каждому рангу соответствует диапазон уровней казармы. Создавать солдат можно любого ранга, но обучать в конкретной казарме можно только до максимального ранга, доступного на её уровне.": [
+    "Each rank corresponds to a range of barracks levels. You can recruit any unlocked rank, but promotions in each barracks go only to its highest available rank.",
+    "Cada rango corresponde a ciertos niveles de cuartel. Puedes crear tropas de cualquier rango desbloqueado, pero cada cuartel solo asciende a su rango máximo disponible.",
+    "Her rütbenin bir kışla seviye aralığı vardır. Açılmış her rütbeden asker üretilebilir ama her kışla yalnızca kendi en yüksek rütbesine terfi ettirir."
+  ],
+  "Ранг солдат": [
+    "Troop rank",
+    "Rango de tropa",
+    "Asker rütbesi"
+  ],
+  "Уровень казармы": [
+    "Barracks level",
+    "Nivel del cuartel",
+    "Kışla seviyesi"
+  ],
+  "Солдаты рангов P1, P2, P3 и P4": [
+    "P1–P4 troops",
+    "Tropas P1–P4",
+    "P1–P4 askerleri"
+  ],
+  "Начальные ранги – P1–P4": [
+    "Early ranks · P1–P4",
+    "Rangos iniciales · P1–P4",
+    "İlk rütbeler · P1–P4"
+  ],
+  "Солдаты рангов P5, P6 и P7": [
+    "P5–P7 troops",
+    "Tropas P5–P7",
+    "P5–P7 askerleri"
+  ],
+  "Средние ранги – P5–P7": [
+    "Mid ranks · P5–P7",
+    "Rangos medios · P5–P7",
+    "Orta rütbeler · P5–P7"
+  ],
+  "Солдаты рангов P8, P9 и P10": [
+    "P8–P10 troops",
+    "Tropas P8–P10",
+    "P8–P10 askerleri"
+  ],
+  "Высокие ранги – P8–P10": [
+    "High ranks · P8–P10",
+    "Rangos altos · P8–P10",
+    "Yüksek rütbeler · P8–P10"
+  ],
+  "2. Как обучать солдат циклами": [
+    "2. Training in cycles",
+    "2. Entrenamiento por ciclos",
+    "2. Döngülerle eğitim"
+  ],
+  "Всю неделю создавайте солдат на один уровень ниже максимального ранга, который можете обучать. В пятницу проводите четыре последовательных цикла повышения ранга.": [
+    "During the week recruit one rank below the maximum you can train. On Friday run four consecutive promotion cycles.",
+    "Entre semana crea tropas un rango por debajo del máximo entrenable. El viernes haz cuatro ciclos seguidos de ascenso.",
+    "Hafta boyunca eğitebildiğiniz en yüksek rütbenin bir altından asker üretin. Cuma günü art arda dört terfi döngüsü yapın."
+  ],
+  "используйте её для повышения уже созданных солдат. Смысл схемы – получать очки за каждый шаг обучения, а не только за переход сразу к максимально доступному рангу.": [
+    "use it to promote existing troops. Earn points for every step instead of jumping to the highest rank.",
+    "úsalo para ascender tropas existentes. Gana puntos por cada paso en vez de saltar al máximo.",
+    "mevcut askerleri terfi ettirmek için kullanın. Doğrudan en üste çıkmak yerine her adımda puan kazanın."
+  ],
+  "Кнопка «Обучить»:": [
+    "Train button:",
+    "Botón Entrenar:",
+    "Eğit düğmesi:"
+  ],
+  "Перед обучением проверьте ранг солдат и доступный уровень казарм: для каждого этапа цикла нужна подходящая казарма.": [
+    "Check ranks and barracks levels first. Each step requires the right barracks.",
+    "Comprueba rangos y niveles antes de empezar. Cada paso requiere el cuartel adecuado.",
+    "Önce rütbe ve seviyeleri kontrol edin. Her adım için uygun kışla gerekir."
+  ],
+  "Кнопка обучения солдат в игровом интерфейсе": [
+    "In-game troop training button",
+    "Botón de entrenamiento del juego",
+    "Oyundaki asker eğitim düğmesi"
+  ],
+  "База 27 уровня": [
+    "Level 27 base",
+    "Base de nivel 27",
+    "27. seviye üs"
+  ],
+  "Доступны солдаты P9. В течение недели создавайте P5, а в пятницу обучайте по схеме:": [
+    "P9 is available. Recruit P5 during the week and promote on Friday as follows:",
+    "Ya tienes P9. Crea P5 entre semana y asciéndelas el viernes así:",
+    "P9 açık. Hafta içi P5 üretin, cuma günü şu sırayla terfi ettirin:"
+  ],
+  "Каждый переход – отдельный цикл обучения.": [
+    "Each step is a separate training cycle.",
+    "Cada paso es un ciclo independiente.",
+    "Her adım ayrı bir eğitim döngüsüdür."
+  ],
+  "База 24 уровня и ниже": [
+    "Base level 24 or below",
+    "Base de nivel 24 o inferior",
+    "24. seviye ve altı üs"
+  ],
+  "Схема сдвигается на ранг ниже: в течение недели создавайте P4, а затем проводите циклы:": [
+    "Start one rank lower. Recruit P4 during the week and follow these cycles:",
+    "Empieza un rango más abajo. Crea P4 entre semana y sigue estos ciclos:",
+    "Bir rütbe aşağıdan başlayın. Hafta içi P4 üretin ve bu döngüleri izleyin:"
+  ],
+  "цикл будет короче или потребует повторить один из переходов. В исходном примере предлагается создавать P6 и обучать так: P6 → P7, затем ещё P6 → P7, после этого P7 → P8 и P8 → P9. Для перехода к P10 в гайде указаны казармы уровней": [
+    "shorten the cycle or repeat a step. For example, recruit P6 and run P6 → P7 twice, then P7 → P8 and P8 → P9. For P10 the recommended barracks levels are",
+    "acorta el ciclo o repite un paso. Crea P6, haz P6 → P7 dos veces y luego P7 → P8 y P8 → P9. Para P10 se recomiendan cuarteles de niveles",
+    "döngüyü kısaltın veya bir adımı tekrarlayın. P6 üretin, iki kez P6 → P7, ardından P7 → P8 ve P8 → P9 yapın. P10 için önerilen kışla seviyeleri"
+  ],
+  "Если нет четырёх казарм разных уровней:": [
+    "Without four different barracks levels:",
+    "Si no tienes cuatro niveles de cuartel:",
+    "Dört farklı kışla seviyeniz yoksa:"
+  ],
+  "30, 27, 24 и 20": [
+    "30, 27, 24 and 20",
+    "30, 27, 24 y 20",
+    "30, 27, 24 ve 20"
+  ],
+  "3. Почему выгодно обучать поэтапно": [
+    "3. Benefits of staged training",
+    "3. Ventajas de entrenar por etapas",
+    "3. Aşamalı eğitimin avantajları"
+  ],
+  "В примере прямое обучение P5 → P9 даёт условные": [
+    "In this example a direct P5 → P9 promotion gives",
+    "En este ejemplo el ascenso directo P5 → P9 da",
+    "Örnekte doğrudan P5 → P9 terfisinin getirisi"
+  ],
+  ". При пошаговом обучении начисляются очки за каждый этап: 70 + 80 + 90 + 100 =": [
+    ". Step by step you earn 70 + 80 + 90 + 100 =",
+    ". Por etapas sumas 70 + 80 + 90 + 100 =",
+    ". Adım adım ise 70 + 80 + 90 + 100 ="
+  ],
+  "Больше очков": [
+    "More points",
+    "Más puntos",
+    "Daha fazla puan"
+  ],
+  "100 очков": [
+    "100 points",
+    "100 puntos",
+    "100 puan"
+  ],
+  "340 очков": [
+    "340 points",
+    "340 puntos",
+    "340 puan"
+  ],
+  "Основная и самая долгая часть создания солдат проходит в течение недели – примерно": [
+    "Most of the time goes into recruiting during the week, about",
+    "La mayor parte del tiempo se dedica a crear tropas entre semana, unas",
+    "Hafta içi asker üretimi yaklaşık"
+  ],
+  ". На пятницу остаётся обучение – примерно": [
+    ". Friday promotions take about",
+    ". Los ascensos del viernes llevan unas",
+    ". Cuma günkü terfiler yaklaşık"
+  ],
+  "Удобнее распределяется время": [
+    "Better time management",
+    "Mejor reparto del tiempo",
+    "Daha iyi zaman yönetimi"
+  ],
+  "17–20 часов": [
+    "17–20 hours",
+    "17–20 horas",
+    "17–20 saat sürer"
+  ],
+  "2–4 часа": [
+    "2–4 hours",
+    "2–4 horas",
+    "2–4 saat sürer"
+  ],
+  "Краткий порядок действий": [
+    "Quick steps",
+    "Pasos rápidos",
+    "Kısa özet"
+  ],
+  "Поддерживайте четыре казармы разных уровней.": [
+    "Keep four barracks at different levels.",
+    "Mantén cuatro cuarteles de distintos niveles.",
+    "Dört kışlayı farklı seviyelerde tutun."
+  ],
+  "В течение недели создавайте солдат на один ранг ниже максимального обучаемого.": [
+    "Recruit one rank below the training maximum during the week.",
+    "Entre semana crea tropas un rango por debajo del máximo entrenable.",
+    "Hafta içi eğitim sınırının bir alt rütbesinden asker üretin."
+  ],
+  "В пятницу обучайте их последовательными циклами, получая очки за каждый переход.": [
+    "On Friday promote in stages for points at each step.",
+    "El viernes asciende por etapas para puntuar en cada paso.",
+    "Cuma günü aşamalı terfiyle her adımda puan kazanın."
+  ],
+  "Герои": [
+    "Heroes",
+    "Héroes",
+    "Kahramanlar"
+  ],
+  "Топ героев · идеальные отряды · звёзды и навыки": [
+    "Top heroes · Ideal squads · Stars and skills",
+    "Mejores héroes · Escuadrones ideales · Estrellas y habilidades",
+    "En iyi kahramanlar · İdeal birlikler · Yıldızlar ve beceriler"
+  ],
+  "ниже собраны ваши идеальные 3 отряда и порядок развития героев. На первое время, если не добыты все персонажи нужного отряда, их можно заменять героями той же роли из второго или третьего отряда.": [
+    "here are three ideal squads and the hero upgrade order. For now, fill any gaps with heroes in the same role from squad 2 or 3.",
+    "aquí tienes tres escuadrones ideales y el orden de mejora. Si te falta un héroe, usa uno del segundo o tercer escuadrón con el mismo rol.",
+    "üç ideal birlik ve kahraman geliştirme sırası aşağıda. Eksikler için şimdilik ikinci veya üçüncü birlikten aynı rolde bir kahraman kullanın."
+  ],
+  "Основа гайда:": [
+    "Guide overview:",
+    "Resumen de la guía:",
+    "Rehber özeti:"
+  ],
+  "1. Топ героев": [
+    "1. Top heroes",
+    "1. Mejores héroes",
+    "1. En iyi kahramanlar"
+  ],
+  "Это ваш топ героев и основа трёх идеальных отрядов.": [
+    "These heroes form the core of your three ideal squads.",
+    "Estos héroes forman la base de tus tres escuadrones ideales.",
+    "Üç ideal birliğinizin temelini bu kahramanlar oluşturur."
+  ],
+  "Идеальный отряд №1 · Воины": [
+    "Ideal squad 1 · Warriors",
+    "Escuadrón ideal 1 · Guerreros",
+    "İdeal birlik 1 · Savaşçılar"
+  ],
+  "Дамагер": [
+    "Damage dealer",
+    "Atacante",
+    "Hasar veren"
+  ],
+  "Усилитель / Баффер": [
+    "Buffer",
+    "Potenciador",
+    "Güçlendirici"
+  ],
+  "Танк": [
+    "Tank",
+    "Tanque",
+    "Tank"
+  ],
+  "второй Дамагер": [
+    "Second damage dealer",
+    "Segundo atacante",
+    "İkinci hasar veren"
+  ],
+  "Идеальный отряд №2 · Тактики": [
+    "Ideal squad 2 · Tacticians",
+    "Escuadrón ideal 2 · Estrategas",
+    "İdeal birlik 2 · Taktikçiler"
+  ],
+  "Идеальный отряд №3": [
+    "Ideal squad 3",
+    "Escuadrón ideal 3",
+    "İdeal birlik 3"
+  ],
+  "Ария": [
+    "Aria",
+    "Aria",
+    "Aria"
+  ],
+  "Рэйчел": [
+    "Rachel",
+    "Rachel",
+    "Rachel"
+  ],
+  "Нора": [
+    "Nora",
+    "Nora",
+    "Nora"
+  ],
+  "Токсина": [
+    "Toxina",
+    "Toxina",
+    "Toxina"
+  ],
+  "Зара": [
+    "Zara",
+    "Zara",
+    "Zara"
+  ],
+  "Штурмовики": [
+    "Assault troops",
+    "Tropas de asalto",
+    "Hücum birlikleri"
+  ],
+  "Отдельно в топе": [
+    "Special mention",
+    "Mención especial",
+    "Öne çıkanlar"
+  ],
+  "На первое время, когда не добыли всех персонажей из отряда №1, ставьте вместо них персонажей той же роли из второго или третьего отряда. В любом случае сохраняйте структуру: Танк · Танк · Баффер · Дамагер · Второй Дамагер.": [
+    "Fill missing squad 1 slots with the same roles from squads 2 or 3. Always keep two tanks, one buffer and two damage dealers.",
+    "Cubre los huecos del primer escuadrón con el mismo rol del segundo o tercero. Mantén dos tanques, un potenciador y dos atacantes.",
+    "İlk birliğin eksiklerini ikinci veya üçüncü birlikten aynı rolle tamamlayın. İki tank, bir güçlendirici ve iki hasar veren kullanın."
+  ],
+  "2. Звёзды героев": [
+    "2. Hero stars",
+    "2. Estrellas de héroes",
+    "2. Kahraman yıldızları"
+  ],
+  "В первую очередь фрагменты тратим только на первый отряд воинов.": [
+    "Spend shards only on the first Warrior squad at first.",
+    "Al principio gasta fragmentos solo en el primer escuadrón de guerreros.",
+    "Başta parçaları yalnızca ilk savaşçı birliğine harcayın."
+  ],
+  "прокачать всем воинам": [
+    "upgrade every Warrior to",
+    "subir a todos los guerreros a",
+    "tüm savaşçıları şu seviyeye getirin"
+  ],
+  "Первая цель:": [
+    "First goal:",
+    "Primer objetivo:",
+    "İlk hedef:"
+  ],
+  "Если у лег воина не 3★, выгоднее поставить 4/5★ фиол воина, нежели непрокачанного тактика.": [
+    "If a legendary Warrior is below 3★, use a 4★ or 5★ purple Warrior over an untrained Tactician.",
+    "Si un guerrero legendario no llega a 3★, usa uno morado de 4★ o 5★ en vez de un estratega sin mejorar.",
+    "Efsanevi savaşçı 3★ altında ise gelişmemiş taktikçi yerine 4★ veya 5★ mor savaşçı kullanın."
+  ],
+  "Как только прокачали воинов, можно заняться тактиками: сначала всех до": [
+    "After Warriors, upgrade all Tacticians first to",
+    "Después de los guerreros, sube primero a todos los estrategas a",
+    "Savaşçılardan sonra tüm taktikçiler için ilk hedef"
+  ],
+  "Если кого-то из персонажей нет, переходим к следующему в порядке. Для первого отряда воинов приоритет остаётся выше тактиков.": [
+    "Skip missing heroes and continue in order. Prioritize the first Warrior squad over Tacticians.",
+    "Si falta un héroe, pasa al siguiente. Prioriza el primer escuadrón de guerreros sobre los estrategas.",
+    "Eksik kahramanı atlayıp sıradakine geçin. İlk savaşçı birliği taktikçilerden önceliklidir."
+  ],
+  "3. Навыки": [
+    "3. Skills",
+    "3. Habilidades",
+    "3. Beceriler"
+  ],
+  "Дальше порядок простой:": [
+    "Follow this order:",
+    "Sigue este orden:",
+    "Bu sırayı izleyin:"
+  ],
+  "Автоатаку танкам можно не качать.": [
+    "You can skip tank auto-attacks.",
+    "Puedes omitir el ataque automático de los tanques.",
+    "Tankların otomatik saldırısını geliştirmeyebilirsiniz."
+  ],
+  "Навык Атака Монро": [
+    "Monroe’s attack",
+    "Ataque de Monroe",
+    "Monroe saldırısı"
+  ],
+  "Атака": [
+    "Attack",
+    "Ataque",
+    "Saldırı"
+  ],
+  "Навык Ульта Монро": [
+    "Monroe’s ultimate",
+    "Definitiva de Monroe",
+    "Monroe ultisi"
+  ],
+  "Ульта": [
+    "Ultimate",
+    "Definitiva",
+    "Ulti"
+  ],
+  "Навык Пассивка Картера": [
+    "Carter’s passive",
+    "Pasiva de Carter",
+    "Carter pasifi"
+  ],
+  "Пассивка": [
+    "Passive",
+    "Pasiva",
+    "Pasif"
+  ],
+  "Навык Ульта Картера": [
+    "Carter’s ultimate",
+    "Definitiva de Carter",
+    "Carter ultisi"
+  ],
+  "Первый отряд воинов": [
+    "First Warrior squad",
+    "Primer escuadrón de guerreros",
+    "İlk savaşçı birliği"
+  ],
+  "Сначала прокачиваем все навыки до": [
+    "First raise all skills to",
+    "Primero sube todas las habilidades al",
+    "Önce tüm beceriler için hedef"
+  ],
+  "20 уровня": [
+    "level 20",
+    "nivel 20",
+    "20. seviye"
+  ],
+  "Отряд тактиков": [
+    "Tactician squad",
+    "Escuadrón de estrategas",
+    "Taktikçi birliği"
+  ],
+  "Если прокачан отряд тактиков, можно поднять им навыки до": [
+    "For a developed Tactician squad, raise skills to",
+    "Si ya desarrollaste a los estrategas, sube sus habilidades al",
+    "Taktikçi birliğiniz gelişmişse beceri hedefi"
+  ],
+  "– затраты небольшие.": [
+    "— the cost is low.",
+    "con poco gasto.",
+    "— maliyeti düşük."
+  ],
+  "15 уровня": [
+    "level 15",
+    "nivel 15",
+    "15. seviye"
+  ],
+  "Прокачиваем": [
+    "Upgrade",
+    "Sube",
+    "Geliştirilecekler"
+  ],
+  "атаку и ульту до 30 уровня": [
+    "attack and ultimate to level 30",
+    "ataque y definitiva al nivel 30",
+    "saldırı ve ulti 30. seviyeye"
+  ],
+  "ульт и пассивку до 30 уровня": [
+    "ultimate and passive to level 30",
+    "definitiva y pasiva al nivel 30",
+    "ulti ve pasif 30. seviyeye"
+  ],
+  "Дальше по очереди": [
+    "Next in order",
+    "A continuación",
+    "Sonraki adımlar"
+  ],
+  "Остальные навыки воинов – до": [
+    "Other Warrior skills to",
+    "El resto de habilidades de guerreros al",
+    "Diğer savaşçı becerilerinde hedef"
+  ],
+  ", затем тактики также до": [
+    ", then Tacticians to",
+    "y después las de estrategas al",
+    ", ardından taktikçilerde de"
+  ],
+  "25 уровня": [
+    "level 25",
+    "nivel 25",
+    "25. seviye"
+  ],
+  "Фиолетовым героям навыки выше": [
+    "For purple heroes, keep skills at",
+    "En héroes morados, deja las habilidades en el",
+    "Mor kahramanların becerilerinde"
+  ],
+  "не качайте.": [
+    "or below.",
+    "como máximo.",
+    "sınırını aşmayın."
+  ],
+  "Важно:": [
+    "Important:",
+    "Importante:",
+    "Önemli:"
+  ],
+  "Раздел 05 · Новая эра": [
+    "Section 05 · A new era",
+    "Sección 05 · Una nueva era",
+    "Bölüm 05 · Yeni çağ"
+  ],
+  "Season 1 – Вирусная угроза": [
+    "Season 1 · Viral threat",
+    "Temporada 1 · Amenaza viral",
+    "1. Sezon · Virüs tehdidi"
+  ],
+  "Сезон завязан на вирусе: сопротивлении, иммунном белке, заражении базы и новой карте из 400 городов. Это стартовый разбор механик, чтобы не потерять награды в первые дни.": [
+    "Learn how resistance, immune protein, base infection and the new 400-city map work so you don’t miss rewards in the first few days.",
+    "Aprende cómo funcionan la resistencia, la proteína inmune, la infección de la base y el nuevo mapa de 400 ciudades para no perder recompensas al inicio.",
+    "İlk günlerin ödüllerini kaçırmamak için direnç, bağışıklık proteini, üs enfeksiyonu ve 400 şehirli yeni haritayı tanıyın."
+  ],
+  "Ключевые механики": [
+    "Key mechanics",
+    "Mecánicas clave",
+    "Temel mekanikler"
+  ],
+  "Что важно знать с самого начала": [
+    "What to know from day one",
+    "Lo esencial desde el primer día",
+    "İlk günden bilmeniz gerekenler"
+  ],
+  "квадратных городов на карте": [
+    "square cities on the map",
+    "ciudades cuadradas en el mapa",
+    "kare şehir haritada"
+  ],
+  "опорных пункта по умолчанию": [
+    "strongholds by default",
+    "bastiones iniciales",
+    "başlangıç mevzisi"
+  ],
+  "5 мин": [
+    "5 min",
+    "5 min",
+    "5 dk"
+  ],
+  "перезарядка бесплатного ТП": [
+    "free teleport cooldown",
+    "de recarga del teletransporte gratis",
+    "ücretsiz ışınlanma bekleme süresi"
+  ],
+  "класс навыков можно выбрать одновременно": [
+    "skill class at a time",
+    "clase de habilidades a la vez",
+    "aynı anda seçilebilen beceri sınıfı"
+  ],
+  "ежедневно закрывайте фазовые квесты и забирайте награды вовремя. Затем собирайте иммунный белок, повышайте сопротивление вирусу и только после этого активно бейте босса и зачищайте города.": [
+    "complete phase quests daily and claim rewards on time. Collect immune protein and raise virus resistance before focusing on the boss and clearing cities.",
+    "completa las misiones de fase diarias y reclama los premios a tiempo. Reúne proteína inmune y sube la resistencia al virus antes de centrarte en el jefe y despejar ciudades.",
+    "günlük aşama görevlerini bitirip ödülleri zamanında alın. Bossa ve şehirlere odaklanmadan önce bağışıklık proteini toplayıp virüs direncini artırın."
+  ],
+  "Главное:": [
+    "Priority:",
+    "Prioridad:",
+    "Öncelik:"
+  ],
+  "Чек-лист на каждый день": [
+    "Daily checklist",
+    "Lista diaria",
+    "Günlük kontrol listesi"
+  ],
+  "Короткий порядок действий для более быстрой прокачки в сезоне.": [
+    "Daily steps for faster seasonal progress.",
+    "Pasos para avanzar más rápido en la temporada.",
+    "Sezonda daha hızlı ilerlemek için günlük adımlar."
+  ],
+  "Закройте фазовый квест": [
+    "Complete the phase quest",
+    "Completa la misión de fase",
+    "Aşama görevini bitirin"
+  ],
+  "Заходите в радар и проходите испытания «Полицейский участок» / «Больничный кошмар». Награды забирайте до окончания фазы.": [
+    "Open the radar and finish Police Station or Hospital Nightmare. Claim rewards before the phase ends.",
+    "Abre el radar y completa Comisaría o Pesadilla en el hospital. Reclama las recompensas antes de terminar la fase.",
+    "Radarda Polis Merkezi veya Hastane Kâbusu görevini bitirin. Aşama bitmeden ödülleri alın."
+  ],
+  "Уничтожьте 2–3 наблюдателей высокого уровня": [
+    "Defeat 2–3 high-level Watchers",
+    "Derrota a 2–3 vigilantes de nivel alto",
+    "2–3 yüksek seviyeli Gözcüyü yenin"
+  ],
+  "Победы над наблюдателями помогают получить иммунный белок.": [
+    "Defeating Watchers earns immune protein.",
+    "Los vigilantes dan proteína inmune.",
+    "Gözcülerden bağışıklık proteini kazanırsınız."
+  ],
+  "Развивайте сезонные постройки": [
+    "Upgrade seasonal buildings",
+    "Mejora edificios de temporada",
+    "Sezon binalarını geliştirin"
+  ],
+  "Постепенно прокачивайте заводы урановых кристаллов, затем лабораторию вирусов.": [
+    "Gradually upgrade uranium crystal factories, then the virus lab.",
+    "Mejora poco a poco las fábricas de cristales de uranio y luego el laboratorio de virus.",
+    "Önce uranyum kristali fabrikalarını, sonra virüs laboratuvarını kademeli geliştirin."
+  ],
+  "Повышайте сопротивление, затем зачищайте зомби": [
+    "Raise resistance, then clear zombies",
+    "Sube la resistencia y elimina zombis",
+    "Direnci artırın, sonra zombileri temizleyin"
+  ],
+  "После повышения сопротивления вирусу переходите к уничтожению зомби.": [
+    "Start clearing zombies after increasing virus resistance.",
+    "Empieza a eliminar zombis tras subir la resistencia al virus.",
+    "Virüs direncini artırdıktan sonra zombileri temizlemeye başlayın."
+  ],
+  "Прокачивайте Зал классов": [
+    "Upgrade the Class Hall",
+    "Mejora el salón de clases",
+    "Sınıf Salonunu geliştirin"
+  ],
+  "Выберите один класс и развивайте его навыки как исследования.": [
+    "Pick one class and upgrade skills like research.",
+    "Elige una clase y mejora habilidades como en investigación.",
+    "Bir sınıf seçin ve becerileri araştırma gibi geliştirin."
+  ],
+  "Подробный разбор": [
+    "In depth",
+    "En detalle",
+    "Ayrıntılar"
+  ],
+  "Механики сезона": [
+    "Season mechanics",
+    "Mecánicas de temporada",
+    "Sezon mekanikleri"
+  ],
+  "Нажмите на тему, чтобы открыть подробности.": [
+    "Tap a topic for details.",
+    "Toca un tema para ver los detalles.",
+    "Ayrıntılar için konuya dokunun."
+  ],
+  "1. Фазовые квесты": [
+    "1. Phase quests",
+    "1. Misiones de fase",
+    "1. Aşama görevleri"
+  ],
+  "Ежедневные задания и награды": [
+    "Daily missions and rewards",
+    "Misiones y recompensas diarias",
+    "Günlük görevler ve ödüller"
+  ],
+  "После начала события каждый день открывается новый фазовый квест. Выполняйте его, чтобы получать награды и открывать изображения и текст предварительного обзора сезона.": [
+    "A new phase quest opens each day of the event. Complete it for rewards and to reveal season preview images and text.",
+    "Cada día del evento se abre una misión de fase. Complétala para ganar premios y desbloquear imágenes y textos del avance de temporada.",
+    "Etkinlik boyunca her gün yeni bir aşama görevi açılır. Ödüller ve sezon ön izleme görselleriyle metinleri için görevi tamamlayın."
+  ],
+  "Если квест не выполнен, обзор всё равно откроется автоматически по истечении времени.": [
+    "The preview unlocks automatically when time runs out even if the quest is unfinished.",
+    "El avance se abre al agotarse el tiempo aunque no termines la misión.",
+    "Görev bitmese de süre dolunca ön izleme açılır."
+  ],
+  "Награды за невыполненный квест забрать нельзя.": [
+    "Unfinished quests give no rewards.",
+    "Las misiones sin completar no dan premios.",
+    "Bitmemiş görevler ödül vermez."
+  ],
+  "Фазовые квесты доступны только во время события.": [
+    "Phase quests are available only during the event.",
+    "Las misiones de fase solo están disponibles durante el evento.",
+    "Aşama görevleri yalnızca etkinlik sırasında açıktır."
+  ],
+  "⏳ По окончании фазы неполученные награды сгорают – забирайте их вовремя.": [
+    "⏳ Unclaimed rewards expire at the end of each phase.",
+    "⏳ Las recompensas sin reclamar caducan al terminar la fase.",
+    "⏳ Alınmayan ödüller aşama sonunda silinir."
+  ],
+  "2. Вторжение вирусного босса": [
+    "2. Virus boss invasion",
+    "2. Invasión del jefe viral",
+    "2. Virüs bossu istilası"
+  ],
+  "Иммунный белок, сопротивление и заражение": [
+    "Immune protein, resistance and infection",
+    "Proteína inmune, resistencia e infección",
+    "Bağışıklık proteini, direnç ve enfeksiyon"
+  ],
+  "Босс похож на гигантских захватчиков, которые собираются вокруг столицы. Прогресс достижений наследуется боссами из первого сезона: боссов трое, и на каждого сильнее действует определённый тип героев.": [
+    "The boss resembles the giant invaders around the capital. Achievement progress carries over to the three Season 1 bosses. Each is vulnerable to a particular hero type.",
+    "El jefe se parece a los invasores gigantes de la capital. El progreso de logros se transfiere a los tres jefes de la temporada 1. Cada uno es vulnerable a un tipo de héroe.",
+    "Boss başkent çevresindeki dev istilacılara benzer. Başarım ilerlemesi 1. sezonun üç bossuna aktarılır. Her biri belli bir kahraman türüne karşı zayıftır."
+  ],
+  "Когда здоровье босса после ослабления достигает нуля, на карте появляется сундук с подарком.": [
+    "When the weakened boss reaches zero HP, a gift chest appears on the map.",
+    "Cuando la vida del jefe debilitado llega a cero, aparece un cofre de regalo en el mapa.",
+    "Zayıflayan bossun canı sıfıra düşünce haritada hediye sandığı belirir."
+  ],
+  "Как наносить больше урона": [
+    "How to deal more damage",
+    "Cómo hacer más daño",
+    "Daha fazla hasar verme"
+  ],
+  "Повышайте сопротивление вирусу через события «Исследование сопротивления» / «Распространение вируса». Для прокачки требуется иммунный белок.": [
+    "Use immune protein to raise virus resistance in Resistance Research or Virus Spread.",
+    "Usa proteína inmune para subir la resistencia en Investigación de resistencia o Propagación del virus.",
+    "Direnç Araştırması veya Virüs Yayılımı etkinliğinde bağışıklık proteiniyle virüs direncini artırın."
+  ],
+  "Иммунный белок дают победы над наблюдателями, элитными ордами зомби и обычными зомби на карте.": [
+    "Defeat Watchers, elite zombie hordes and regular zombies on the map for immune protein.",
+    "Derrota a vigilantes, hordas de zombis de élite y zombis comunes del mapa para obtener proteína inmune.",
+    "Haritadaki Gözcülerden, elit zombi sürülerinden ve normal zombilerden bağışıklık proteini kazanın."
+  ],
+  "Награды за первое убийство не учитываются.": [
+    "First-kill rewards do not count.",
+    "No cuentan los premios de la primera baja.",
+    "İlk öldürme ödülleri sayılmaz."
+  ],
+  "Получение иммунного белка ограничено на день.": [
+    "Immune protein has a daily collection cap.",
+    "Hay un límite diario de proteína inmune.",
+    "Günlük bağışıklık proteini toplama sınırı vardır."
+  ],
+  "Заражение патогеном": [
+    "Pathogen infection",
+    "Infección por patógenos",
+    "Patojen enfeksiyonu"
+  ],
+  "Недостаточное сопротивление вирусу создаёт риск заражения патогеном. Атаки заражённых зомби дают фиксированное количество зарядов вируса и игнорируют сопротивление.": [
+    "Low virus resistance increases infection risk. Infected zombies inflict a fixed number of virus stacks regardless of resistance.",
+    "Una resistencia baja aumenta el riesgo de infección. Los zombis infectados aplican una cantidad fija de cargas de virus sin importar la resistencia.",
+    "Düşük direnç enfeksiyon riskini artırır. Enfekte zombiler dirençten bağımsız olarak sabit sayıda virüs yükü verir."
+  ],
+  "В боях с зомби заражение неизбежно. Союзник может исцелить вас от вируса; отправленный самолёт разведки также снимает часть патогена.": [
+    "Infection is inevitable in zombie battles. An ally can cure you. Sending a scout plane also removes some pathogen stacks.",
+    "La infección es inevitable al luchar contra zombis. Un aliado puede curarte. Enviar un avión de reconocimiento también elimina parte de la carga.",
+    "Zombi savaşında enfeksiyon kaçınılmazdır. Bir müttefik sizi iyileştirebilir. Keşif uçağı göndermek de yükü azaltır."
+  ],
+  "Сначала иммунный белок и сопротивление – затем серьёзные удары по боссу. Без сопротивления урон снижается, а заражение накапливается.": [
+    "Build up immune protein and resistance before taking on the boss. Low resistance reduces damage and lets infection build up.",
+    "Acumula proteína inmune y resistencia antes de ir a por el jefe. Con poca resistencia haces menos daño y acumulas infección.",
+    "Önce protein ve direnç, sonra boss. Düşük dirençle hasarınız azalır ve enfeksiyon birikir."
+  ],
+  "3. Сезонные постройки и Зал классов": [
+    "3. Seasonal buildings and Class Hall",
+    "3. Edificios de temporada y salón de clases",
+    "3. Sezon binaları ve Sınıf Salonu"
+  ],
+  "Лаборатория, завод, тип бойца и выбор класса": [
+    "Lab, factory, fighter type and class choice",
+    "Laboratorio, fábrica, tipo de combatiente y clase",
+    "Laboratuvar, fabrika, savaşçı türü ve sınıf seçimi"
+  ],
+  "Лаборатория вирусов": [
+    "Virus lab",
+    "Laboratorio de virus",
+    "Virüs laboratuvarı"
+  ],
+  "Снижает смертность солдат в боях с заражёнными и увеличивает сопротивление вирусу.": [
+    "Reduces troop deaths against infected enemies and increases virus resistance.",
+    "Reduce las bajas contra infectados y aumenta la resistencia al virus.",
+    "Enfekte düşmanlara karşı asker kaybını azaltır ve virüs direncini artırır."
+  ],
+  "Завод урановых кристаллов": [
+    "Uranium crystal factory",
+    "Fábrica de cristales de uranio",
+    "Uranyum kristali fabrikası"
+  ],
+  "Производит иммунный белок – основной ресурс сезона.": [
+    "Produces immune protein, the main seasonal resource.",
+    "Produce proteína inmune, el recurso principal de la temporada.",
+    "Sezonun ana kaynağı olan bağışıklık proteinini üretir."
+  ],
+  "Базовый тип бойца": [
+    "Basic fighter type",
+    "Tipo básico de combatiente",
+    "Temel savaşçı türü"
+  ],
+  "Аналог нынешнего Центра подготовки: три здания в одном, между которыми можно переключаться стрелками. Каждое отвечает за свой тип героев. Прокачка повышает атаку, ОЗ и защиту; ресурсы – урановый кристалл и иммунный белок.": [
+    "Like the Training Center, it combines three buildings, one per hero type. Switch with the arrows. Spend uranium crystals and immune protein to raise attack, HP and defense.",
+    "Como el centro de entrenamiento, reúne tres edificios, uno por tipo de héroe. Cambia con las flechas. Usa cristales de uranio y proteína inmune para subir ataque, vida y defensa.",
+    "Eğitim Merkezi gibi her kahraman türü için bir bina olmak üzere üç binayı birleştirir. Oklarla geçiş yapın. Uranyum kristali ve bağışıklık proteiniyle saldırı, can ve savunmayı artırın."
+  ],
+  "Зал классов": [
+    "Class Hall",
+    "Salón de clases",
+    "Sınıf Salonu"
+  ],
+  "В сезонной постройке выбирается класс навыков. Навыки прокачиваются как исследования.": [
+    "Choose a skill class here and upgrade skills like research.",
+    "Elige una clase de habilidades y mejóralas como en investigación.",
+    "Burada beceri sınıfı seçip becerileri araştırma gibi geliştirin."
+  ],
+  "Два класса – выбрать можно только один": [
+    "Two classes · Choose one",
+    "Dos clases · Elige una",
+    "İki sınıftan birini seçin"
+  ],
+  "Военный лидер": [
+    "Military leader",
+    "Líder militar",
+    "Askerî lider"
+  ],
+  "Мгновенно даёт дополнительное число войск, позволяет перемещать базу с мгновенным возвращением отрядов, находящихся за её пределами, и открывает похожие боевые навыки.": [
+    "Instantly grants extra troops, lets you relocate your base with immediate squad recall and unlocks similar combat skills.",
+    "Otorga tropas extra al instante, permite mover la base recuperando los escuadrones de inmediato y desbloquea habilidades de combate similares.",
+    "Anında ek asker verir, dışarıdaki birlikleri anında geri çağırarak üssü taşımayı sağlar ve benzer savaş becerileri açar."
+  ],
+  "Инженер": [
+    "Engineer",
+    "Ingeniero",
+    "Mühendis"
+  ],
+  "Даёт больше монет альянса и позволяет мгновенно получать дополнительные ресурсы.": [
+    "Earn more alliance coins and get extra resources instantly.",
+    "Gana más monedas de alianza y consigue recursos extra al instante.",
+    "Daha fazla ittifak parası ve anında ek kaynak sağlar."
+  ],
+  "Одновременно прокачивать оба класса нельзя. Позже класс можно сбросить сертификатом сброса класса – потраченные очки навыков вернутся.": [
+    "You cannot level both at once. A class reset certificate lets you switch later and refunds spent skill points.",
+    "No puedes mejorar ambas a la vez. Un certificado de reinicio de clase te permite cambiar después y recuperar los puntos gastados.",
+    "İkisini aynı anda geliştiremezsiniz. Sınıf sıfırlama belgesiyle daha sonra değiştirip beceri puanlarınızı geri alabilirsiniz."
+  ],
+  "Рекомендация из заметок: сначала выбрать Инженера, с его помощью прокачать навыки для эффективного урона, а на 10-м уровне перейти на Военного лидера. Если вы мало воюете, можно остаться Инженером.": [
+    "Start as Engineer to develop damage skills, then switch to Military Leader at level 10. If you rarely fight, stay Engineer.",
+    "Empieza como ingeniero para mejorar el daño y cambia a líder militar al nivel 10. Si combates poco, puedes seguir como ingeniero.",
+    "Hasar becerileri için Mühendis ile başlayıp 10. seviyede Askerî Lidere geçin. Az savaşıyorsanız Mühendis kalabilirsiniz."
+  ],
+  "4. Захват городов": [
+    "4. City capture",
+    "4. Conquista de ciudades",
+    "4. Şehir ele geçirme"
+  ],
+  "400 городов, опорные пункты и застава альянса": [
+    "400 cities, strongholds and the alliance outpost",
+    "400 ciudades, bastiones y puesto de avanzada de la alianza",
+    "400 şehir, mevziler ve ittifak karakolu"
+  ],
+  "С началом сезона территории альянса обнуляются, и захват начинается с нуля. На карте расположены 400 квадратных городов.": [
+    "Alliance territory resets at season start. Begin again on a map of 400 square cities.",
+    "Al iniciar la temporada se reinicia el territorio de la alianza. Empiezas de cero en un mapa de 400 ciudades cuadradas.",
+    "Sezon başında ittifak toprakları sıfırlanır. 400 kare şehirli haritada baştan başlarsınız."
+  ],
+  "Чтобы захватить город, очистите территорию от зомби и возьмите опорный пункт.": [
+    "Clear the zombies and take the stronghold to capture a city.",
+    "Elimina a los zombis y toma el bastión para conquistar la ciudad.",
+    "Şehri almak için zombileri temizleyip mevziyi ele geçirin."
+  ],
+  "Для зачистки зомби требуется сопротивление вирусу.": [
+    "Clearing zombies requires virus resistance.",
+    "Necesitas resistencia al virus para eliminar zombis.",
+    "Zombileri temizlemek için virüs direnci gerekir."
+  ],
+  "Базовый лимит – 3 удерживаемых опорных пункта; лимит расширяется дальнейшими захватами.": [
+    "Initially you can hold 3 strongholds. Further captures raise the limit.",
+    "Al principio puedes mantener 3 bastiones. Las conquistas aumentan el límite.",
+    "Başta 3 mevzi tutabilirsiniz. Yeni fetihler sınırı artırır."
+  ],
+  "Количество удерживаемых пунктов даёт очки влияния, по которым затем выдают награды.": [
+    "Held strongholds earn influence points that determine rewards.",
+    "Los bastiones dan puntos de influencia que determinan los premios.",
+    "Tutulan mevziler ödülleri belirleyen nüfuz puanları verir."
+  ],
+  "Экспедиция в военную зону": [
+    "War zone expedition",
+    "Expedición a la zona de guerra",
+    "Savaş bölgesi seferi"
+  ],
+  "После открытия экспедиции станут доступны города и опорные пункты других серверов. Для этого нужна застава альянса – её нужно восстановить или построить.": [
+    "When the expedition opens, you can take cities and strongholds on other servers. First build or restore an alliance outpost.",
+    "Al abrirse la expedición podrás tomar ciudades y bastiones de otros servidores. Primero construye o repara el puesto de avanzada de la alianza.",
+    "Sefer açılınca diğer sunucuların şehir ve mevzilerini alabilirsiniz. Önce ittifak karakolunu kurun veya onarın."
+  ],
+  "Если заставу снесут, альянс не сможет ничего захватывать. В военной зоне вас не атакуют напрямую, но противник может выбить вас из заставы и помешать захвату. Свою локацию необходимо оборонять.": [
+    "Without the outpost the alliance cannot capture anything. Enemies cannot attack you directly in the war zone but can drive you out of the outpost and block captures. Defend your position.",
+    "Sin puesto no puedes conquistar nada. En la zona de guerra el rival no puede atacarte directamente, pero puede expulsarte del puesto e impedir la conquista. Defiende tu posición.",
+    "Karakol yıkılırsa ittifak fetih yapamaz. Savaş bölgesinde düşman doğrudan saldıramaz ama sizi karakoldan çıkarıp fethi engelleyebilir. Konumunuzu savunun."
+  ],
+  "5. Эксклюзивное оружие": [
+    "5. Exclusive weapons",
+    "5. Armas exclusivas",
+    "5. Özel silahlar"
+  ],
+  "Новая ветвь прокачки и навыки выше 30-го уровня": [
+    "New upgrade path and skills beyond level 30",
+    "Nueva rama de mejoras y habilidades por encima del nivel 30",
+    "Yeni geliştirme yolu ve 30. seviye üstü beceriler"
+  ],
+  "В событии «Дни до» для покупки будут доступны универсальные фрагменты улучшения эксклюзивного оружия.": [
+    "The Days Until event sells universal exclusive weapon upgrade shards.",
+    "El evento Días restantes ofrece fragmentos universales para mejorar armas exclusivas.",
+    "Kalan Günler etkinliğinde özel silahlar için evrensel geliştirme parçaları satılır."
+  ],
+  "Фрагменты можно тратить только на улучшение уже полученного оружия.": [
+    "Shards only upgrade weapons you already own.",
+    "Solo sirven para mejorar armas que ya tienes.",
+    "Parçalar yalnızca sahip olduğunuz silahları geliştirir."
+  ],
+  "Активировать оружие этими фрагментами нельзя – само оружие придётся покупать.": [
+    "Shards cannot unlock a weapon. Buy it separately.",
+    "No desbloquean el arma. Debes comprarla aparte.",
+    "Parçalar silah açmaz. Silahı ayrıca satın alın."
+  ],
+  "Эксклюзивное оружие позволяет улучшать индивидуальные навыки героя выше 30-го уровня – до 31-го, 32-го и далее, если текущий предел навыка равен 30.": [
+    "Exclusive weapons let individual hero skills go beyond the level 30 cap to 31, 32 and higher.",
+    "Las armas exclusivas permiten superar el límite de habilidad de nivel 30 y llegar al 31, 32 y más.",
+    "Özel silahlar kahraman becerilerinin 30 sınırını aşıp 31, 32 ve üstüne çıkmasını sağlar."
+  ],
+  "Оружие предусмотрено для героев:": [
+    "Available for:",
+    "Disponibles para:",
+    "Uygun kahramanlar:"
+  ],
+  "Монро, Лия и Яна.": [
+    "Monroe, Leah and Yana.",
+    "Monroe, Leah y Yana.",
+    "Monroe, Leah ve Yana."
+  ],
+  "6. Бесплатные телепорты": [
+    "6. Free teleports",
+    "6. Teletransportes gratuitos",
+    "6. Ücretsiz ışınlanma"
+  ],
+  "Как на VS – перезарядка 5 минут весь сезон": [
+    "Like VS · 5-minute cooldown all season",
+    "Como en VS · Recarga de 5 minutos toda la temporada",
+    "VS gibi · Sezon boyunca 5 dakika bekleme"
+  ],
+  "Бесплатные телепорты работают так же, как на VS. Они появятся с открытием события «Экспедиция в военную зону».": [
+    "Free teleports work as in VS and unlock with the War Zone Expedition.",
+    "Funcionan como en VS y se desbloquean con la expedición a la zona de guerra.",
+    "VS’deki gibi çalışır ve Savaş Bölgesi Seferi ile açılır."
+  ],
+  "Путь в меню": [
+    "Menu path",
+    "Ruta del menú",
+    "Menü yolu"
+  ],
+  "Военные группы": [
+    "Military groups",
+    "Grupos militares",
+    "Askerî gruplar"
+  ],
+  "Перезарядка телепорта –": [
+    "Teleport cooldown ·",
+    "Recarga de teletransporte ·",
+    "Işınlanma bekleme süresi ·"
+  ],
+  ". Доступ открыт весь сезон.": [
+    ". Available all season.",
+    ". Disponible toda la temporada.",
+    ". Sezon boyunca açık."
+  ],
+  "5 минут": [
+    "5 minutes",
+    "5 minutos",
+    "5 dakika"
+  ],
+  "7. Заражённая земля": [
+    "7. Infected land",
+    "7. Terreno infectado",
+    "7. Enfekte arazi"
+  ],
+  "Зелёная зона вокруг опорных пунктов": [
+    "Green zone around strongholds",
+    "Zona verde alrededor de los bastiones",
+    "Mevzilerin çevresindeki yeşil bölge"
+  ],
+  "Заражённая земля – зелёная область вокруг опорных пунктов. Механика близка к тёмной зоне.": [
+    "Infected land is the green area around strongholds. It works much like the dark zone.",
+    "El terreno infectado es la zona verde alrededor de los bastiones. Funciona como la zona oscura.",
+    "Enfekte arazi mevzilerin çevresindeki yeşil alandır. Karanlık bölgeye benzer."
+  ],
+  "При телепортации в область заражённой земли щит падает.": [
+    "Teleporting onto infected land removes your shield.",
+    "Al teletransportarte a terreno infectado pierdes el escudo.",
+    "Enfekte araziye ışınlanınca kalkanınız düşer."
+  ],
+  "Отряды на заражённой земле двигаются только в одном направлении: их нельзя перенаправить или развернуть обратно на базу.": [
+    "Squads on infected land move one way only. You cannot redirect them or recall them to base.",
+    "En terreno infectado los escuadrones avanzan en una sola dirección. No puedes desviarlos ni devolverlos a la base.",
+    "Enfekte arazide birlikler tek yönde ilerler. Yönlerini değiştiremez veya üsse çağıramazsınız."
+  ],
+  "Исключение: если база стоит на заражённой земле, а отряды уже вышли за её пределы, разворачивать отряд можно.": [
+    "Exception: if your base is on infected land and the squad has left it, you can turn the squad around.",
+    "Excepción: si tu base está en terreno infectado y el escuadrón ya ha salido, puedes darle la vuelta.",
+    "İstisna: Üs enfekte arazideyse ve birlik bölgeden çıktıysa yönünü değiştirebilirsiniz."
+  ],
+  "Дополнение: заражение и военные зоны": [
+    "More on infection and war zones",
+    "Más sobre infección y zonas de guerra",
+    "Enfeksiyon ve savaş bölgeleri hakkında ek bilgiler"
+  ],
+  "Темы отмечены в исходных заметках, деталей пока нет": [
+    "Topics listed in the notes without details",
+    "Temas sin detalles en las notas",
+    "Notlarda ayrıntısı olmayan konular"
+  ],
+  "В исходном файле отдельно отмечены темы «Наложение заражения – как взрывать базу и заражать игроков», «Вариант механики боя на заражённой земле» и «Особенности чужих военных зон», но подробного описания этих механик в заметках нет.": [
+    "The notes mention spreading infection through base explosions, combat on infected land and other war zones, but give no details.",
+    "Las notas mencionan el contagio al explotar bases, el combate en terreno infectado y otras zonas de guerra, sin explicar los detalles.",
+    "Notlarda üs patlamalarıyla enfeksiyon yayılması, enfekte arazide savaş ve yabancı savaş bölgeleri geçiyor ama ayrıntı yok."
+  ],
+  "Чтобы не вводить игроков в заблуждение, детали здесь пока не добавлены. Когда появится точная информация, этот блок можно дополнить.": [
+    "To avoid confusion, details will be added once confirmed.",
+    "Para evitar confusiones se añadirán detalles cuando estén confirmados.",
+    "Karışıklığı önlemek için ayrıntılar doğrulanınca eklenecek."
+  ],
+  "Раздел 06": [
+    "Section 06",
+    "Sección 06",
+    "Bölüm 06"
+  ],
+  "GoldenDRAGON – одна команда, одна цель, одна победа": [
+    "GoldenDRAGON – One team, one goal, one victory",
+    "GoldenDRAGON – Un equipo, una meta, una victoria",
+    "GoldenDRAGON – Tek takım, tek hedef, tek zafer"
+  ],
+  "СЕРВЕР 104": [
+    "SERVER 104",
+    "SERVIDOR 104",
+    "SUNUCU 104"
+  ],
+  "Полигон (Ур. 1)": [
+    "Training grounds (Lv. 1)",
+    "Campo de prácticas (Niv. 1)",
+    "Talim alanı (Sv. 1)"
+  ],
+  "Парковка (Ур. 1)": [
+    "Garage (Lv. 1)",
+    "Garaje (Niv. 1)",
+    "Garaj (Sv. 1)"
+  ],
+  "Линия обороны (Ур. 2)": [
+    "Defense line (Lv. 2)",
+    "Línea defensiva (Niv. 2)",
+    "Savunma hattı (Sv. 2)"
+  ],
+  "Тренировочный лагерь солдат (Ур. 3)": [
+    "Troop training camp (Lv. 3)",
+    "Campo de entrenamiento (Niv. 3)",
+    "Asker eğitim kampı (Sv. 3)"
+  ],
+  "Полигон (Ур. 3)": [
+    "Training grounds (Lv. 3)",
+    "Campo de prácticas (Niv. 3)",
+    "Talim alanı (Sv. 3)"
+  ],
+  "Линия обороны (Ур. 4)": [
+    "Defense line (Lv. 4)",
+    "Línea defensiva (Niv. 4)",
+    "Savunma hattı (Sv. 4)"
+  ],
+  "Тренировочный лагерь солдат (Ур. 4)": [
+    "Troop training camp (Lv. 4)",
+    "Campo de entrenamiento (Niv. 4)",
+    "Asker eğitim kampı (Sv. 4)"
+  ],
+  "Линия обороны (Ур. 5)": [
+    "Defense line (Lv. 5)",
+    "Línea defensiva (Niv. 5)",
+    "Savunma hattı (Sv. 5)"
+  ],
+  "Полигон (Ур. 5)": [
+    "Training grounds (Lv. 5)",
+    "Campo de prácticas (Niv. 5)",
+    "Talim alanı (Sv. 5)"
+  ],
+  "Линия обороны (Ур. 6)": [
+    "Defense line (Lv. 6)",
+    "Línea defensiva (Niv. 6)",
+    "Savunma hattı (Sv. 6)"
+  ],
+  "Центр подготовки (по классу) (Ур. 6)": [
+    "Class training center (Lv. 6)",
+    "Centro de entrenamiento por clase (Niv. 6)",
+    "Sınıf eğitim merkezi (Sv. 6)"
+  ],
+  "Отдел альфа-исследований (Ур. 7)": [
+    "Alpha research department (Lv. 7)",
+    "Departamento de investigación alfa (Niv. 7)",
+    "Alfa araştırma bölümü (Sv. 7)"
+  ],
+  "Центр альянса (Ур. 7)": [
+    "Alliance Center (Lv. 7)",
+    "Centro de la alianza (Niv. 7)",
+    "İttifak Merkezi (Sv. 7)"
+  ],
+  "Отдел альфа-исследований (Ур. 8)": [
+    "Alpha research department (Lv. 8)",
+    "Departamento de investigación alfa (Niv. 8)",
+    "Alfa araştırma bölümü (Sv. 8)"
+  ],
+  "Центр подготовки (по классу) (Ур. 8)": [
+    "Class training center (Lv. 8)",
+    "Centro de entrenamiento por clase (Niv. 8)",
+    "Sınıf eğitim merkezi (Sv. 8)"
+  ],
+  "Отдел альфа-исследований (Ур. 9)": [
+    "Alpha research department (Lv. 9)",
+    "Departamento de investigación alfa (Niv. 9)",
+    "Alfa araştırma bölümü (Sv. 9)"
+  ],
+  "Госпиталь (Ур. 9)": [
+    "Hospital (Lv. 9)",
+    "Hospital (Niv. 9)",
+    "Hastane (Sv. 9)"
+  ],
+  "Отдел альфа-исследований (Ур. 10)": [
+    "Alpha research department (Lv. 10)",
+    "Departamento de investigación alfa (Niv. 10)",
+    "Alfa araştırma bölümü (Sv. 10)"
+  ],
+  "Линия обороны (Ур. 10)": [
+    "Defense line (Lv. 10)",
+    "Línea defensiva (Niv. 10)",
+    "Savunma hattı (Sv. 10)"
+  ],
+  "Отдел альфа-исследований (Ур. 11)": [
+    "Alpha research department (Lv. 11)",
+    "Departamento de investigación alfa (Niv. 11)",
+    "Alfa araştırma bölümü (Sv. 11)"
+  ],
+  "Тренировочный лагерь солдат (Ур. 11)": [
+    "Troop training camp (Lv. 11)",
+    "Campo de entrenamiento (Niv. 11)",
+    "Asker eğitim kampı (Sv. 11)"
+  ],
+  "Отдел альфа-исследований (Ур. 12)": [
+    "Alpha research department (Lv. 12)",
+    "Departamento de investigación alfa (Niv. 12)",
+    "Alfa araştırma bölümü (Sv. 12)"
+  ],
+  "Центр подготовки (по классу) (Ур. 12)": [
+    "Class training center (Lv. 12)",
+    "Centro de entrenamiento por clase (Niv. 12)",
+    "Sınıf eğitim merkezi (Sv. 12)"
+  ],
+  "Отдел альфа-исследований (Ур. 13)": [
+    "Alpha research department (Lv. 13)",
+    "Departamento de investigación alfa (Niv. 13)",
+    "Alfa araştırma bölümü (Sv. 13)"
+  ],
+  "Полигон (Ур. 13)": [
+    "Training grounds (Lv. 13)",
+    "Campo de prácticas (Niv. 13)",
+    "Talim alanı (Sv. 13)"
+  ],
+  "Отдел альфа-исследований (Ур. 14)": [
+    "Alpha research department (Lv. 14)",
+    "Departamento de investigación alfa (Niv. 14)",
+    "Alfa araştırma bölümü (Sv. 14)"
+  ],
+  "Линия обороны (Ур. 14)": [
+    "Defense line (Lv. 14)",
+    "Línea defensiva (Niv. 14)",
+    "Savunma hattı (Sv. 14)"
+  ],
+  "Отдел альфа-исследований (Ур. 15)": [
+    "Alpha research department (Lv. 15)",
+    "Departamento de investigación alfa (Niv. 15)",
+    "Alfa araştırma bölümü (Sv. 15)"
+  ],
+  "Центр альянса (Ур. 15)": [
+    "Alliance Center (Lv. 15)",
+    "Centro de la alianza (Niv. 15)",
+    "İttifak Merkezi (Sv. 15)"
+  ],
+  "Отдел альфа-исследований (Ур. 16)": [
+    "Alpha research department (Lv. 16)",
+    "Departamento de investigación alfa (Niv. 16)",
+    "Alfa araştırma bölümü (Sv. 16)"
+  ],
+  "Центр подготовки (по классу) (Ур. 16)": [
+    "Class training center (Lv. 16)",
+    "Centro de entrenamiento por clase (Niv. 16)",
+    "Sınıf eğitim merkezi (Sv. 16)"
+  ],
+  "Отдел альфа-исследований (Ур. 17)": [
+    "Alpha research department (Lv. 17)",
+    "Departamento de investigación alfa (Niv. 17)",
+    "Alfa araştırma bölümü (Sv. 17)"
+  ],
+  "Госпиталь (Ур. 17)": [
+    "Hospital (Lv. 17)",
+    "Hospital (Niv. 17)",
+    "Hastane (Sv. 17)"
+  ],
+  "Отдел альфа-исследований (Ур. 18)": [
+    "Alpha research department (Lv. 18)",
+    "Departamento de investigación alfa (Niv. 18)",
+    "Alfa araştırma bölümü (Sv. 18)"
+  ],
+  "Линия обороны (Ур. 18)": [
+    "Defense line (Lv. 18)",
+    "Línea defensiva (Niv. 18)",
+    "Savunma hattı (Sv. 18)"
+  ],
+  "Отдел альфа-исследований (Ур. 19)": [
+    "Alpha research department (Lv. 19)",
+    "Departamento de investigación alfa (Niv. 19)",
+    "Alfa araştırma bölümü (Sv. 19)"
+  ],
+  "Тренировочный лагерь солдат (Ур. 19)": [
+    "Troop training camp (Lv. 19)",
+    "Campo de entrenamiento (Niv. 19)",
+    "Asker eğitim kampı (Sv. 19)"
+  ],
+  "Отдел альфа-исследований (Ур. 20)": [
+    "Alpha research department (Lv. 20)",
+    "Departamento de investigación alfa (Niv. 20)",
+    "Alfa araştırma bölümü (Sv. 20)"
+  ],
+  "Центр подготовки (по классу) (Ур. 20)": [
+    "Class training center (Lv. 20)",
+    "Centro de entrenamiento por clase (Niv. 20)",
+    "Sınıf eğitim merkezi (Sv. 20)"
+  ],
+  "Отдел альфа-исследований (Ур. 21)": [
+    "Alpha research department (Lv. 21)",
+    "Departamento de investigación alfa (Niv. 21)",
+    "Alfa araştırma bölümü (Sv. 21)"
+  ],
+  "Полигон (Ур. 21)": [
+    "Training grounds (Lv. 21)",
+    "Campo de prácticas (Niv. 21)",
+    "Talim alanı (Sv. 21)"
+  ],
+  "Отдел альфа-исследований (Ур. 22)": [
+    "Alpha research department (Lv. 22)",
+    "Departamento de investigación alfa (Niv. 22)",
+    "Alfa araştırma bölümü (Sv. 22)"
+  ],
+  "Линия обороны (Ур. 22)": [
+    "Defense line (Lv. 22)",
+    "Línea defensiva (Niv. 22)",
+    "Savunma hattı (Sv. 22)"
+  ],
+  "Отдел альфа-исследований (Ур. 23)": [
+    "Alpha research department (Lv. 23)",
+    "Departamento de investigación alfa (Niv. 23)",
+    "Alfa araştırma bölümü (Sv. 23)"
+  ],
+  "Центр альянса (Ур. 23)": [
+    "Alliance Center (Lv. 23)",
+    "Centro de la alianza (Niv. 23)",
+    "İttifak Merkezi (Sv. 23)"
+  ],
+  "Отдел альфа-исследований (Ур. 24)": [
+    "Alpha research department (Lv. 24)",
+    "Departamento de investigación alfa (Niv. 24)",
+    "Alfa araştırma bölümü (Sv. 24)"
+  ],
+  "Центр подготовки (по классу) (Ур. 24)": [
+    "Class training center (Lv. 24)",
+    "Centro de entrenamiento por clase (Niv. 24)",
+    "Sınıf eğitim merkezi (Sv. 24)"
+  ],
+  "Отдел альфа-исследований (Ур. 25)": [
+    "Alpha research department (Lv. 25)",
+    "Departamento de investigación alfa (Niv. 25)",
+    "Alfa araştırma bölümü (Sv. 25)"
+  ],
+  "Госпиталь (Ур. 25)": [
+    "Hospital (Lv. 25)",
+    "Hospital (Niv. 25)",
+    "Hastane (Sv. 25)"
+  ],
+  "Отдел альфа-исследований (Ур. 26)": [
+    "Alpha research department (Lv. 26)",
+    "Departamento de investigación alfa (Niv. 26)",
+    "Alfa araştırma bölümü (Sv. 26)"
+  ],
+  "Линия обороны (Ур. 26)": [
+    "Defense line (Lv. 26)",
+    "Línea defensiva (Niv. 26)",
+    "Savunma hattı (Sv. 26)"
+  ],
+  "Отдел альфа-исследований (Ур. 27)": [
+    "Alpha research department (Lv. 27)",
+    "Departamento de investigación alfa (Niv. 27)",
+    "Alfa araştırma bölümü (Sv. 27)"
+  ],
+  "Тренировочный лагерь солдат (Ур. 27)": [
+    "Troop training camp (Lv. 27)",
+    "Campo de entrenamiento (Niv. 27)",
+    "Asker eğitim kampı (Sv. 27)"
+  ],
+  "Отдел альфа-исследований (Ур. 28)": [
+    "Alpha research department (Lv. 28)",
+    "Departamento de investigación alfa (Niv. 28)",
+    "Alfa araştırma bölümü (Sv. 28)"
+  ],
+  "Центр подготовки (по классу) (Ур. 28)": [
+    "Class training center (Lv. 28)",
+    "Centro de entrenamiento por clase (Niv. 28)",
+    "Sınıf eğitim merkezi (Sv. 28)"
+  ],
+  "Отдел альфа-исследований (Ур. 29)": [
+    "Alpha research department (Lv. 29)",
+    "Departamento de investigación alfa (Niv. 29)",
+    "Alfa araştırma bölümü (Sv. 29)"
+  ],
+  "Полигон (Ур. 29)": [
+    "Training grounds (Lv. 29)",
+    "Campo de prácticas (Niv. 29)",
+    "Talim alanı (Sv. 29)"
+  ],
+  "пушка 20лвл": [
+    "Gun Lv. 20",
+    "Arma Niv. 20",
+    "Silah Sv. 20"
+  ],
+  "пушка": [
+    "Gun",
+    "Arma",
+    "Silah"
+  ],
+  "20лвл": [
+    "Lv. 20",
+    "Niv. 20",
+    "Sv. 20"
+  ],
+  "прицел 20лвл": [
+    "Scope Lv. 20",
+    "Mira Niv. 20",
+    "Dürbün Sv. 20"
+  ],
+  "прицел": [
+    "Scope",
+    "Mira",
+    "Dürbün"
+  ],
+  "броник 20лвл": [
+    "Armor Lv. 20",
+    "Armadura Niv. 20",
+    "Zırh Sv. 20"
+  ],
+  "броник": [
+    "Armor",
+    "Armadura",
+    "Zırh"
+  ],
+  "броник 20 лвл": [
+    "Armor Lv. 20",
+    "Armadura Niv. 20",
+    "Zırh Sv. 20"
+  ],
+  "20 лвл": [
+    "Lv. 20",
+    "Niv. 20",
+    "Sv. 20"
+  ],
+  "шлем 20лвл": [
+    "Helmet Lv. 20",
+    "Casco Niv. 20",
+    "Miğfer Sv. 20"
+  ],
+  "шлем": [
+    "Helmet",
+    "Casco",
+    "Miğfer"
+  ],
+  "пушка 20 лвл": [
+    "Gun Lv. 20",
+    "Arma Niv. 20",
+    "Silah Sv. 20"
+  ],
+  "пушка 10лвл": [
+    "Gun Lv. 10",
+    "Arma Niv. 10",
+    "Silah Sv. 10"
+  ],
+  "10лвл": [
+    "Lv. 10",
+    "Niv. 10",
+    "Sv. 10"
+  ],
+  "прицел 10лвл": [
+    "Scope Lv. 10",
+    "Mira Niv. 10",
+    "Dürbün Sv. 10"
+  ],
+  "броник 10лвл": [
+    "Armor Lv. 10",
+    "Armadura Niv. 10",
+    "Zırh Sv. 10"
+  ],
+  "шлем 10лвл": [
+    "Helmet Lv. 10",
+    "Casco Niv. 10",
+    "Miğfer Sv. 10"
+  ],
+  "прицел 20 лвл": [
+    "Scope Lv. 20",
+    "Mira Niv. 20",
+    "Dürbün Sv. 20"
+  ],
+  "шлем 20 лвл": [
+    "Helmet Lv. 20",
+    "Casco Niv. 20",
+    "Miğfer Sv. 20"
+  ],
+  "пушка 40лвл": [
+    "Gun Lv. 40",
+    "Arma Niv. 40",
+    "Silah Sv. 40"
+  ],
+  "40лвл": [
+    "Lv. 40",
+    "Niv. 40",
+    "Sv. 40"
+  ],
+  "броник 40лвл": [
+    "Armor Lv. 40",
+    "Armadura Niv. 40",
+    "Zırh Sv. 40"
+  ],
+  "броник 40 лвл": [
+    "Armor Lv. 40",
+    "Armadura Niv. 40",
+    "Zırh Sv. 40"
+  ],
+  "40 лвл": [
+    "Lv. 40",
+    "Niv. 40",
+    "Sv. 40"
+  ],
+  "прицел 40лвл": [
+    "Scope Lv. 40",
+    "Mira Niv. 40",
+    "Dürbün Sv. 40"
+  ],
+  "шлем 40лвл": [
+    "Helmet Lv. 40",
+    "Casco Niv. 40",
+    "Miğfer Sv. 40"
+  ],
+  "шлем 40 лвл": [
+    "Helmet Lv. 40",
+    "Casco Niv. 40",
+    "Miğfer Sv. 40"
+  ],
+  "пушка 2 звезды": [
+    "Gun 2★",
+    "Arma 2★",
+    "Silah 2★"
+  ],
+  "2 звезды": [
+    "2★",
+    "2★",
+    "2★"
+  ],
+  "броник 2 звезды": [
+    "Armor 2★",
+    "Armadura 2★",
+    "Zırh 2★"
+  ],
+  "пушка 40 лвл": [
+    "Gun Lv. 40",
+    "Arma Niv. 40",
+    "Silah Sv. 40"
+  ],
+  "прицел 40 лвл": [
+    "Scope Lv. 40",
+    "Mira Niv. 40",
+    "Dürbün Sv. 40"
+  ],
+  "шлем 2 звезды": [
+    "Helmet 2★",
+    "Casco 2★",
+    "Miğfer 2★"
+  ],
+  "пушка 4 звезды": [
+    "Gun 4★",
+    "Arma 4★",
+    "Silah 4★"
+  ],
+  "4 звезды": [
+    "4★",
+    "4★",
+    "4★"
+  ],
+  "прицел 2 звезды": [
+    "Scope 2★",
+    "Mira 2★",
+    "Dürbün 2★"
+  ],
+  "броник 4 звезды": [
+    "Armor 4★",
+    "Armadura 4★",
+    "Zırh 4★"
+  ],
+  "шлем 4 звезды": [
+    "Helmet 4★",
+    "Casco 4★",
+    "Miğfer 4★"
+  ],
+  "прицел 4 звезды": [
+    "Scope 4★",
+    "Mira 4★",
+    "Dürbün 4★"
+  ],
+  "Монро 4★ → Картер 4★ → Дирк 4★ → Арнольд 4★ → Люциан 4★ → Монро 5★ → Дирк 5★ → Арнольд 5★ → Люциан 5★ → Картер 5★": [
+    "Monroe 4★ → Carter 4★ → Dirk 4★ → Arnold 4★ → Lucian 4★ → Monroe 5★ → Dirk 5★ → Arnold 5★ → Lucian 5★ → Carter 5★",
+    "Monroe 4★ → Carter 4★ → Dirk 4★ → Arnold 4★ → Lucian 4★ → Monroe 5★ → Dirk 5★ → Arnold 5★ → Lucian 5★ → Carter 5★",
+    "Monroe 4★ → Carter 4★ → Dirk 4★ → Arnold 4★ → Lucian 4★ → Monroe 5★ → Dirk 5★ → Arnold 5★ → Lucian 5★ → Carter 5★"
+  ],
+  "Лия 4★ → Катя 4★ → Бекка 4★ → Сайлас 4★ → Вирджилио 4★ → Лия 5★ → Бекка 5★ → Катя 5★ → Сайлас 5★ → Вирджилио 5★": [
+    "Leah 4★ → Katya 4★ → Becca 4★ → Silas 4★ → Virgilio 4★ → Leah 5★ → Becca 5★ → Katya 5★ → Silas 5★ → Virgilio 5★",
+    "Leah 4★ → Katya 4★ → Becca 4★ → Silas 4★ → Virgilio 4★ → Leah 5★ → Becca 5★ → Katya 5★ → Silas 5★ → Virgilio 5★",
+    "Leah 4★ → Katya 4★ → Becca 4★ → Silas 4★ → Virgilio 4★ → Leah 5★ → Becca 5★ → Katya 5★ → Silas 5★ → Virgilio 5★"
+  ],
+  "[DraG] · SERVER 104": [
+    "[DraG] · SERVER 104",
+    "[DraG] · SERVIDOR 104",
+    "[DraG] · SUNUCU 104"
+  ],
+  "Язык": [
+    "Language",
+    "Idioma",
+    "Dil"
+  ]
+};
+  const languages = ['ru','en','es','tr'];
+  const picker = document.getElementById('site-language');
+  const storageKey = 'goldendragon.language';
+  // Capture original text after the gear panels are built. Never translate player names.
+  const bindings = [];
+  function bind(node, attr, original) {
+    const key = original.trim();
+    if (!Object.hasOwn(dictionary,key)) return;
+    bindings.push(lang => {
+      const value = lang === 'ru' ? original : original.replace(key, () => dictionary[key][languages.indexOf(lang)-1]);
+      if (attr) node.setAttribute(attr,value);
+      else node.data = value;
+    });
+  }
+  for (const el of document.querySelectorAll('*:not(script,style,option)')) {
+    if (el.closest('.roster,.officer h3,.calendar-player,.train-calendar-accordion small')) continue;
+    for (const node of el.childNodes) if (node.nodeType === 3) bind(node,null,node.data);
+    for (const attr of ['aria-label','title','alt','placeholder']) {
+      if (el.hasAttribute(attr)) bind(el,attr,el.getAttribute(attr));
+    }
+  }
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    picker.value = lang;
+    document.getElementById('lang-code').textContent = lang.toUpperCase();
+    document.documentElement.style.setProperty('--driver', JSON.stringify(lang === 'ru' ? 'Машинист' : dictionary['Машинист'][languages.indexOf(lang)-1]));
+    bindings.forEach(update => update(lang));
+    document.dispatchEvent(new Event('dragon-language'));
+  }
+  let saved;
+  try { saved = localStorage.getItem(storageKey); } catch {}
+  apply(languages.includes(saved) ? saved : 'ru');
+  picker.addEventListener('change', () => {
+    const anchor = [...document.querySelectorAll('main > section, main > article, main details[open], main h3, main tr, main p')]
+      .find(el => el.getBoundingClientRect().top >= 70 && el.getBoundingClientRect().top < innerHeight);
+    const before = anchor?.getBoundingClientRect().top;
+    apply(picker.value);
+    if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top-before,behavior:'instant'});
+    try { localStorage.setItem(storageKey,picker.value); } catch {}
+  });
+})();
+</script>
+
 </body>
 </html>
