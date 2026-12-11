@@ -136,6 +136,7 @@
   .day-card.reserve p{max-width:36ch;margin:10px 0 0;color:var(--ash-dim);font:italic 16px/1.45 'Cormorant Garamond',serif}.day-card.weekend{background:radial-gradient(circle at 50% 18%,rgba(184,138,50,.10),transparent 34%),linear-gradient(180deg,rgba(31,20,13,.98),rgba(18,11,7,.98))}.day-card.weekend h4{font-size:18px;color:var(--gold-hot)}.day-card.weekend .day-icon{filter:drop-shadow(0 0 12px rgba(184,138,50,.34))}
 
 
+  .train-calendar-accordion [hidden]{display:none!important}
   /* TRAIN CALENDAR – collapsible, data-driven from the alliance rota */
   .train-calendar-accordion{max-width:none;margin:28px 0 0;border-color:rgba(210,163,58,.24);background:linear-gradient(180deg,rgba(14,12,10,.96),rgba(6,9,13,.97))}
   .train-calendar-accordion .rules-summary{background:linear-gradient(90deg,rgba(198,154,43,.13),rgba(39,139,197,.05),transparent)}
@@ -1189,6 +1190,39 @@
 </table>
 </div>
 </details>
+<script>
+(() => {
+  const panel = document.querySelector('.train-calendar-accordion');
+  const wrap = panel.querySelector('.train-calendar-wrap');
+  const summary = panel.querySelector('small');
+  const rows = Array.from(panel.querySelectorAll('tbody tr'), row => {
+    const label = row.cells[0].textContent;
+    const [day, month, year] = label.split('.').map(Number);
+    return {row, label, date: Date.UTC(year, month - 1, day)};
+  });
+  const moscow = new Intl.DateTimeFormat('ru-RU', {
+    timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  let lastStart;
+  function refresh() {
+    const [day, month, year] = moscow.format(new Date()).split('.').map(Number);
+    const today = new Date(Date.UTC(year, month - 1, day));
+    const start = today.setUTCDate(day - (today.getUTCDay() + 6) % 7 - 7);
+    if (start === lastStart) return;
+    lastStart = start;
+    for (const {row, date} of rows) row.hidden = date < start;
+    const first = rows.find(item => !item.row.hidden);
+    wrap.hidden = !first;
+    summary.textContent = first
+      ? first.label + ' — ' + rows[rows.length - 1].label + ' · прочерк означает, что данных нет'
+      : 'Новых назначений пока нет';
+  }
+  refresh();
+  setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', refresh);
+  panel.addEventListener('toggle', refresh);
+})();
+</script>
 <a class="back-to-top" href="#">↑ Наверх, к оглавлению</a>
 </article>
 <article class="article rules-article" id="ustav">
