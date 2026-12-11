@@ -1,0 +1,178 @@
+"""Check the modular page over HTTP and each recovery file in isolation."""
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import shutil
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+PANEL = '.train-calendar-accordion'
+LANGS = ('ru', 'en', 'es', 'tr')
+MOSCOW = timezone(timedelta(hours=3))
+
+
+def read(path):
+    return (ROOT / path).read_text(encoding='utf-8')
+
+
+def data(name):
+    return json.loads(read(name + '.json'))
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+@contextmanager
+def server():
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(ROOT))) as http:
+        thread = Thread(target=http.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f'http://127.0.0.1:{http.server_port}/'
+        finally:
+            http.shutdown()
+            thread.join()
+
+
+def change_language(page, code):
+    page.select_option('#site-language', code)
+    page.wait_for_function('code => document.documentElement.lang === code', arg=code)
+    assert page.locator('#lang-code').text_content() == code.upper()
+
+
+def check_calendar(page):
+    rows = page.locator(PANEL + ' tbody tr')
+    cells = rows.evaluate_all('rs => rs.map(r => [...r.cells].map(c => c.textContent))')
+    dates = [datetime.strptime(r[0], '%d.%m.%Y').replace(tzinfo=MOSCOW) for r in cells]
+    assert dates
+    monday = dates[0] + timedelta(days=14 - dates[0].weekday())
+    # Sunday to Monday in Moscow, even for a browser set to New York time.
+    for instant in (monday - timedelta(seconds=1), monday, dates[-1] + timedelta(days=15)):
+        page.clock.set_fixed_time(instant)
+        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        start = instant.date() - timedelta(days=7 + instant.weekday())
+        kept = [r[0] for d, r in zip(dates, cells) if d.date() >= start]
+        assert page.locator(PANEL + ' tbody tr:not([hidden]) td:first-child').all_text_contents() == kept
+        assert page.locator(PANEL + ' .train-calendar-wrap').is_hidden() == (not kept)
+        if kept:
+            assert page.locator(PANEL + ' small').inner_text().startswith(kept[0])
+    page.clock.set_fixed_time(monday)
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    return [[r[0], r[2], r[3], r[4], r[5]] for r in cells]
+
+
+def check_data(page, rows):
+    roster = data('data/members')
+    weekdays = 'Понедельник Вторник Среда Четверг Пятница'.split()
+    assert page.locator('.roster li').all_text_contents() == [n for day in weekdays for n in roster[day]]
+    positions = ('leader', 'steward', 'goddess', 'recruiter', 'commander')
+    officers = data('data/leadership')
+    assert page.locator('.officer h3').all_text_contents() == [officers[k] for k in positions]
+    trains = data('data/trains')
+    assert rows == [[datetime.fromisoformat(t['date']).strftime('%d.%m.%Y'),
+                     t['driver'], t['driver_rank'], t['vip'], t['vip_rank']] for t in trains]
+
+
+def check_images(page):
+    results = page.evaluate("""async () => {
+      for (const el of document.querySelectorAll('details')) el.open = true;
+      const images = Array.from(document.images);
+      for (const img of images) img.loading = 'eager';
+      await Promise.all(images.map(img => img.decode()));
+      await document.fonts.ready;
+      return [images.length, images.filter(i => !i.naturalWidth).length];
+    }""")
+    assert results[0] > 0 and results[1] == 0, results
+
+
+def check_page(browser, base, backup, width):
+    ctx = browser.new_context(viewport={'width': width, 'height': 844}, timezone_id='America/New_York',
+                              offline=bool(backup), service_workers='block')
+    page = ctx.new_page()
+    page.set_default_timeout(8000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)[:120]))
+    page.on('response', lambda r: errors.append((r.status, r.url[:120])) if r.status >= 400 else None)
+
+    def intercept(route):
+        url = route.request.url
+        if not backup and url.startswith(base):
+            return route.continue_()
+        # The first archived release used optional Google Fonts. Block them too.
+        if backup != 'previous' or not url.startswith(('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')):
+            errors.append(url[:120])
+        route.abort()
+
+    page.route('**/*', intercept)
+    if backup:
+        page.set_content(read('backup/' + backup + '.html'))
+    else:
+        page.goto(base)
+    page.evaluate('document.fonts.ready.then(() => true)')
+    assert not errors, errors
+    assert page.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')]
+        .every(a => !a.hash || document.getElementById(a.hash.slice(1)))""")
+    toggle = page.locator('.nav-toggle')
+    if toggle.is_visible():
+        toggle.click()
+        assert toggle.get_attribute('aria-expanded') == 'true'
+    page.locator('#site-menu a[href="#raspisanie"]').click()
+    assert toggle.get_attribute('aria-expanded') == 'false'
+    page.wait_for_function("location.hash === '#raspisanie'")
+    page.locator(PANEL + ' summary').click()
+    rows = check_calendar(page)
+    if backup != 'previous':
+        check_data(page, rows)
+    page.locator('#snaryazhenie .gear-guide-summary').click()
+    for role in ('tacticians', 'warriors'):
+        page.locator(f'.gear-role-tab[data-role="{role}"]').click()
+        assert page.locator('#gear-' + role + ' .gear-step').first.is_visible()
+    page.locator('#gear-warriors .gear-jump-btn').first.click()
+    assert page.locator('#gear-tacticians').is_visible()
+    page.evaluate("document.querySelector('#rukovodstvo').scrollIntoView({behavior: 'instant'})")
+    page.wait_for_function('''() => [...document.querySelectorAll('.crest')].every(el =>
+        getComputedStyle(el).backgroundImage !== 'none')''')
+    check_images(page)
+    texts = {}
+    for code in LANGS:
+        change_language(page, code)
+        if backup != 'previous':
+            locale = data('languages/' + code)
+            assert page.locator('#site-menu a[href="#raspisanie"]').inner_text() == locale['train']
+            assert locale['calendar_dash'] in page.locator(PANEL + ' small').inner_text()
+            check_data(page, rows)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (backup, code, width)
+        texts[code] = page.evaluate("""() => [document.title, ...Array.from(
+          document.querySelectorAll('body *:not(style,script)'), el =>
+          [el.getAttribute('aria-label'), el.getAttribute('alt'), el.getAttribute('title'),
+           ...[...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data.trim())]) ]""")
+    if not backup:
+        page.reload()
+        page.wait_for_function("document.documentElement.lang === 'tr'")
+    change_language(page, 'ru')
+    assert not errors, errors
+    ctx.close()
+    print(f"{width}px {backup or 'site'} OK", flush=True)
+    return texts
+
+
+def main():
+    with server() as base, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+        for width in (390, 1280, 320):
+            live = check_page(browser, base, None, width)
+            portable = check_page(browser, base, 'index', width)
+            assert live == portable, 'Text or accessibility labels differ in the backup'
+            check_page(browser, base, 'previous', width)
+        browser.close()
+
+
+if __name__ == '__main__':
+    main()
