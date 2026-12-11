@@ -1,0 +1,47 @@
+/* GoldenDRAGON — руководство */
+  #rukovodstvo{--crests:url("../images/alliance/leader.webp");padding-top:28px}
+  .council{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px;text-align:center}
+  .officer{isolation:isolate;position:relative;padding:10px 3px 19px;background:radial-gradient(ellipse at 50% 10%,#28180f,#0e0a08 76%);border:1px solid #56391c;box-shadow:inset 0 0 0 4px #100b07,inset 0 0 0 5px #372410}
+  .officer::after{content:"";position:absolute;bottom:1px;left:calc(50% - 4px);width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,#fff2ab,#aa611b);box-shadow:0 0 9px #e9922744}
+  .officer:first-child{grid-column:1/-1;background:#0e0a08;box-shadow:none;border:0;padding:0 0 10px}
+  .officer:first-child::after{display:none}
+  .crest{display:block;width:min(100%,192px);aspect-ratio:1.15;margin:auto;background:var(--crests) var(--pos) 88.5% /400% auto no-repeat;mix-blend-mode:lighten}
+  .officer:first-child .crest{width:min(100%,375px);aspect-ratio:2;background-size:200% auto;background-position:center top}
+  .office{display:block;font:bold 17px/1.4 Georgia,serif;color:#f3bd55;margin-top:7px}
+  .officer h3{font:600 clamp(16px,1.65vw,21px)/1.3 Georgia,serif;color:#ffefd2;margin:3px 0 0}
+  .officer:first-child h3{font-size:28px;letter-spacing:1px}
+  .office b{display:inline-block;padding:3px 4px 6px;margin-right:6px;vertical-align:2px;font:bold 12px Arial;color:#2d1704;background:linear-gradient(120deg,#c48b27,#fff1ac,#d99831);clip-path:polygon(0 0,100% 0,100% 73%,50% 100%,0 73%)}
+  @media(hover:hover) and (prefers-reduced-motion:no-preference){
+    .crest{transition:transform .25s,filter .25s}
+    .officer:hover .crest{transform:translateY(-3px);filter:brightness(1.14)}
+  }
+  @media(max-width:800px){
+    .council{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .officer h3{font-size:clamp(13px,3.8vw,19px)}
+    .office{font-size:clamp(14px,3.9vw,17px)}
+    .officer{padding-bottom:14px}
+    .officer:first-child .crest{width:min(85%,310px)}
+  }
+
+  .officer[data-role]{background:none;border:0;box-shadow:none;padding-top:14px}
+  .officer[data-role]::after{display:none}
+  .officer[data-role] .crest{
+    background-image:url("../images/alliance/orders.webp");
+    background-size:200% auto;background-position:var(--order);
+    width:min(84%,158px);aspect-ratio:1;margin-bottom:16px;
+    mix-blend-mode:normal;filter:drop-shadow(0 6px 5px #000b);
+  }
+  .officer[data-role="steward"] .crest{clip-path:polygon(0 0,100% 0,100% 100%,72% 100%,57% 89%,45% 89%,32% 100%,0 100%)}
+  .officer[data-role="recruiter"] .crest{clip-path:polygon(0 0,96% 0,96% 35%,100% 60%,100% 100%,0 100%)}
+  .officer[data-role="steward"]{--order:0 0}
+  .officer[data-role="goddess"]{--order:100% 0}
+  .officer[data-role="recruiter"]{--order:0 100%}
+  .officer[data-role="commander"]{--order:100% 100%}
+  @media(hover:hover) and (prefers-reduced-motion:no-preference){
+    .officer[data-role]:hover .crest{filter:drop-shadow(0 6px 10px #cc83294d) brightness(1.1)}
+  }
+
+/* The two large sprites are only needed when the council approaches the viewport. */
+@media (scripting: enabled) {
+  #rukovodstvo:not(.nearby) .crest {background-image:none}
+}

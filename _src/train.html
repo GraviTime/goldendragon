@@ -1,0 +1,65 @@
+<article class="article" id="raspisanie" style="--day-color:#c69a2b;">
+<p class="article-label">{{text:section_02}}</p>
+<h2>{{text:train_schedule}}</h2>
+<p data-message="weekday_roster" data-count="{{size}}">{{description}}</p>
+<div class="schedule-grid">
+<div class="day-card" style="--day-color:#c69a2b;">
+<div class="day-head">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.8 21.5 3 14.2 22l-3.1-7.2-8.6 2Z"/><path d="m11.1 14.8 4.8-4.6"/></svg></span>
+<div><h4>{{text:monday}}</h4><span class="day-count" data-message="passengers" data-count="{{total:0}}">{{count:0}}</span></div>
+</div>
+<div class="roster">{{roster:0}}</div>
+</div>
+<div class="day-card" style="--day-color:#278bc5;">
+<div class="day-head">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10h8v11M13 21V6h6v15M3 10l6-6 6 6M15 6h4M7.5 13h3M7.5 16h3M16 10h1M16 13h1M16 16h1"/></svg></span>
+<div><h4>{{text:tuesday}}</h4><span class="day-count" data-message="passengers" data-count="{{total:1}}">{{count:1}}</span></div>
+</div>
+<div class="roster">{{roster:1}}</div>
+</div>
+<div class="day-card" style="--day-color:#2e9b58;">
+<div class="day-head">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="9.5" r="5.5"/><path d="m14 14 6.5 6.5M7 9.5h5M9.5 7v5M16 3h5v5M18.5 5.5v0"/></svg></span>
+<div><h4>{{text:wednesday}}</h4><span class="day-count" data-message="passengers" data-count="{{total:2}}">{{count:2}}</span></div>
+</div>
+<div class="roster">{{roster:2}}</div>
+</div>
+<div class="day-card" style="--day-color:#a34ad4;">
+<div class="day-head">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v1.2a5.2 5.2 0 0 0 10.4 0V7a4 4 0 0 0-4-4"/><path d="M4.5 21v-2.1a5.8 5.8 0 0 1 5.8-5.8h3.4a5.8 5.8 0 0 1 5.8 5.8V21M9 17l3 2 3-2"/></svg></span>
+<div><h4>{{text:thursday}}</h4><span class="day-count" data-message="passengers" data-count="{{total:3}}">{{count:3}}</span></div>
+</div>
+<div class="roster">{{roster:3}}</div>
+</div>
+<div class="day-card" style="--day-color:#d93b3b;">
+<div class="day-head">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 4 4-3 3-4-4M19 3l-4 4 3 3 4-4M4 20l6-6M20 20l-6-6M8 14l6-6M10 8l6 6"/><path d="m3 21 5-5M21 21l-5-5"/></svg></span>
+<div><h4>{{text:friday}}</h4><span class="day-count" data-message="passengers" data-count="{{total:4}}">{{count:4}}</span></div>
+</div>
+<div class="roster">{{roster:4}}</div>
+</div>
+<div class="day-card reserve weekend" style="--day-color:#b88a32;">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-5 6-8 9-10 3 2 6 5 9 10-2-1-4-1-5 1-1-2-3-2-4-1-1-2-3-2-4-1-1-2-3-2-5 2Z"/><path d="M6 5 4 3M18 5l2-2M9 9l1-2 2 2 2-2 1 2"/></svg></span>
+<h4>{{text:saturday_sunday}}</h4>
+<span class="day-count">{{text:20_seats_open_roster}}</span>
+<p>{{text:no_fixed_roster_vip_turns_follow}}</p>
+</div>
+</div>
+<details class="rules-accordion train-calendar-accordion" data-labels="{{labels}}">
+<summary class="rules-summary">
+<span class="rules-summary-mark" aria-hidden="true">▦</span>
+<span class="rules-summary-text"><strong>{{text:driver_and_vip_calendar}}</strong><small>{{period}} · {{dash}}</small></span>
+<span class="rules-summary-toggle" aria-hidden="true">+</span>
+</summary>
+<div class="train-calendar-wrap">
+<table class="train-calendar-table">
+<thead><tr><th>{{text:date}}</th><th>{{text:day}}</th><th>{{text:driver}}</th><th>{{text:rank}}</th><th>VIP</th><th>{{text:rank}}</th></tr></thead>
+<tbody>
+{{calendar}}
+</tbody>
+</table>
+</div>
+</details>
+
+<a class="back-to-top" href="#">{{text:back_to_contents}}</a>
+</article>
