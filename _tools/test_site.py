@@ -92,6 +92,57 @@ def check_images(page):
     assert results[0] > 0 and results[1] == 0, results
 
 
+def open_section(page, slug):
+    page.evaluate("slug => location.hash = slug", slug)
+    page.wait_for_function('slug => !!document.getElementById(slug).offsetWidth', arg=slug)
+
+
+def check_navigation(page):
+    page.locator('.hero .gold').click()
+    page.wait_for_function("location.hash === '#taktika'")
+    page.locator('a.chapter.heroes').click()
+    page.locator('#geroi').wait_for()
+    topics = page.locator('#geroi .topics-toggle')
+    if topics.is_visible():
+        topics.click()
+    page.locator('#geroi .topic-links a').last.click()
+    page.wait_for_function("location.hash.includes('skills')")
+    page.locator('.find').click()
+    search = page.locator('#search-box input')
+    search.fill('Казарм')
+    page.locator('.search-results a[href="#soldaty"]').click()
+    page.wait_for_function("location.hash === '#soldaty'")
+    assert not page.locator('#search-box').is_visible()
+    if page.locator('.nav-toggle').is_visible():
+        page.locator('.nav-toggle').click()
+    page.locator('[aria-controls="guide-links"]').click()
+    page.locator('#guide-links a[href="#snaryazhenie"]').click()
+    page.wait_for_function("location.hash === '#snaryazhenie'")
+
+
+def check_train(page):
+    search = page.locator('.player-search input')
+    nick = page.locator('#vip tbody tr:not([hidden]) .calendar-player').all_text_contents()
+    player = next(n for n in nick if n != '—')
+    search.fill(player)
+    assert page.locator('#vip tbody tr:not([hidden])').count() > 0
+    search.fill('no-player-998877')
+    assert page.locator('.no-trips').is_visible()
+    page.locator('.rail-tabs a[href="#passengers"]').click()
+    page.locator('#passengers').wait_for()
+    search.fill(data('data/members')['Понедельник'][0])
+    assert page.locator('.roster li:visible').count() >= 1
+    search.fill('no-player-998877')
+    assert page.locator('.no-members').is_visible()
+    page.locator('.rail-tabs a[href="#vip"]').click()
+    page.locator('#vip').wait_for()
+    page.locator('.today').click()
+    assert page.locator('#vip tr.is-today').count() == 1
+    page.locator('.nav-brand').click()
+    page.locator('.effect-toggle').click()
+    assert page.locator('.effect-toggle').get_attribute('aria-pressed') == 'false'
+
+
 def check_page(browser, base, backup, width):
     ctx = browser.new_context(viewport={'width': width, 'height': 844}, timezone_id='America/New_York',
                               offline=bool(backup), service_workers='block')
@@ -126,20 +177,30 @@ def check_page(browser, base, backup, width):
     page.locator('#site-menu a[href="#raspisanie"]').click()
     assert toggle.get_attribute('aria-expanded') == 'false'
     page.wait_for_function("location.hash === '#raspisanie'")
-    page.locator(PANEL + ' summary').click()
+    modern = page.locator('#home').count() > 0
+    if not modern:
+        page.locator(PANEL + ' summary').click()
     rows = check_calendar(page)
     if backup != 'previous':
         check_data(page, rows)
-    page.locator('#snaryazhenie .gear-guide-summary').click()
+    if modern:
+        check_train(page)
+        check_navigation(page)
+    else:
+        page.locator('#snaryazhenie .gear-guide-summary').click()
     for role in ('tacticians', 'warriors'):
         page.locator(f'.gear-role-tab[data-role="{role}"]').click()
         assert page.locator('#gear-' + role + ' .gear-step').first.is_visible()
     page.locator('#gear-warriors .gear-jump-btn').first.click()
     assert page.locator('#gear-tacticians').is_visible()
+    if modern:
+        open_section(page, 'rukovodstvo')
     page.evaluate("document.querySelector('#rukovodstvo').scrollIntoView({behavior: 'instant'})")
     page.wait_for_function('''() => [...document.querySelectorAll('.crest')].every(el =>
         getComputedStyle(el).backgroundImage !== 'none')''')
     check_images(page)
+    if modern:
+        open_section(page, 'raspisanie')
     texts = {}
     for code in LANGS:
         change_language(page, code)
@@ -148,7 +209,14 @@ def check_page(browser, base, backup, width):
             assert page.locator('#site-menu a[href="#raspisanie"]').inner_text() == locale['train']
             assert locale['calendar_dash'] in page.locator(PANEL + ' small').inner_text()
             check_data(page, rows)
-        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (backup, code, width)
+        if modern:
+            for section in ('home', 'geroi', 'snaryazhenie', 'stroitelstvo', 'soldaty',
+                            'alliance', 'ustav', 'vs-week', 'season-1', 'passengers', 'vip'):
+                open_section(page, section)
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (
+                    backup, section, code, width)
+        else:
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (backup, code, width)
         texts[code] = page.evaluate("""() => [document.title, ...Array.from(
           document.querySelectorAll('body *:not(style,script)'), el =>
           [el.getAttribute('aria-label'), el.getAttribute('alt'), el.getAttribute('title'),
