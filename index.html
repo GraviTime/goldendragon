@@ -1,29 +1,84 @@
 <!DOCTYPE html>
-
 <html lang="ru">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="theme-color" content="#090b0f"/>
 <title>GoldenDRAGON – Альянс, сервер 104</title>
-<link rel="stylesheet" href="css/fonts.css?v=58abd3cbc9d9">
-<link rel="stylesheet" href="css/main.css?v=2c5dd84cc2e8">
-<link rel="stylesheet" href="css/mobile.css?v=419bffaf0382">
-<link rel="stylesheet" href="css/desktop.css?v=66324a86ef6d">
+<link rel="stylesheet" href="css/fonts.css?v=3072384ebe0e">
+<link rel="stylesheet" href="css/main.css?v=ab102843a506">
 <link rel="stylesheet" href="css/guides.css?v=64fbb337df28">
-<link rel="stylesheet" href="css/season.css?v=996e8a47b6df">
+<link rel="stylesheet" href="css/season.css?v=41bc0f28b3e9">
 <link rel="stylesheet" href="css/leadership.css?v=84086b7594c9">
-<link rel="stylesheet" href="css/language.css?v=e0ace90ac349">
+<link rel="stylesheet" href="css/navigation.css?v=03f356ef2b6e">
+<link rel="stylesheet" href="css/kingdom.css?v=2a516cb01ba3">
+<link rel="stylesheet" href="css/reader.css?v=4983683c945f">
+<link rel="stylesheet" href="css/mobile.css?v=fc690a9f8906">
 </head>
-<body>
-<nav>
+<body id="top">
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2.5-10-2v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5.5 8l3 .5M15.5 8.5l3-.5M5.5 12l3 .5M15.5 12.5l3-.5"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><path d="M7 3h10c1.7 0 3 1.3 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6c0-1.7 1.3-3 3-3ZM4 6h16M4 11h16M12 6v5M7 18l-3 4m13-4 3 4M6 20h12"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 17 2 6l6 5 4-8 4 8 6-5-2 11Zm1 3h14m-7-9-1.4 2 1.4 2 1.4-2z"/></symbol>
+<symbol id="i-castle" viewBox="0 0 24 24"><path d="M3 21V12L2 9h6V7l4-5 4 5v2h6l-1 3v9H3ZM8 9v12M16 9v12M2 9V7m3 2V7m14 2V7m3 2V7M8 7h8m-4 3v2m-2 9v-4a2 2 0 1 1 4 0v4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2c2 2 5 3 9 3 0 10-2 13-9 17C5 18 3 15 3 5c4 0 7-1 9-3Zm0 5-3 5 3 5 3-5Z"/></symbol>
+<symbol id="i-blades" viewBox="0 0 24 24"><path d="m3 2 4 1 12 13-3 3L3 6zm11 18 6-6m-2 4 4 4M14 7l3-4 4-1-1 4-3 3m-7 5-3 4-2-2 3-4m-4 2 6 6M2 22l4-4"/></symbol>
+<symbol id="i-sword" viewBox="0 0 24 24"><path d="m7 14 11-11 4-1-1 4-11 11m-6-5 8 8M2 22l6-6M2 20l2 2M11 13l6-6"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 2h14a2 2 0 0 1 2 2v3h-4M8 2a3 3 0 0 0-3 3v12H2v2c0 2 1 3 3 3h11c2 0 3-1 3-3V5a3 3 0 0 1 2-3M5 17h9v2a3 3 0 0 0 3 3M9 8h6m-6 4h5"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m1 2a6 6 0 0 1 5 6v1"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 10 22 12Q13 13 12 24Q11 13 2 12Q11 10 12 0Z"/></symbol>
+</defs>
+</svg>
+<nav class="masthead" aria-label="Меню">
 <div class="nav-inner">
-<span class="nav-brand">
+<a class="nav-brand" href="#home" aria-label="GoldenDRAGON">
 <img alt="" class="nav-logo" width="120" height="120" src="images/alliance/logo.webp?v=e76aa979a9f5"/>
-<span class="clan-title">GoldenDRAGON</span> <span class="server-tag" style="color:var(--ash-dim); font-weight:400; font-family:'Cormorant Garamond',serif; font-size:15px;">· 104</span>
-</span>
+<span>Golden<span>Dragon</span></span>
+</a>
+<div class="nav-links" id="site-menu">
+<a href="#home" data-nav="home">Главная</a>
+<div class="nav-folder">
+<button type="button" data-nav="guides" aria-controls="guide-links" aria-expanded="false">Гайды<svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></button>
+<div class="sub-menu" id="guide-links">
+<a href="#taktika"><svg aria-hidden="true" class="icon i-book"><use href="#i-book"></use></svg>Все гайды</a>
+<a href="#geroi"><svg aria-hidden="true" class="icon i-crown"><use href="#i-crown"></use></svg>Герои</a>
+<a href="#snaryazhenie"><svg aria-hidden="true" class="icon i-sword"><use href="#i-sword"></use></svg>Снаряжение</a>
+<a href="#stroitelstvo"><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>Строительство</a>
+<a href="#soldaty"><svg aria-hidden="true" class="icon i-shield"><use href="#i-shield"></use></svg>Солдаты</a>
+</div>
+</div>
+<a href="#raspisanie" data-nav="train">Поезд</a>
+<div class="nav-folder">
+<button type="button" data-nav="events" aria-controls="event-links" aria-expanded="false">События<svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></button>
+<div class="sub-menu" id="event-links">
+<a href="#vs-week"><svg aria-hidden="true" class="icon i-blades"><use href="#i-blades"></use></svg>Дуэль альянсов VS</a>
+<a href="#season-1"><svg aria-hidden="true" class="icon i-shield"><use href="#i-shield"></use></svg>Сезон 1</a>
+</div>
+</div>
+<div class="nav-folder">
+<button type="button" data-nav="alliance" aria-controls="alliance-links" aria-expanded="false">Альянс<svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></button>
+<div class="sub-menu" id="alliance-links">
+<a href="#alliance"><svg aria-hidden="true" class="icon i-shield"><use href="#i-shield"></use></svg>О нас</a>
+<a href="#rukovodstvo"><svg aria-hidden="true" class="icon i-crown"><use href="#i-crown"></use></svg>Руководство</a>
+<a href="#ustav"><svg aria-hidden="true" class="icon i-scroll"><use href="#i-scroll"></use></svg>Правила</a>
+<a href="#novosti"><svg aria-hidden="true" class="icon i-star"><use href="#i-star"></use></svg>Новости</a>
+</div>
+</div>
+</div>
+<div class="nav-controls">
+<button class="icon-button find" aria-label="Поиск по сайту" aria-haspopup="dialog" type="button"><svg aria-hidden="true" class="icon i-search"><use href="#i-search"></use></svg></button>
 <label class="lang-picker">
-<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
-<span aria-hidden="true" id="lang-code">RU</span>
+<svg aria-hidden="true" class="icon i-globe"><use href="#i-globe"></use></svg><span aria-hidden="true" id="lang-code">RU</span><svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg>
 <select id="site-language" aria-label="Язык">
 <option value="ru" lang="ru">Русский</option>
 <option value="en" lang="en">English</option>
@@ -31,205 +86,240 @@
 <option value="tr" lang="tr">Türkçe</option>
 </select>
 </label>
-<button aria-controls="site-menu" aria-expanded="false" class="nav-toggle" type="button">Меню</button>
-<div class="nav-links" id="site-menu">
-<a href="#vs-week">VS</a>
-<a href="#rukovodstvo">Руководство</a>
-<a href="#raspisanie">Поезд</a>
-<a href="#ustav">Правила</a>
-<a href="#taktika">Тактика</a>
-<a href="#season-1">Season 1</a> <a href="#novosti">Новости</a>
+<button aria-controls="site-menu" aria-label="Меню" aria-expanded="false" class="icon-button nav-toggle" type="button"><svg aria-hidden="true" class="icon i-menu"><use href="#i-menu"></use></svg><svg aria-hidden="true" class="icon i-close"><use href="#i-close"></use></svg></button>
 </div>
 </div>
+<span class="reading-progress"></span>
 </nav>
+<dialog id="search-box" aria-label="Поиск по сайту">
+<div class="search-line"><svg aria-hidden="true" class="icon i-search"><use href="#i-search"></use></svg><input type="text" inputmode="search" autocomplete="off" autofocus aria-label="Поиск по сайту" placeholder="Найти гайд или раздел"><button type="button" class="icon-button dismiss" aria-label="Закрыть"><svg aria-hidden="true" class="icon i-close"><use href="#i-close"></use></svg></button></div>
+<div class="search-results"></div><p class="empty-search" hidden>Ничего не найдено. Попробуй другое слово.</p>
+</dialog>
+<main>
+<div class="view landing" id="home" data-group="home">
 <header class="hero">
-<div class="cover-copy"><span>[DraG] · SERVER 104</span><span>ВМЕСТЕ МЫ СИЛЬНЕЕ</span></div>
-<div aria-hidden="true" class="hero-frame"></div>
-<div aria-hidden="true" class="mobile-title-bright">
-<div class="m-title">GOLDEN DRAGON</div>
-<div class="m-meta">[DraG] · SERVER 104</div>
-<div class="m-motto">ВМЕСТЕ МЫ СИЛЬНЕЕ</div>
+<div class="panorama" aria-hidden="true"><span class="eye"></span></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div class="wrap hero-copy">
+<p class="kicker"><span></span><b>Альянс</b> <em>[DraG]</em> <i></i> СЕРВЕР 104</p>
+<h1 aria-label="Golden Dragon"><span>Golden</span> <span>Dragon</span></h1>
+<p class="motto">Одна команда. Одна цель. Одна победа.</p>
+<div class="actions">
+<a class="action gold" href="#taktika"><svg aria-hidden="true" class="icon i-book"><use href="#i-book"></use></svg>Все гайды</a>
+<a class="action outline" href="#raspisanie"><svg aria-hidden="true" class="icon i-train"><use href="#i-train"></use></svg>Поезд альянса</a>
 </div>
-<div class="hero-content">
-<div class="hero-kicker">АЛЬЯНС • 104 СЕРВЕР</div>
-<h1>GoldenDRAGON</h1>
-<p class="tag-line">[DraG] ОДНА КОМАНДА · ОДНА ЦЕЛЬ</p>
-<p class="tagline">Вместе мы сильнее. Одна команда, одна цель, одна победа – а по пути ещё и мемы.</p>
 </div>
+<button type="button" class="effect-toggle icon-button" aria-label="Анимация обложки" aria-pressed="true" title="Анимация обложки"><svg aria-hidden="true" class="icon i-pause"><use href="#i-pause"></use></svg><svg aria-hidden="true" class="icon i-play"><use href="#i-play"></use></svg></button>
 </header>
-<main class="wrap">
-<section class="intro">
-<h2>О нас</h2>
-<p class="section-lead">Штаб альянса, где правила понятны, поезд расписан, а мемы считаются стратегическим ресурсом.</p>
-<div class="manifest">
-<p>Торгуем <span class="flame-word">хорошим настроением</span>, собираем трофеи, проводим независимую экспертизу чувства юмора. Вход – с улыбкой и фото-доказательствами.</p>
-<p>Любим поболтать, <span class="flame-word">пожечь врагов</span> и создавать мемы быстрее, чем доходим до раскопок.</p>
-</div>
-</section>
-<section class="toc">
-<h2>Оглавление</h2>
-<p class="toc-sub">С чего начать знакомство с альянсом</p>
-<div class="toc-grid">
-<a class="toc-card glow featured" href="#novosti">
-<span class="badge-new">Главное</span>
-<span class="rune"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Z"></path><path d="M8 8h9M8 12h7M8 16h5"></path></svg></span>
-<h3>Новости</h3>
-<p>Главные события альянса, объявления и свежие изменения – всё, что стоит знать прямо сейчас.</p>
+<div class="royal-rule" aria-hidden="true"><span></span><svg aria-hidden="true" class="icon i-star"><use href="#i-star"></use></svg><span></span></div>
+<section class="library wrap" id="taktika">
+<h2 class="section-title"><i></i>Гайды по развитию<i></i></h2>
+<div class="chapters">
+<a href="#geroi" class="chapter heroes">
+<span class="art"></span><span class="chapter-copy"><strong>Герои</strong><small>Отряды, звёзды и навыки</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
 </a>
-<a class="toc-card" href="#vs-week">
-<span class="rune"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"></path><path d="M4 4h4v4M20 4h-4v4M4 20h4v-4M20 20h-4v-4"></path></svg></span>
-<h3>VS</h3>
-<p>Что делать каждый день VS-события – от воскресенья до пятницы, по порядку.</p>
+<a href="#snaryazhenie" class="chapter gear">
+<span class="art"></span><span class="chapter-copy"><strong>Снаряжение</strong><small>Порядок прокачки</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
 </a>
-<a class="toc-card" href="#rukovodstvo">
-<span class="rune"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 10l3 2 5-6 5 6 3-2-2 10H6L4 10Z"></path></svg></span>
-<h3>Команда</h3>
-<p>Кто отвечает за альянс и его развитие.</p>
+<a href="#stroitelstvo" class="chapter city">
+<span class="art"></span><span class="chapter-copy"><strong>Строительство</strong><small>Приоритеты для базы</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
 </a>
-<a class="toc-card" href="#raspisanie">
-<span class="rune"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M5 5h14v14H5z"></path><path d="M8 3v4M16 3v4M3 9h18"></path><path d="M8 13h3M13 13h3M8 16h3"></path></svg></span>
-<h3>Расписание поезда</h3>
-<p>Кто садится в состав по дням недели – мест всего 20, даже если билет на руках.</p>
-</a>
-<a class="toc-card" href="#ustav">
-<span class="rune"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>
-<h3>Правила</h3>
-<p>Правила сервера, городов и взаимодействия между альянсами.</p>
-</a>
-<a class="toc-card" href="#taktika">
-<span class="rune"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="m2 17 10 5 10-5M2 12l10 5 10-5"></path><path d="M12 12v10"></path></svg></span>
-<h3>Тактика</h3>
-<p>Все гайды альянса: строительство, снаряжение, исследования, солдаты и герои.</p>
-</a>
-<a class="toc-card season-toc-card" href="#season-1">
-<span class="rune"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9 3h6M10 3v5l-5.5 9.5A2.3 2.3 0 0 0 6.5 21h11a2.3 2.3 0 0 0 2-3.5L14 8V3"></path><path d="M8 14h8M9 17h6"></path></svg></span>
-<h3>Season 1</h3>
-<p>Вирус, сопротивление, сезонные здания, захват городов и заражённая земля.</p>
+<a href="#soldaty" class="chapter army">
+<span class="art"></span><span class="chapter-copy"><strong>Солдаты</strong><small>Казармы и обучение</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
 </a>
 </div>
 </section>
-<section class="intro" id="rukovodstvo">
-<h2>Руководство</h2>
-<div class="council">
-<div class="officer" style="--pos:50%"><span class="crest" aria-hidden="true"></span>
-<span class="office"><b>R5</b>Глава альянса</span><h3>IRBIS777</h3></div>
-<div class="officer" data-role="steward"><span class="crest" aria-hidden="true"></span>
-<span class="office">Дворецкий</span><h3>Barabashka1234</h3></div>
-<div class="officer" data-role="goddess"><span class="crest" aria-hidden="true"></span>
-<span class="office">Богиня</span><h3>Valkyrja🖤</h3></div>
-<div class="officer" data-role="recruiter"><span class="crest" aria-hidden="true"></span>
-<span class="office">Рекрутер</span><h3>~AMAZONKA~</h3></div>
-<div class="officer" data-role="commander"><span class="crest" aria-hidden="true"></span>
-<span class="office">Полководец</span><h3>Вольдемар34</h3></div>
+<section class="wrap railway">
+<div class="express-art"></div>
+<div class="station">
+<h2>Поезд альянса</h2>
+<p>Узнай, кто ведёт поезд, кому досталось место VIP и в какой день ты едешь.</p>
+<div class="actions">
+<a class="action gold" href="#vip"><svg aria-hidden="true" class="icon i-calendar"><use href="#i-calendar"></use></svg>Машинисты и VIP</a>
+<a class="action outline" href="#passengers"><svg aria-hidden="true" class="icon i-people"><use href="#i-people"></use></svg>Пассажиры</a>
+</div>
 </div>
 </section>
-<article class="article" id="vs-week">
-<p class="article-label">Раздел 01</p>
-<h2>VS</h2>
-<p>Общий план на всю неделю события VS. Порядок принципиален – не переучиваем солдат раньше пятницы и не снимаем галочки со строений раньше вторника.</p><div class="vs-mission-note"><span class="vs-mission-icon">◷</span><div><strong>Время готовности к миссии</strong><span>Рекомендуемое время выполнения заданий · МСК</span></div></div><p class="accordion-hint">Нажмите на день, чтобы развернуть подробности.</p>
-<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Воскресенье</span></span></summary><ul>
-<li>Копим радар.</li>
-<li>Вечером отправляем отряды на сбор ресурсов так, чтобы они вернулись не раньше 5:00 мск.</li>
-<li>Строим, но галочки со строений не снимаем до вторника.</li>
-<li>Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (в пятницу улучшаем по порядку Р3 → Р4 → Р5 → Р6 → Р7, а не с Р3 сразу на Р7 – для этого нужны казармы разного уровня).</li>
-</ul></details>
-<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Понедельник</span><span class="vs-day-time">21:00–01:00</span></span></summary><ul>
-<li>Собираем радар.</li>
-<li>Весь день собираем ресурсы на плитках.</li>
-<li>Улучшаем самолёт.</li>
-<li>Опыт не тратим, но если не хватает до 9 сундуков – можно влить.</li>
-<li>Строим, но галочки со строений не снимаем до вторника.</li>
-<li>Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (порядок обучения – Р3 → Р4 → Р5 → Р6 → Р7).</li>
-</ul></details>
-<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Вторник</span><span class="vs-day-time">5:00–9:00 · 01:00–04:59</span></span></summary><ul>
-<li>Копим радар.</li>
-<li>Отправляем золотые спецоперации и грузовики.</li>
-<li>Снимаем галочки с построек.</li>
-<li>Ускоряем постройки.</li>
-<li>Нанимаем выживших.</li>
-<li>Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (порядок обучения – Р3 → Р4 → Р5 → Р6 → Р7).</li>
-</ul></details>
-<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Среда</span><span class="vs-day-time">17:00–21:00</span></span></summary><ul>
-<li>Собираем радар.</li>
-<li>Исследования – в приоритете вкладка VS.</li>
-<li>Открываем сундуки с компонентами самолёта.</li>
-<li>Строим, но галочки со строений не снимаем.</li>
-<li>Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (порядок обучения – Р3 → Р4 → Р5 → Р6 → Р7).</li>
-</ul></details>
-<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Четверг</span><span class="vs-day-time">13:00–17:00</span></span></summary><ul>
-<li>Копим радар.</li>
-<li>Нанимаем героев.</li>
-<li>Прокачиваем навыки героев (только 1-го отряда).</li>
-<li>Повышаем уровень героев.</li>
-<li>Строим, но галочки со строений не снимаем до вторника.</li>
-<li>Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (порядок обучения – Р3 → Р4 → Р5 → Р6 → Р7).</li>
-</ul></details>
-<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Пятница</span><span class="vs-day-time">17:00–21:00</span></span></summary><ul>
-<li>Собираем радар.</li>
-<li>Строим, но галочки со строений не снимаем до вторника.</li>
-<li>Обучаем солдат, которых рожали всю неделю, строго по порядку: Р3 → Р4 → Р5 → Р6 → Р7 – не перескакиваем с Р3 сразу на Р7, для этого нужны казармы разного уровня.</li>
-</ul></details>
-<blockquote>Если вы закрыли все 9 сундуков и альянс побеждает - откладывайте ресурсы на следующую неделю.</blockquote>
-<a class="back-to-top" href="#">↑ Наверх, к оглавлению</a>
-</article>
-<article class="article" id="raspisanie" style="--day-color:#c69a2b;">
-<p class="article-label">Раздел 02</p>
-<h2>Расписание поезда</h2>
-<p data-message="weekday_roster" data-count="19">В будни состав закреплён за своим днём: по 19 участников на каждый рейс. В субботу и воскресенье состав выбирается случайно из активных участников. Очередь VIP идёт без остановок и продолжается также в выходные; машинист на выходные назначается отдельно по заслугам.</p>
-<div class="schedule-grid">
-<div class="day-card" style="--day-color:#c69a2b;">
-<div class="day-head">
-<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.8 21.5 3 14.2 22l-3.1-7.2-8.6 2Z"/><path d="m11.1 14.8 4.8-4.6"/></svg></span>
-<div><h4>Понедельник</h4><span class="day-count" data-message="passengers" data-count="19">19 человек</span></div>
+<section class="wrap more">
+<h2 class="section-title"><i></i>События и альянс<i></i></h2>
+<div class="more-grid">
+<a href="#vs-week"><svg aria-hidden="true" class="icon i-blades"><use href="#i-blades"></use></svg><span>Дуэль альянсов VS<small>Задачи по дням</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg></a>
+<a href="#season-1"><svg aria-hidden="true" class="icon i-shield"><use href="#i-shield"></use></svg><span>Сезон 1<small>Вирусная угроза</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg></a>
+<a href="#alliance"><svg aria-hidden="true" class="icon i-crown"><use href="#i-crown"></use></svg><span>Альянс<small>О нас и руководство</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg></a>
+<a href="#ustav"><svg aria-hidden="true" class="icon i-scroll"><use href="#i-scroll"></use></svg><span>Правила<small>Правила сервера</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg></a>
 </div>
-<div class="roster"><ol start="1"><li>IRBIS777</li><li>Valkyrja</li><li>Бао-Баб</li><li>GooTanTak</li><li>Zksu</li><li>seahunter</li><li>CrusherKilla</li><li>Kot-Obormot</li><li>Dmitryvl90</li><li>Daenerys</li></ol>
-<ol start="11"><li>Reyb</li><li>Nomun</li><li>CaesaR</li><li>Хесед</li><li>формула1</li><li>Артуридзе</li><li>AVNASTYS</li><li>HiCo</li><li>Adelaida</li></ol></div>
+</section>
 </div>
-<div class="day-card" style="--day-color:#278bc5;">
-<div class="day-head">
-<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10h8v11M13 21V6h6v15M3 10l6-6 6 6M15 6h4M7.5 13h3M7.5 16h3M16 10h1M16 13h1M16 16h1"/></svg></span>
-<div><h4>Вторник</h4><span class="day-count" data-message="passengers" data-count="19">19 человек</span></div>
+<div class="wrap reader">
+<div class="reader-tools">
+<a class="return" href="#home"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Главная</a>
+<a class="return-library" href="#taktika"><svg aria-hidden="true" class="icon i-book"><use href="#i-book"></use></svg>Все гайды</a>
 </div>
-<div class="roster"><ol start="1"><li>shaman1</li><li>Barabashka1234</li><li>TODD</li><li>Tazz34</li><li>Комбат89</li><li>Tanka00</li><li>ALIA777</li><li>Justmove</li><li>куйпойка</li><li>Morlak</li></ol>
-<ol start="11"><li>Самалет</li><li>DarkSoul48</li><li>chetcetinoglu</li><li>Maria`s</li><li>Skif1989</li><li>Vitantos</li><li>ЛениваяПанда</li><li>TymAn</li><li>Александра</li></ol></div>
+<section data-group="guides" class="view article guide heroes hero-guide" id="geroi">
+<header class="chapter-head"><span class="art"></span><h2>Герои</h2><p>Топ героев · идеальные отряды · звёзды и навыки</p></header>
+<button type="button" aria-expanded="false" class="topics-toggle"><svg aria-hidden="true" class="icon i-book"><use href="#i-book"></use></svg>В этом гайде<svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></button>
+<div class="hero-guide-inner">
+<div class="hero-note"><strong>Основа гайда:</strong> ниже собраны ваши идеальные 3 отряда и порядок развития героев. На первое время, если не добыты все персонажи нужного отряда, их можно заменять героями той же роли из второго или третьего отряда.</div>
+<div class="hero-section-title" id="topic-1_top_heroes">1. Топ героев</div><p class="hero-lead">Это ваш топ героев и основа трёх идеальных отрядов.</p><div class="hero-ranking"><div class="hero-ranking-group"><span class="hero-ranking-group-badge">Идеальный отряд №1 · Воины</span></div><article class="hero-rank-row"><span class="hero-rank-num">1</span><img loading="lazy" decoding="async" alt="Монро" src="images/heroes/monroe.webp?v=5185ae3a9625"/><div class="hero-rank-body"><strong>Монро</strong><span>Дамагер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">2</span><img loading="lazy" decoding="async" alt="Картер" src="images/heroes/carter.webp?v=54f7a31eb5f2"/><div class="hero-rank-body"><strong>Картер</strong><span>Усилитель / Баффер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">3</span><img loading="lazy" decoding="async" alt="Дирк" src="images/heroes/dirk.webp?v=f5d60192bfdb"/><div class="hero-rank-body"><strong>Дирк</strong><span>Танк</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">4</span><img loading="lazy" decoding="async" alt="Арнольд" src="images/heroes/arnold.webp?v=6c9a6b4afa19"/><div class="hero-rank-body"><strong>Арнольд</strong><span>Танк</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">5</span><img loading="lazy" decoding="async" alt="Люциан" src="images/heroes/lucian.webp?v=6fac557393f9"/><div class="hero-rank-body"><strong>Люциан</strong><span>второй Дамагер</span></div></article><div class="hero-ranking-group"><span class="hero-ranking-group-badge">Идеальный отряд №2 · Тактики</span></div><article class="hero-rank-row"><span class="hero-rank-num">6</span><img loading="lazy" decoding="async" alt="Лия" src="images/heroes/leah.webp?v=cb46026bc54b"/><div class="hero-rank-body"><strong>Лия</strong><span>Дамагер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">7</span><img loading="lazy" decoding="async" alt="Бекка" src="images/heroes/becca.webp?v=4dde4b254bc6"/><div class="hero-rank-body"><strong>Бекка</strong><span>Танк</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">8</span><img loading="lazy" decoding="async" alt="Катя" src="images/heroes/katya.webp?v=324e1bdf4bb9"/><div class="hero-rank-body"><strong>Катя</strong><span>второй Дамагер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">9</span><img loading="lazy" decoding="async" alt="Сайлас" src="images/heroes/silas.webp?v=a5074dc60667"/><div class="hero-rank-body"><strong>Сайлас</strong><span>Усилитель / Баффер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">10</span><img loading="lazy" decoding="async" alt="Вирджилио" src="images/heroes/virgilio.webp?v=f554f1bfc99d"/><div class="hero-rank-body"><strong>Вирджилио</strong><span>Танк</span></div></article><div class="hero-ranking-group"><span class="hero-ranking-group-badge">Идеальный отряд №3</span></div><article class="hero-rank-row"><span class="hero-rank-num">11</span><img loading="lazy" decoding="async" alt="Ария" src="images/heroes/aria.webp?v=244762f4818b"/><div class="hero-rank-body"><strong>Ария</strong><span>Усилитель / Баффер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">12</span><img loading="lazy" decoding="async" alt="Рэйчел" src="images/heroes/rachel.webp?v=48810ff3765c"/><div class="hero-rank-body"><strong>Рэйчел</strong><span>Дамагер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">13</span><img loading="lazy" decoding="async" alt="Нора" src="images/heroes/nora.webp?v=e443bbed51ec"/><div class="hero-rank-body"><strong>Нора</strong><span>второй Дамагер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">14</span><img loading="lazy" decoding="async" alt="Токсина" src="images/heroes/toxina.webp?v=ace5c31b9246"/><div class="hero-rank-body"><strong>Токсина</strong><span>Танк</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">15</span><img loading="lazy" decoding="async" alt="Зара" src="images/heroes/zara.webp?v=34cced0aedc6"/><div class="hero-rank-body"><strong>Зара</strong><span>Танк</span></div></article><article class="hero-rank-row hero-rank-text-only"><span class="hero-rank-num">16</span><div class="hero-rank-placeholder">⚔</div><div class="hero-rank-body"><strong>Штурмовики</strong><span>Отдельно в топе</span></div></article><div class="hero-stars-note">На первое время, когда не добыли всех персонажей из отряда №1, ставьте вместо них персонажей той же роли из второго или третьего отряда. В любом случае сохраняйте структуру: Танк · Танк · Баффер · Дамагер · Второй Дамагер.</div></div>
+<div class="hero-section-title" id="topic-2_hero_stars">2. Звёзды героев</div>
+<p class="hero-lead">В первую очередь фрагменты тратим только на первый отряд воинов.</p>
+<div class="hero-star-grid">
+<section class="hero-star-card">
+<h4>⚔ Воины</h4>
+<p><strong>Первая цель:</strong> прокачать всем воинам <strong>3★</strong>.</p>
+<p>Если у лег воина не 3★, выгоднее поставить 4/5★ фиол воина, нежели непрокачанного тактика.</p>
+<div class="hero-order">Монро 4★ → Картер 4★ → Дирк 4★ → Арнольд 4★ → Люциан 4★ → Монро 5★ → Дирк 5★ → Арнольд 5★ → Люциан 5★ → Картер 5★</div>
+</section>
+<section class="hero-star-card">
+<h4>♜ Тактики</h4>
+<p>Как только прокачали воинов, можно заняться тактиками: сначала всех до <strong>3★</strong>.</p>
+<div class="hero-order">Лия 4★ → Катя 4★ → Бекка 4★ → Сайлас 4★ → Вирджилио 4★ → Лия 5★ → Бекка 5★ → Катя 5★ → Сайлас 5★ → Вирджилио 5★</div>
+</section>
 </div>
-<div class="day-card" style="--day-color:#2e9b58;">
-<div class="day-head">
-<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="9.5" r="5.5"/><path d="m14 14 6.5 6.5M7 9.5h5M9.5 7v5M16 3h5v5M18.5 5.5v0"/></svg></span>
-<div><h4>Среда</h4><span class="day-count" data-message="passengers" data-count="19">19 человек</span></div>
+<div class="hero-stars-note">Если кого-то из персонажей нет, переходим к следующему в порядке. Для первого отряда воинов приоритет остаётся выше тактиков.</div>
+<div class="hero-section-title" id="topic-3_skills">3. Навыки</div>
+<p class="hero-lead"><strong>Автоатаку танкам можно не качать.</strong> Дальше порядок простой:</p>
+<div class="hero-skills">
+<article class="hero-skill-card"><img loading="lazy" decoding="async" alt="Навык Атака Монро" src="images/skills/monroe-attack.webp?v=62434eb7d0a1"/><div class="hero-skill-body"><strong>Монро</strong><span>Атака</span></div></article>
+<article class="hero-skill-card"><img loading="lazy" decoding="async" alt="Навык Ульта Монро" src="images/skills/monroe-ultimate.webp?v=65618fac18a1"/><div class="hero-skill-body"><strong>Монро</strong><span>Ульта</span></div></article>
+<article class="hero-skill-card"><img loading="lazy" decoding="async" alt="Навык Пассивка Картера" src="images/skills/carter-passive.webp?v=93981f4d1681"/><div class="hero-skill-body"><strong>Картер</strong><span>Пассивка</span></div></article>
+<article class="hero-skill-card"><img loading="lazy" decoding="async" alt="Навык Ульта Картера" src="images/skills/carter-ultimate.webp?v=939829e885ac"/><div class="hero-skill-body"><strong>Картер</strong><span>Ульта</span></div></article>
 </div>
-<div class="roster"><ol start="1"><li>Вольдемар34</li><li>Chivas</li><li>AMAZONKA</li><li>TURRAID</li><li>ShumoizoL</li><li>Иса23</li><li>Ольчик94</li><li>ИванП</li><li>Dudusik</li><li>Hurremm</li></ol>
-<ol start="11"><li>РУССКИЙ77</li><li>KARDAN94</li><li>Paramon86</li><li>Ddallas</li><li>Overmind</li><li>Марс7401</li><li>MaxxDamage</li><li>мститель52</li><li>Серега186</li></ol></div>
+<div class="hero-skill-list">
+<div class="hero-skill-row"><div class="hero-skill-num">1</div><div><strong>Первый отряд воинов</strong><p>Сначала прокачиваем все навыки до <strong>20 уровня</strong>.</p></div></div>
+<div class="hero-skill-row"><div class="hero-skill-num">2</div><div><strong>Отряд тактиков</strong><p>Если прокачан отряд тактиков, можно поднять им навыки до <strong>15 уровня</strong> – затраты небольшие.</p></div></div>
+<div class="hero-skill-row"><div class="hero-skill-num">3</div><div><strong>Монро</strong><p>Прокачиваем <strong>атаку и ульту до 30 уровня</strong>.</p></div></div>
+<div class="hero-skill-row"><div class="hero-skill-num">4</div><div><strong>Картер</strong><p>Прокачиваем <strong>ульт и пассивку до 30 уровня</strong>.</p></div></div>
+<div class="hero-skill-row"><div class="hero-skill-num">5</div><div><strong>Дальше по очереди</strong><p>Остальные навыки воинов – до <strong>25 уровня</strong>, затем тактики также до <strong>25 уровня</strong>.</p></div></div>
 </div>
-<div class="day-card" style="--day-color:#a34ad4;">
-<div class="day-head">
-<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v1.2a5.2 5.2 0 0 0 10.4 0V7a4 4 0 0 0-4-4"/><path d="M4.5 21v-2.1a5.8 5.8 0 0 1 5.8-5.8h3.4a5.8 5.8 0 0 1 5.8 5.8V21M9 17l3 2 3-2"/></svg></span>
-<div><h4>Четверг</h4><span class="day-count" data-message="passengers" data-count="19">19 человек</span></div>
+<div class="hero-important"><strong>Важно:</strong> Фиолетовым героям навыки выше <strong>15 уровня</strong> не качайте.</div>
 </div>
-<div class="roster"><ol start="1"><li>Avengador</li><li>Katarinaavo</li><li>May1512</li><li>DimonnX</li><li>архимагистр</li><li>Сумрак</li><li>PHANTOM67</li><li>Сераф</li><li>DEALER</li><li>Grex69</li></ol>
-<ol start="11"><li>Vovashkin</li><li>ПростоРита</li><li>Ko3bipHbiu</li><li>Boni29</li><li>Виха</li><li>Enforcement</li><li>FataMorgana</li><li>Мишка570</li><li>Снегурочка</li></ol></div>
+<a class="back-to-top" href="#taktika"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Все гайды</a>
+</section>
+<section data-group="guides" class="view article guide gear gear-guide" id="snaryazhenie">
+<header class="chapter-head"><span class="art"></span><h2>Снаряжение</h2><p>Порядок вложения ресурсов · сверху вниз</p></header>
+<div class="gear-guide-inner">
+<div class="gear-note"><strong>Главное правило:</strong> порядок прокачки идёт сверху вниз. Даже если в отряде пока нет кого-то из перечисленных героев, снаряжение прокачивается в том же порядке – герою, который заменяет отсутствующего.</div>
+<div aria-label="Обозначения снаряжения" class="gear-legend">
+<span class="gear-legend-chip"><img loading="lazy" decoding="async" alt="Пушка" data-gear="пушка.png"/>Пушка</span>
+<span class="gear-legend-chip"><img loading="lazy" decoding="async" alt="Прицел" data-gear="прицел.png"/>Прицел</span>
+<span class="gear-legend-chip"><img loading="lazy" decoding="async" alt="Броник" data-gear="броник.png"/>Броник</span>
+<span class="gear-legend-chip"><img loading="lazy" decoding="async" alt="Шлем" data-gear="шлем.png"/>Шлем</span>
 </div>
-<div class="day-card" style="--day-color:#d93b3b;">
-<div class="day-head">
-<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 4 4-3 3-4-4M19 3l-4 4 3 3 4-4M4 20l6-6M20 20l-6-6M8 14l6-6M10 8l6 6"/><path d="m3 21 5-5M21 21l-5-5"/></svg></span>
-<div><h4>Пятница</h4><span class="day-count" data-message="passengers" data-count="19">19 человек</span></div>
+<div aria-label="Роль" class="gear-role-tabs" role="tablist">
+<button aria-selected="true" class="gear-role-tab active" data-role="warriors" type="button">⚔ Воины</button>
+<button aria-selected="false" class="gear-role-tab" data-role="tacticians" type="button">♜ Тактики</button>
 </div>
-<div class="roster"><ol start="1"><li>Kirsik24</li><li>TaQK</li><li>лорден</li><li>Saveli</li><li>Lamaka</li><li>Aladdin1</li><li>Roma48</li><li>ПИЗДЕЦ</li><li>Форестер</li><li>OLEG56</li></ol>
-<ol start="11"><li>Aizupia</li><li>стерлеть</li><li>кноппа</li><li>жека80</li><li>вах-007</li><li>Lark14</li><li>Dron4ik555</li><li>Аня</li><li>turist38Сашка</li></ol></div>
+<div class="gear-role-panels" id="gear-role-panels"></div>
 </div>
-<div class="day-card reserve weekend" style="--day-color:#b88a32;">
-<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-5 6-8 9-10 3 2 6 5 9 10-2-1-4-1-5 1-1-2-3-2-4-1-1-2-3-2-4-1-1-2-3-2-5 2Z"/><path d="M6 5 4 3M18 5l2-2M9 9l1-2 2 2 2-2 1 2"/></svg></span>
-<h4>Суббота · Воскресенье</h4>
-<span class="day-count">20 мест · свободный состав</span>
-<p>Фиксированного списка участников нет. VIP-очередь продолжается по календарю, а машинист определяется отдельно.</p>
+<a class="back-to-top" href="#taktika"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Все гайды</a>
+</section>
+<section data-group="guides" class="view article guide city build-guide" id="stroitelstvo">
+<header class="chapter-head"><span class="art"></span><h2>Строительство</h2><p>Приоритет зданий · развитие базы до 27+ уровня</p></header>
+<button type="button" aria-expanded="false" class="topics-toggle"><svg aria-hidden="true" class="icon i-book"><use href="#i-book"></use></svg>В этом гайде<svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></button>
+<div class="build-guide-inner">
+<div class="build-note"><strong>Суть гайда:</strong> в игре много зданий, но здесь выделены ключевые – те, которые позволяют эффективнее набирать мощь. При развитии базы ориентируйтесь на порядок ниже и не распыляйте ускорения и ресурсы на второстепенные постройки.</div>
+<div class="build-alert"><strong>Важное дополнение:</strong> когда прокачали до максимума описанные ниже здания, меняйте вектор развития в сторону исследований. Стройку при этом закрывайте на минимальный уровень.</div>
+<div class="build-section-title" id="topic-0_do_not_max_out_all">0. Казармы – не в максимум</div>
+<p class="build-lead">Не стройте казармы в максимальный уровень. Вам необходимы казармы 4 разных уровней для более выгодного обучения армии (<strong>27 · 24 · 20 · 19</strong>)</p>
+<div class="build-card" style="max-width:360px;">
+<div class="build-card-media"><img loading="lazy" decoding="async" alt="Казарма" src="images/buildings/barracks.webp?v=12c5ad969c0a"/></div>
+<div class="build-card-body"><h4>Казарма</h4><p>На раннем этапе не требуется выводить казармы в максимум. Ориентир гайда – одна казарма 16 уровня.</p></div>
+</div>
+<div class="build-section-title" id="build-point-1">1. До города 27 уровня</div>
+<p class="build-lead"><strong>Главная цель – дойти до города 27 уровня и открыть Т9 солдат.</strong> На этом этапе прокачивайте исключительно те здания, которые необходимы по таблице требований ниже.</p>
+<div class="build-table-wrap"><table class="build-table"><thead><tr><th>Уровень базы</th><th>Условие 1</th><th>Условие 2</th></tr></thead><tbody><tr><td class="build-level">1</td><td>–</td><td>–</td></tr><tr><td class="build-level">2</td><td>Полигон (Ур. 1)</td><td>Парковка (Ур. 1)</td></tr><tr><td class="build-level">3</td><td>Линия обороны (Ур. 2)</td><td>–</td></tr><tr><td class="build-level">4</td><td>Тренировочный лагерь солдат (Ур. 3)</td><td>Полигон (Ур. 3)</td></tr><tr><td class="build-level">5</td><td>Линия обороны (Ур. 4)</td><td>Тренировочный лагерь солдат (Ур. 4)</td></tr><tr><td class="build-level">6</td><td>Линия обороны (Ур. 5)</td><td>Полигон (Ур. 5)</td></tr><tr><td class="build-level">7</td><td>Линия обороны (Ур. 6)</td><td>Центр подготовки (по классу) (Ур. 6)</td></tr><tr><td class="build-level">8</td><td>Отдел альфа-исследований (Ур. 7)</td><td>Центр альянса (Ур. 7)</td></tr><tr><td class="build-level">9</td><td>Отдел альфа-исследований (Ур. 8)</td><td>Центр подготовки (по классу) (Ур. 8)</td></tr><tr><td class="build-level">10</td><td>Отдел альфа-исследований (Ур. 9)</td><td>Госпиталь (Ур. 9)</td></tr><tr><td class="build-level">11</td><td>Отдел альфа-исследований (Ур. 10)</td><td>Линия обороны (Ур. 10)</td></tr><tr><td class="build-level">12</td><td>Отдел альфа-исследований (Ур. 11)</td><td>Тренировочный лагерь солдат (Ур. 11)</td></tr><tr><td class="build-level">13</td><td>Отдел альфа-исследований (Ур. 12)</td><td>Центр подготовки (по классу) (Ур. 12)</td></tr><tr><td class="build-level">14</td><td>Отдел альфа-исследований (Ур. 13)</td><td>Полигон (Ур. 13)</td></tr><tr><td class="build-level">15</td><td>Отдел альфа-исследований (Ур. 14)</td><td>Линия обороны (Ур. 14)</td></tr><tr><td class="build-level">16</td><td>Отдел альфа-исследований (Ур. 15)</td><td>Центр альянса (Ур. 15)</td></tr><tr><td class="build-level">17</td><td>Отдел альфа-исследований (Ур. 16)</td><td>Центр подготовки (по классу) (Ур. 16)</td></tr><tr><td class="build-level">18</td><td>Отдел альфа-исследований (Ур. 17)</td><td>Госпиталь (Ур. 17)</td></tr><tr><td class="build-level">19</td><td>Отдел альфа-исследований (Ур. 18)</td><td>Линия обороны (Ур. 18)</td></tr><tr><td class="build-level">20</td><td>Отдел альфа-исследований (Ур. 19)</td><td>Тренировочный лагерь солдат (Ур. 19)</td></tr><tr><td class="build-level">21</td><td>Отдел альфа-исследований (Ур. 20)</td><td>Центр подготовки (по классу) (Ур. 20)</td></tr><tr><td class="build-level">22</td><td>Отдел альфа-исследований (Ур. 21)</td><td>Полигон (Ур. 21)</td></tr><tr><td class="build-level">23</td><td>Отдел альфа-исследований (Ур. 22)</td><td>Линия обороны (Ур. 22)</td></tr><tr><td class="build-level">24</td><td>Отдел альфа-исследований (Ур. 23)</td><td>Центр альянса (Ур. 23)</td></tr><tr><td class="build-level">25</td><td>Отдел альфа-исследований (Ур. 24)</td><td>Центр подготовки (по классу) (Ур. 24)</td></tr><tr><td class="build-level">26</td><td>Отдел альфа-исследований (Ур. 25)</td><td>Госпиталь (Ур. 25)</td></tr><tr><td class="build-level">27</td><td>Отдел альфа-исследований (Ур. 26)</td><td>Линия обороны (Ур. 26)</td></tr><tr><td class="build-level">28</td><td>Отдел альфа-исследований (Ур. 27)</td><td>Тренировочный лагерь солдат (Ур. 27)</td></tr><tr><td class="build-level">29</td><td>Отдел альфа-исследований (Ур. 28)</td><td>Центр подготовки (по классу) (Ур. 28)</td></tr><tr><td class="build-level">30</td><td>Отдел альфа-исследований (Ур. 29)</td><td>Полигон (Ур. 29)</td></tr></tbody></table><p class="build-table-caption">Условия возвышения базы · ориентир для обязательных построек</p></div><div class="build-city-visual"><img loading="lazy" decoding="async" alt="Город" src="images/buildings/city.webp?v=cfcaed83ee12" width="1000" height="847"/></div>
+<div class="build-section-title" id="topic-2_after_level_27_t9_troops">2. После 27 уровня – Т9 и солдаты</div>
+<p class="build-lead">После 27 города нужно открыть <strong>Т9 потому что</strong> солдаты это ваша главная огневая мощь. Для этого нужна <strong>одна казарма 27 уровня</strong></p>
+<div class="build-phases">
+<div class="build-phase"><span class="build-phase-num">Т9</span><h4>Одна казарма 27 уровня</h4><p>Этого достаточно для открытия Т9 по логике гайда.</p></div>
+<div class="build-phase"><span class="build-phase-num">Стройка</span><h4>Казармы: 27 · 24 · 20 · 19</h4><p>Не забывайте про обучение солдат: казармы должны быть такого уровня.</p></div>
+</div>
+<div class="build-section-title" id="topic-3_key_ways_to_speed_up">3. Главные ускорители развития</div>
+<p class="build-lead"><strong>Здание альянса и инженерный отдел</strong> – ключевые постройки после 27 уровня. Дальше стройка становится очень долгой, поэтому эти здания помогают сократить затрачиваемое время.</p>
+<div class="build-key-grid">
+<article class="build-card"><div class="build-card-media"><img loading="lazy" decoding="async" alt="Здание альянса" src="images/buildings/alliance.webp?v=05cc9c4f0ab5"/></div><div class="build-card-body"><h4>Здание альянса</h4><p>Прокачивайте равномерно и по очереди, пока не упрётесь в лимит уровня.</p></div></article>
+<article class="build-card"><div class="build-card-media"><img loading="lazy" decoding="async" alt="Инженерный отдел" src="images/buildings/engineering.webp?v=b6e3a3d7e6c6"/></div><div class="build-card-body"><h4>Инженерный отдел</h4><p>Один из главных элементов эффективного развития после 27 уровня.</p></div></article>
+</div>
+<div class="build-section-title" id="topic-4_special_training_centers">4. Центры специальной подготовки</div>
+<p class="build-lead">Следующий приоритет – <strong>центр спецподготовки воинов</strong> и <strong>центр спецподготовки тактиков</strong>. Их нужно прокачивать равномерно и по очереди, пока не упрётесь в лимит по уровню базы.</p>
+<div class="build-key-grid">
+<article class="build-card"><div class="build-card-media"><img loading="lazy" decoding="async" alt="Центр спец подготовки воинов" src="images/buildings/warriors.webp?v=101bd8993c5c"/></div><div class="build-card-body"><h4>Центр спецподготовки воинов</h4><p>Усиливает отряды; прокачивайте равномерно и по очереди с центром тактиков.</p></div></article>
+<article class="build-card"><div class="build-card-media"><img loading="lazy" decoding="async" alt="Центр спец подготовки тактиков" src="images/buildings/tacticians.webp?v=5a764d674231"/></div><div class="build-card-body"><h4>Центр спецподготовки тактиков</h4><p>Эти здания второй ключевой источник БМ после т9.</p></div></article>
+</div>
+<div class="build-section-title" id="topic-5_when_key_buildings_reach_the">5. Когда ключевые здания дошли до лимита</div>
+<p class="build-lead">Как только все перечисленные ключевые здания прокачаны до лимита, можно переходить на следующий уровень базы. При этом <strong>на 30 уровень не переходим</strong>.<br/><a class="build-anchor-link" href="#build-point-1">↩ К таблице из пункта 1</a></p>
+<div class="build-section-title" id="topic-6_put_spare_builders_to_work">6. Второй строитель – на полезные здания</div>
+<p class="build-lead">Строителей у вас несколько – <strong>желательно иметь минимум троих</strong>. Пока часть занята ключевыми зданиями, одного можно отправлять на следующие по полезности постройки.</p>
+<div class="build-priority">
+<div class="build-priority-card"><div class="build-priority-media"><img loading="lazy" decoding="async" alt="Ферма изоленты" src="images/buildings/tape.webp?v=6c2cb623510b"/></div><div class="build-priority-body"><span class="build-rank">1</span><span class="build-priority-name">Ферма изоленты</span></div></div>
+<div class="build-priority-card"><div class="build-priority-media"><img loading="lazy" decoding="async" alt="Ферма нефти" src="images/buildings/oil.webp?v=ef981a9620f7"/></div><div class="build-priority-body"><span class="build-rank">2</span><span class="build-priority-name">Ферма нефти</span></div></div>
+<div class="build-priority-card"><div class="build-priority-media"><img loading="lazy" decoding="async" alt="Ферма железа" src="images/buildings/iron.webp?v=03cc26c5379e"/></div><div class="build-priority-body"><span class="build-rank">3</span><span class="build-priority-name">Ферма железа</span></div></div>
+<div class="build-priority-card"><div class="build-priority-media"><img loading="lazy" decoding="async" alt="Ферма пшеницы" src="images/buildings/wheat.webp?v=2a1772d9b6fa"/></div><div class="build-priority-body"><span class="build-rank">4</span><span class="build-priority-name">Ферма пшеницы</span></div></div>
+<div class="build-priority-card"><div class="build-priority-media"><img loading="lazy" decoding="async" alt="Госпиталь" src="images/buildings/hospital.webp?v=be12f7a4b599"/></div><div class="build-priority-body"><span class="build-rank">5</span><span class="build-priority-name">Госпиталь</span></div></div>
+</div>
+<div class="build-rules">
+<p><strong>Итоговый приоритет:</strong> Т9 и солдаты → здание альянса + инженерный отдел → центры спецподготовки воинов и тактиков → следующий уровень базы.</p>
+<p><strong>Остальные здания:</strong> те, что не вошли в гайд, можно не приоритизировать – по исходнику они лишь расходуют ускорения и ресурсы.</p>
 </div>
 </div>
-<details class="rules-accordion train-calendar-accordion" data-labels="[&quot;прочерк означает, что данных нет&quot;,&quot;Новых назначений пока нет&quot;]">
-<summary class="rules-summary">
-<span class="rules-summary-mark" aria-hidden="true">▦</span>
-<span class="rules-summary-text"><strong>Календарь машинистов и VIP</strong><small>26.10.2026 — 29.03.2027 · прочерк означает, что данных нет</small></span>
-<span class="rules-summary-toggle" aria-hidden="true">+</span>
-</summary>
+<h3>Исследования</h3><p>В разработке.</p>
+<a class="back-to-top" href="#taktika"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Все гайды</a>
+</section>
+<section data-group="guides" class="view article guide army soldier-guide" id="soldaty">
+<header class="chapter-head"><span class="art"></span><h2>Солдаты</h2><p>Казармы · ранги P1–P10 · эффективное обучение</p></header>
+<button type="button" aria-expanded="false" class="topics-toggle"><svg aria-hidden="true" class="icon i-book"><use href="#i-book"></use></svg>В этом гайде<svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></button>
+<div class="gear-guide-inner soldier-guide-inner">
+<div class="soldier-note"><strong>Главная идея:</strong> для правильного и наиболее эффективного обучения солдат нужны четыре казармы разных уровней. В течение недели создаём солдат на один ранг ниже доступного для обучения, а в пятницу последовательно повышаем их ранг циклами.</div>
+<figure class="soldier-photo-main"><img loading="lazy" decoding="async" alt="Тренировочный лагерь солдат" src="images/troops/camp.webp?v=45c2baadf79b" width="1400" height="1038"><figcaption class="soldier-figure-caption">Тренировочный лагерь солдат</figcaption></figure>
+<div class="soldier-section-title" id="topic-1_barracks_levels_and_troop_ranks">1. Уровни казарм и ранги солдат</div>
+<p class="soldier-lead">Каждому рангу соответствует диапазон уровней казармы. Создавать солдат можно любого ранга, но обучать в конкретной казарме можно только до максимального ранга, доступного на её уровне.</p>
+<div class="soldier-table-wrap"><table class="soldier-table"><thead><tr><th>Ранг солдат</th><th>Уровень казармы</th></tr></thead><tbody>
+<tr><td><span class="soldier-rank-pill">P10</span></td><td>28–30</td></tr>
+<tr><td><span class="soldier-rank-pill">P9</span></td><td>25–27</td></tr>
+<tr><td><span class="soldier-rank-pill">P8</span></td><td>21–24</td></tr>
+<tr><td><span class="soldier-rank-pill">P7</span></td><td>18–20</td></tr>
+<tr><td><span class="soldier-rank-pill">P6</span></td><td>15–17</td></tr>
+<tr><td><span class="soldier-rank-pill">P5</span></td><td>12–14</td></tr>
+<tr><td><span class="soldier-rank-pill">P4</span></td><td>10–11</td></tr>
+<tr><td><span class="soldier-rank-pill">P3</span></td><td>6–9</td></tr>
+<tr><td><span class="soldier-rank-pill">P2</span></td><td>3–5</td></tr>
+<tr><td><span class="soldier-rank-pill">P1</span></td><td>1–2</td></tr>
+</tbody></table></div>
+<div class="soldier-rank-gallery">
+<figure class="soldier-rank-card"><img loading="lazy" decoding="async" alt="Солдаты рангов P1, P2, P3 и P4" src="images/troops/p1-p4.webp?v=03d81f899c25" width="1600" height="490"><figcaption>Начальные ранги – P1–P4</figcaption></figure>
+<figure class="soldier-rank-card"><img loading="lazy" decoding="async" alt="Солдаты рангов P5, P6 и P7" src="images/troops/p5-p7.webp?v=a6abb9d47a1b" width="1600" height="517"><figcaption>Средние ранги – P5–P7</figcaption></figure>
+<figure class="soldier-rank-card"><img loading="lazy" decoding="async" alt="Солдаты рангов P8, P9 и P10" src="images/troops/p8-p10.webp?v=1c1c64e6c94e" width="1600" height="531"><figcaption>Высокие ранги – P8–P10</figcaption></figure>
+</div>
+<div class="soldier-section-title" id="topic-2_training_in_cycles">2. Как обучать солдат циклами</div>
+<p class="soldier-lead">Всю неделю создавайте солдат на один уровень ниже максимального ранга, который можете обучать. В пятницу проводите четыре последовательных цикла повышения ранга.</p>
+<div class="soldier-training-visual"><div><div class="soldier-note"><strong>Кнопка «Обучить»:</strong> используйте её для повышения уже созданных солдат. Смысл схемы – получать очки за каждый шаг обучения, а не только за переход сразу к максимально доступному рангу.</div><p class="soldier-lead">Перед обучением проверьте ранг солдат и доступный уровень казарм: для каждого этапа цикла нужна подходящая казарма.</p></div><img loading="lazy" decoding="async" class="soldier-training-screenshot" alt="Кнопка обучения солдат в игровом интерфейсе" src="images/troops/training.webp?v=4b86223bbf2d" width="700" height="1517"></div>
+<div class="soldier-cycle-grid">
+<article class="soldier-cycle-card"><h4>База 27 уровня</h4><p>Доступны солдаты P9. В течение недели создавайте P5, а в пятницу обучайте по схеме:</p><span class="soldier-cycle-sequence">P5 → P6 → P7 → P8 → P9</span><p style="margin-top:8px">Каждый переход – отдельный цикл обучения.</p></article>
+<article class="soldier-cycle-card"><h4>База 24 уровня и ниже</h4><p>Схема сдвигается на ранг ниже: в течение недели создавайте P4, а затем проводите циклы:</p><span class="soldier-cycle-sequence">P4 → P5 → P6 → P7 → P8</span></article>
+</div>
+<div class="soldier-alert"><strong>Если нет четырёх казарм разных уровней:</strong> цикл будет короче или потребует повторить один из переходов. В исходном примере предлагается создавать P6 и обучать так: P6 → P7, затем ещё P6 → P7, после этого P7 → P8 и P8 → P9. Для перехода к P10 в гайде указаны казармы уровней <strong>30, 27, 24 и 20</strong>.</div>
+<div class="soldier-section-title" id="topic-3_benefits_of_staged_training">3. Почему выгодно обучать поэтапно</div>
+<div class="soldier-benefit-grid">
+<div class="soldier-benefit"><strong>Больше очков</strong><br>В примере прямое обучение P5 → P9 даёт условные <strong>100 очков</strong>. При пошаговом обучении начисляются очки за каждый этап: 70 + 80 + 90 + 100 = <strong>340 очков</strong>.</div>
+<div class="soldier-benefit"><strong>Удобнее распределяется время</strong><br>Основная и самая долгая часть создания солдат проходит в течение недели – примерно <strong>17–20 часов</strong>. На пятницу остаётся обучение – примерно <strong>2–4 часа</strong>.</div>
+</div>
+<div class="soldier-section-title" id="topic-quick_steps">Краткий порядок действий</div>
+<ol class="soldier-points"><li>Поддерживайте четыре казармы разных уровней.</li><li>В течение недели создавайте солдат на один ранг ниже максимального обучаемого.</li><li>В пятницу обучайте их последовательными циклами, получая очки за каждый переход.</li></ol>
+</div>
+<a class="back-to-top" href="#taktika"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Все гайды</a>
+</section>
+<article id="raspisanie" class="view article train-page" data-group="train">
+<header class="chapter-head"><span class="express-art"></span><h2>Поезд альянса</h2><p>Узнай, кто ведёт поезд, кому досталось место VIP и в какой день ты едешь.</p></header>
+<div class="rail-tabs">
+<a href="#vip"><svg aria-hidden="true" class="icon i-calendar"><use href="#i-calendar"></use></svg>Машинисты и VIP</a>
+<a href="#passengers"><svg aria-hidden="true" class="icon i-people"><use href="#i-people"></use></svg>Пассажиры</a>
+</div>
+<label class="player-search"><svg aria-hidden="true" class="icon i-search"><use href="#i-search"></use></svg><input type="search" placeholder="Найти по нику" aria-label="Найти по нику" autocomplete="off"></label>
+<section id="vip" class="train-calendar-accordion" data-labels="[&quot;прочерк означает, что данных нет&quot;,&quot;Новых назначений пока нет&quot;]">
+<div class="calendar-heading"><div><h3>Календарь машинистов и VIP</h3><small>26.10.2026 — 29.03.2027 · прочерк означает, что данных нет</small></div>
+<button type="button" class="today">Сегодня</button></div>
+<p class="no-trips" hidden>В календаре нет совпадений.</p>
 <div class="train-calendar-wrap">
 <table class="train-calendar-table">
 <thead><tr><th>Дата</th><th>День недели</th><th>Машинист</th><th>Ранг</th><th>VIP</th><th>Ранг</th></tr></thead>
@@ -392,216 +482,110 @@
 </tbody>
 </table>
 </div>
-</details>
-
-<a class="back-to-top" href="#">↑ Наверх, к оглавлению</a>
+</section>
+<section id="passengers">
+<p class="no-members" hidden>В этих списках ник не найден.</p>
+<p data-message="weekday_roster" data-count="19">В будни состав закреплён за своим днём: по 19 участников на каждый рейс. В субботу и воскресенье состав выбирается случайно из активных участников. Очередь VIP идёт без остановок и продолжается также в выходные; машинист на выходные назначается отдельно по заслугам.</p>
+<div class="schedule-grid">
+<div class="day-card" style="--day-color:#c69a2b;">
+<div class="day-head">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.8 21.5 3 14.2 22l-3.1-7.2-8.6 2Z"/><path d="m11.1 14.8 4.8-4.6"/></svg></span>
+<div><h4>Понедельник</h4><span class="day-count" data-message="passengers" data-count="19">19 человек</span></div>
+</div>
+<div class="roster"><ol start="1"><li>IRBIS777</li><li>Valkyrja</li><li>Бао-Баб</li><li>GooTanTak</li><li>Zksu</li><li>seahunter</li><li>CrusherKilla</li><li>Kot-Obormot</li><li>Dmitryvl90</li><li>Daenerys</li></ol>
+<ol start="11"><li>Reyb</li><li>Nomun</li><li>CaesaR</li><li>Хесед</li><li>формула1</li><li>Артуридзе</li><li>AVNASTYS</li><li>HiCo</li><li>Adelaida</li></ol></div>
+</div>
+<div class="day-card" style="--day-color:#278bc5;">
+<div class="day-head">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10h8v11M13 21V6h6v15M3 10l6-6 6 6M15 6h4M7.5 13h3M7.5 16h3M16 10h1M16 13h1M16 16h1"/></svg></span>
+<div><h4>Вторник</h4><span class="day-count" data-message="passengers" data-count="19">19 человек</span></div>
+</div>
+<div class="roster"><ol start="1"><li>shaman1</li><li>Barabashka1234</li><li>TODD</li><li>Tazz34</li><li>Комбат89</li><li>Tanka00</li><li>ALIA777</li><li>Justmove</li><li>куйпойка</li><li>Morlak</li></ol>
+<ol start="11"><li>Самалет</li><li>DarkSoul48</li><li>chetcetinoglu</li><li>Maria`s</li><li>Skif1989</li><li>Vitantos</li><li>ЛениваяПанда</li><li>TymAn</li><li>Александра</li></ol></div>
+</div>
+<div class="day-card" style="--day-color:#2e9b58;">
+<div class="day-head">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="9.5" r="5.5"/><path d="m14 14 6.5 6.5M7 9.5h5M9.5 7v5M16 3h5v5M18.5 5.5v0"/></svg></span>
+<div><h4>Среда</h4><span class="day-count" data-message="passengers" data-count="19">19 человек</span></div>
+</div>
+<div class="roster"><ol start="1"><li>Вольдемар34</li><li>Chivas</li><li>AMAZONKA</li><li>TURRAID</li><li>ShumoizoL</li><li>Иса23</li><li>Ольчик94</li><li>ИванП</li><li>Dudusik</li><li>Hurremm</li></ol>
+<ol start="11"><li>РУССКИЙ77</li><li>KARDAN94</li><li>Paramon86</li><li>Ddallas</li><li>Overmind</li><li>Марс7401</li><li>MaxxDamage</li><li>мститель52</li><li>Серега186</li></ol></div>
+</div>
+<div class="day-card" style="--day-color:#a34ad4;">
+<div class="day-head">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v1.2a5.2 5.2 0 0 0 10.4 0V7a4 4 0 0 0-4-4"/><path d="M4.5 21v-2.1a5.8 5.8 0 0 1 5.8-5.8h3.4a5.8 5.8 0 0 1 5.8 5.8V21M9 17l3 2 3-2"/></svg></span>
+<div><h4>Четверг</h4><span class="day-count" data-message="passengers" data-count="19">19 человек</span></div>
+</div>
+<div class="roster"><ol start="1"><li>Avengador</li><li>Katarinaavo</li><li>May1512</li><li>DimonnX</li><li>архимагистр</li><li>Сумрак</li><li>PHANTOM67</li><li>Сераф</li><li>DEALER</li><li>Grex69</li></ol>
+<ol start="11"><li>Vovashkin</li><li>ПростоРита</li><li>Ko3bipHbiu</li><li>Boni29</li><li>Виха</li><li>Enforcement</li><li>FataMorgana</li><li>Мишка570</li><li>Снегурочка</li></ol></div>
+</div>
+<div class="day-card" style="--day-color:#d93b3b;">
+<div class="day-head">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 4 4-3 3-4-4M19 3l-4 4 3 3 4-4M4 20l6-6M20 20l-6-6M8 14l6-6M10 8l6 6"/><path d="m3 21 5-5M21 21l-5-5"/></svg></span>
+<div><h4>Пятница</h4><span class="day-count" data-message="passengers" data-count="19">19 человек</span></div>
+</div>
+<div class="roster"><ol start="1"><li>Kirsik24</li><li>TaQK</li><li>лорден</li><li>Saveli</li><li>Lamaka</li><li>Aladdin1</li><li>Roma48</li><li>ПИЗДЕЦ</li><li>Форестер</li><li>OLEG56</li></ol>
+<ol start="11"><li>Aizupia</li><li>стерлеть</li><li>кноппа</li><li>жека80</li><li>вах-007</li><li>Lark14</li><li>Dron4ik555</li><li>Аня</li><li>turist38Сашка</li></ol></div>
+</div>
+<div class="day-card reserve weekend" style="--day-color:#b88a32;">
+<span class="day-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-5 6-8 9-10 3 2 6 5 9 10-2-1-4-1-5 1-1-2-3-2-4-1-1-2-3-2-4-1-1-2-3-2-5 2Z"/><path d="M6 5 4 3M18 5l2-2M9 9l1-2 2 2 2-2 1 2"/></svg></span>
+<h4>Суббота · Воскресенье</h4>
+<span class="day-count">20 мест · свободный состав</span>
+<p>Фиксированного списка участников нет. VIP-очередь продолжается по календарю, а машинист определяется отдельно.</p>
+</div>
+</div>
+</section>
+<a class="back-to-top" href="#home"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Главная</a>
 </article>
-<article class="article rules-article" id="ustav">
-<p class="article-label">Раздел 03</p>
-<h2>Правила</h2>
-<p class="rules-intro">Свод правил альянсов на сервере. Раздел можно развернуть полностью, когда нужно ознакомиться с условиями.</p>
-<details class="rules-accordion">
-<summary class="rules-summary">
-<span class="rules-summary-mark">⚔</span>
-<span class="rules-summary-text"><strong>Открыть свод правил</strong><small>11 правил · нажмите, чтобы развернуть</small></span>
-<span class="rules-summary-toggle">+</span>
-</summary>
-<div class="rules-list">
-<section class="rule-card"><div class="rule-num">01</div><div class="rule-body"><h3>Атака на базы во время атаки на города запрещена</h3><p>Наказание: если атака, со стороны захватчика, атака прекращается, город остается у альянса защитника. Если атака от альянса защитника, город отдается без боя. Фактом нарушения будет отчет о нападении.</p></div></section>
-<section class="rule-card"><div class="rule-num">02</div><div class="rule-body"><h3>Города 6 уровня</h3><p>Города 6 уровня принадлежат топ-3 альянсам с возможностью их передачи между друг другом по договоренности каждую неделю.</p></div></section>
-<section class="rule-card"><div class="rule-num">03</div><div class="rule-body"><h3>Лимит городов</h3><p>Каждый альянс может иметь во владении не больше 4 городов. Альянс с 3мя городами нападению не подлежит.</p><div class="rule-note"><strong>Для справки, не входит в правила:</strong> всего на карте 90 городов. 6ур.-3 шт.; 5 ур.-4 шт.; 4 ур.-7 шт.; 3ур.-13 шт.; 2 ур.-23 шт.; 1 ур. -40 шт. 90 городов на 20 альянсов это каждому 4 города, остаток 10 городов для ниже топ-20.</div></div></section>
-<section class="rule-card"><div class="rule-num">04</div><div class="rule-body"><h3>Города без хозяина</h3><p>Города без хозяина захватываются без каких либо договоренностей, кто успел, того и тапки.</p></div></section>
-<section class="rule-card"><div class="rule-num">05</div><div class="rule-body"><h3>Запрет на грабежи и нападения на своем сервере</h3><p>Нельзя грабить спец-ии/транспорт/поезда и нападать на плитки (за исключением договорных боев) на своем сервере.</p></div></section>
-<section class="rule-card"><div class="rule-num">06</div><div class="rule-body"><h3>Участие в защите и атаке города</h3><p>В неделю у каждого альянса есть одна атака/защита города, от которой сопернику нельзя отказаться. Всё, что свыше – только по обоюдному согласию.</p><p>Важно: если другой альянс уже договорился об атаке города с альянсом, который вы тоже хотели атаковать, вам могут законно отказать – приоритет за первой договорённостью, вы же становитесь в очередь следующими (выбираете время на следующей неделе и фиксируете его).</p><p>Если руководство альянсов не смогло договориться о дате и времени битвы на неделе, битва переносится на следующую. Если договориться не получилось и на следующей неделе – оба клана освобождают по одному городу.</p><p>Если защитник до времени атаки не подтвердил битву и не предложил своё время, город можно атаковать без защиты.</p><p>Все спорные моменты, не предусмотренные этим правилом, решаются в чате совета сервера.</p></div></section>
-<section class="rule-card"><div class="rule-num">07</div><div class="rule-body"><h3>Разовое и неоднократное нарушение</h3><p>Игрок, разово допустивший нарушение правил, возмещает причененный ущерб своими золотыми спецоперациями, грузовиками или ресурсами (на усмотрение сторон) в случае отказа - сжегание базы нарушителя до фундамента силами клана, с уведомлением главы нарушителя (нарушители бывают разными). В случае неоднократных нарушений правил - изгнание из клана.</p></div></section>
-<section class="rule-card"><div class="rule-num">08</div><div class="rule-body"><h3>Нарушение со стороны клана</h3><p>Клан, допустивший нарушение правил (массовые нарушения 2мя и более игроками клана), либо изгоняет нарушителей, либо выкладывает в чат мира активом клана (не менее 10 игроков) координаты золотых спецопераций и грузовиков, которые подлежат разграблению всем сервером.</p><p>В случае отказа, клан находится вне правил и с ним могут всякое вытворять и кто желает), до выполнения выше указанного условия.</p></div></section>
-<section class="rule-card"><div class="rule-num">09</div><div class="rule-body"><h3>Нападения на базы</h3><p>На сервере отсутствует нап. Атаки на базы, состоящие в клане запрещены (за исключением договорных боев). Без клана - можно атаковать любую базу, а так же с ником командора при нахождении в клане, если он не ответил на личное сообщение.</p></div></section>
-<section class="rule-card"><div class="rule-num">10</div><div class="rule-body"><h3>Оскорбления в чатах</h3><p>Оскорбления в чатах, дело двух игроков, сами разберутся. В случае атаки базы, клан имеет право крепить, атаковать имеют право друг друга только эти два собеседника.</p></div></section>
-<section class="rule-card"><div class="rule-num">11</div><div class="rule-body"><h3>Столица и ротация топ-3</h3><p>Столица: ротация каждые 2 недели между альянсами топ-3. Падение рейтинга (БМ): если альянс из топ3 опустился в рейтинге БМ и не вернул свой рейтинг по четверг включительно, в пятницу он передает город 6у новому клану топ3 без боя.</p></div></section>
-</div>
-</details>
-<a class="back-to-top" href="#">↑ Наверх, к оглавлению</a>
+<article data-group="events" class="view article" id="vs-week">
+<h2>Дуэль альянсов VS</h2>
+<p>Общий план на всю неделю события VS. Порядок принципиален – не переучиваем солдат раньше пятницы и не снимаем галочки со строений раньше вторника.</p><div class="vs-mission-note"><span class="vs-mission-icon">◷</span><div><strong>Время готовности к миссии</strong><span>Рекомендуемое время выполнения заданий · МСК</span></div></div><p class="accordion-hint">Нажмите на день, чтобы развернуть подробности.</p>
+<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Воскресенье</span></span></summary><ul>
+<li>Копим радар.</li>
+<li>Вечером отправляем отряды на сбор ресурсов так, чтобы они вернулись не раньше 5:00 мск.</li>
+<li>Строим, но галочки со строений не снимаем до вторника.</li>
+<li>Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (в пятницу улучшаем по порядку Р3 → Р4 → Р5 → Р6 → Р7, а не с Р3 сразу на Р7 – для этого нужны казармы разного уровня).</li>
+</ul></details>
+<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Понедельник</span><span class="vs-day-time">21:00–01:00</span></span></summary><ul>
+<li>Собираем радар.</li>
+<li>Весь день собираем ресурсы на плитках.</li>
+<li>Улучшаем самолёт.</li>
+<li>Опыт не тратим, но если не хватает до 9 сундуков – можно влить.</li>
+<li>Строим, но галочки со строений не снимаем до вторника.</li>
+<li>Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (порядок обучения – Р3 → Р4 → Р5 → Р6 → Р7).</li>
+</ul></details>
+<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Вторник</span><span class="vs-day-time">5:00–9:00 · 01:00–04:59</span></span></summary><ul>
+<li>Копим радар.</li>
+<li>Отправляем золотые спецоперации и грузовики.</li>
+<li>Снимаем галочки с построек.</li>
+<li>Ускоряем постройки.</li>
+<li>Нанимаем выживших.</li>
+<li>Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (порядок обучения – Р3 → Р4 → Р5 → Р6 → Р7).</li>
+</ul></details>
+<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Среда</span><span class="vs-day-time">17:00–21:00</span></span></summary><ul>
+<li>Собираем радар.</li>
+<li>Исследования – в приоритете вкладка VS.</li>
+<li>Открываем сундуки с компонентами самолёта.</li>
+<li>Строим, но галочки со строений не снимаем.</li>
+<li>Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (порядок обучения – Р3 → Р4 → Р5 → Р6 → Р7).</li>
+</ul></details>
+<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Четверг</span><span class="vs-day-time">13:00–17:00</span></span></summary><ul>
+<li>Копим радар.</li>
+<li>Нанимаем героев.</li>
+<li>Прокачиваем навыки героев (только 1-го отряда).</li>
+<li>Повышаем уровень героев.</li>
+<li>Строим, но галочки со строений не снимаем до вторника.</li>
+<li>Рожаем солдат небольшого для себя уровня и не переучиваем до пятницы (порядок обучения – Р3 → Р4 → Р5 → Р6 → Р7).</li>
+</ul></details>
+<details class="vs-day"><summary class="vs-day-title"><span class="vs-day-meta"><span class="vs-day-name">Пятница</span><span class="vs-day-time">17:00–21:00</span></span></summary><ul>
+<li>Собираем радар.</li>
+<li>Строим, но галочки со строений не снимаем до вторника.</li>
+<li>Обучаем солдат, которых рожали всю неделю, строго по порядку: Р3 → Р4 → Р5 → Р6 → Р7 – не перескакиваем с Р3 сразу на Р7, для этого нужны казармы разного уровня.</li>
+</ul></details>
+<blockquote>Если вы закрыли все 9 сундуков и альянс побеждает - откладывайте ресурсы на следующую неделю.</blockquote>
+<a class="back-to-top" href="#home"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Главная</a>
 </article>
-<article class="article" id="taktika">
-<p class="article-label">Раздел 04</p>
-<h2>Тактика</h2>
-<p>Практические гайды по развитию базы, солдат, снаряжения и героев, а также тактике и прокачке.</p>
-<section class="build-guide" id="stroitelstvo">
-<details class="build-guide-shell">
-<summary class="build-guide-summary">
-<span class="build-summary-mark">⚒</span>
-<span class="build-summary-text"><strong>Строительство</strong><small>Приоритет зданий · развитие базы до 27+ уровня</small></span>
-<span class="build-summary-toggle">+</span>
-</summary>
-<div class="build-guide-inner">
-<div class="build-note"><strong>Суть гайда:</strong> в игре много зданий, но здесь выделены ключевые – те, которые позволяют эффективнее набирать мощь. При развитии базы ориентируйтесь на порядок ниже и не распыляйте ускорения и ресурсы на второстепенные постройки.</div>
-<div class="build-alert"><strong>Важное дополнение:</strong> когда прокачали до максимума описанные ниже здания, меняйте вектор развития в сторону исследований. Стройку при этом закрывайте на минимальный уровень.</div>
-<div class="build-section-title">0. Казармы – не в максимум</div>
-<p class="build-lead">Не стройте казармы в максимальный уровень. Вам необходимы казармы 4 разных уровней для более выгодного обучения армии (<strong>27 · 24 · 20 · 19</strong>)</p>
-<div class="build-card" style="max-width:360px;">
-<div class="build-card-media"><img loading="lazy" decoding="async" alt="Казарма" src="images/buildings/barracks.webp?v=12c5ad969c0a"/></div>
-<div class="build-card-body"><h4>Казарма</h4><p>На раннем этапе не требуется выводить казармы в максимум. Ориентир гайда – одна казарма 16 уровня.</p></div>
-</div>
-<div class="build-section-title" id="build-point-1">1. До города 27 уровня</div>
-<p class="build-lead"><strong>Главная цель – дойти до города 27 уровня и открыть Т9 солдат.</strong> На этом этапе прокачивайте исключительно те здания, которые необходимы по таблице требований ниже.</p>
-<div class="build-table-wrap"><table class="build-table"><thead><tr><th>Уровень базы</th><th>Условие 1</th><th>Условие 2</th></tr></thead><tbody><tr><td class="build-level">1</td><td>–</td><td>–</td></tr><tr><td class="build-level">2</td><td>Полигон (Ур. 1)</td><td>Парковка (Ур. 1)</td></tr><tr><td class="build-level">3</td><td>Линия обороны (Ур. 2)</td><td>–</td></tr><tr><td class="build-level">4</td><td>Тренировочный лагерь солдат (Ур. 3)</td><td>Полигон (Ур. 3)</td></tr><tr><td class="build-level">5</td><td>Линия обороны (Ур. 4)</td><td>Тренировочный лагерь солдат (Ур. 4)</td></tr><tr><td class="build-level">6</td><td>Линия обороны (Ур. 5)</td><td>Полигон (Ур. 5)</td></tr><tr><td class="build-level">7</td><td>Линия обороны (Ур. 6)</td><td>Центр подготовки (по классу) (Ур. 6)</td></tr><tr><td class="build-level">8</td><td>Отдел альфа-исследований (Ур. 7)</td><td>Центр альянса (Ур. 7)</td></tr><tr><td class="build-level">9</td><td>Отдел альфа-исследований (Ур. 8)</td><td>Центр подготовки (по классу) (Ур. 8)</td></tr><tr><td class="build-level">10</td><td>Отдел альфа-исследований (Ур. 9)</td><td>Госпиталь (Ур. 9)</td></tr><tr><td class="build-level">11</td><td>Отдел альфа-исследований (Ур. 10)</td><td>Линия обороны (Ур. 10)</td></tr><tr><td class="build-level">12</td><td>Отдел альфа-исследований (Ур. 11)</td><td>Тренировочный лагерь солдат (Ур. 11)</td></tr><tr><td class="build-level">13</td><td>Отдел альфа-исследований (Ур. 12)</td><td>Центр подготовки (по классу) (Ур. 12)</td></tr><tr><td class="build-level">14</td><td>Отдел альфа-исследований (Ур. 13)</td><td>Полигон (Ур. 13)</td></tr><tr><td class="build-level">15</td><td>Отдел альфа-исследований (Ур. 14)</td><td>Линия обороны (Ур. 14)</td></tr><tr><td class="build-level">16</td><td>Отдел альфа-исследований (Ур. 15)</td><td>Центр альянса (Ур. 15)</td></tr><tr><td class="build-level">17</td><td>Отдел альфа-исследований (Ур. 16)</td><td>Центр подготовки (по классу) (Ур. 16)</td></tr><tr><td class="build-level">18</td><td>Отдел альфа-исследований (Ур. 17)</td><td>Госпиталь (Ур. 17)</td></tr><tr><td class="build-level">19</td><td>Отдел альфа-исследований (Ур. 18)</td><td>Линия обороны (Ур. 18)</td></tr><tr><td class="build-level">20</td><td>Отдел альфа-исследований (Ур. 19)</td><td>Тренировочный лагерь солдат (Ур. 19)</td></tr><tr><td class="build-level">21</td><td>Отдел альфа-исследований (Ур. 20)</td><td>Центр подготовки (по классу) (Ур. 20)</td></tr><tr><td class="build-level">22</td><td>Отдел альфа-исследований (Ур. 21)</td><td>Полигон (Ур. 21)</td></tr><tr><td class="build-level">23</td><td>Отдел альфа-исследований (Ур. 22)</td><td>Линия обороны (Ур. 22)</td></tr><tr><td class="build-level">24</td><td>Отдел альфа-исследований (Ур. 23)</td><td>Центр альянса (Ур. 23)</td></tr><tr><td class="build-level">25</td><td>Отдел альфа-исследований (Ур. 24)</td><td>Центр подготовки (по классу) (Ур. 24)</td></tr><tr><td class="build-level">26</td><td>Отдел альфа-исследований (Ур. 25)</td><td>Госпиталь (Ур. 25)</td></tr><tr><td class="build-level">27</td><td>Отдел альфа-исследований (Ур. 26)</td><td>Линия обороны (Ур. 26)</td></tr><tr><td class="build-level">28</td><td>Отдел альфа-исследований (Ур. 27)</td><td>Тренировочный лагерь солдат (Ур. 27)</td></tr><tr><td class="build-level">29</td><td>Отдел альфа-исследований (Ур. 28)</td><td>Центр подготовки (по классу) (Ур. 28)</td></tr><tr><td class="build-level">30</td><td>Отдел альфа-исследований (Ур. 29)</td><td>Полигон (Ур. 29)</td></tr></tbody></table><p class="build-table-caption">Условия возвышения базы · ориентир для обязательных построек</p></div><div class="build-city-visual"><img loading="lazy" decoding="async" alt="Город" src="images/buildings/city.webp?v=cfcaed83ee12" width="1000" height="847"/></div>
-<div class="build-section-title">2. После 27 уровня – Т9 и солдаты</div>
-<p class="build-lead">После 27 города нужно открыть <strong>Т9 потому что</strong> солдаты это ваша главная огневая мощь. Для этого нужна <strong>одна казарма 27 уровня</strong></p>
-<div class="build-phases">
-<div class="build-phase"><span class="build-phase-num">Т9</span><h4>Одна казарма 27 уровня</h4><p>Этого достаточно для открытия Т9 по логике гайда.</p></div>
-<div class="build-phase"><span class="build-phase-num">Стройка</span><h4>Казармы: 27 · 24 · 20 · 19</h4><p>Не забывайте про обучение солдат: казармы должны быть такого уровня.</p></div>
-</div>
-<div class="build-section-title">3. Главные ускорители развития</div>
-<p class="build-lead"><strong>Здание альянса и инженерный отдел</strong> – ключевые постройки после 27 уровня. Дальше стройка становится очень долгой, поэтому эти здания помогают сократить затрачиваемое время.</p>
-<div class="build-key-grid">
-<article class="build-card"><div class="build-card-media"><img loading="lazy" decoding="async" alt="Здание альянса" src="images/buildings/alliance.webp?v=05cc9c4f0ab5"/></div><div class="build-card-body"><h4>Здание альянса</h4><p>Прокачивайте равномерно и по очереди, пока не упрётесь в лимит уровня.</p></div></article>
-<article class="build-card"><div class="build-card-media"><img loading="lazy" decoding="async" alt="Инженерный отдел" src="images/buildings/engineering.webp?v=b6e3a3d7e6c6"/></div><div class="build-card-body"><h4>Инженерный отдел</h4><p>Один из главных элементов эффективного развития после 27 уровня.</p></div></article>
-</div>
-<div class="build-section-title">4. Центры специальной подготовки</div>
-<p class="build-lead">Следующий приоритет – <strong>центр спецподготовки воинов</strong> и <strong>центр спецподготовки тактиков</strong>. Их нужно прокачивать равномерно и по очереди, пока не упрётесь в лимит по уровню базы.</p>
-<div class="build-key-grid">
-<article class="build-card"><div class="build-card-media"><img loading="lazy" decoding="async" alt="Центр спец подготовки воинов" src="images/buildings/warriors.webp?v=101bd8993c5c"/></div><div class="build-card-body"><h4>Центр спецподготовки воинов</h4><p>Усиливает отряды; прокачивайте равномерно и по очереди с центром тактиков.</p></div></article>
-<article class="build-card"><div class="build-card-media"><img loading="lazy" decoding="async" alt="Центр спец подготовки тактиков" src="images/buildings/tacticians.webp?v=5a764d674231"/></div><div class="build-card-body"><h4>Центр спецподготовки тактиков</h4><p>Эти здания второй ключевой источник БМ после т9.</p></div></article>
-</div>
-<div class="build-section-title">5. Когда ключевые здания дошли до лимита</div>
-<p class="build-lead">Как только все перечисленные ключевые здания прокачаны до лимита, можно переходить на следующий уровень базы. При этом <strong>на 30 уровень не переходим</strong>.<br/><a class="build-anchor-link" href="#build-point-1">↩ К таблице из пункта 1</a></p>
-<div class="build-section-title">6. Второй строитель – на полезные здания</div>
-<p class="build-lead">Строителей у вас несколько – <strong>желательно иметь минимум троих</strong>. Пока часть занята ключевыми зданиями, одного можно отправлять на следующие по полезности постройки.</p>
-<div class="build-priority">
-<div class="build-priority-card"><div class="build-priority-media"><img loading="lazy" decoding="async" alt="Ферма изоленты" src="images/buildings/tape.webp?v=6c2cb623510b"/></div><div class="build-priority-body"><span class="build-rank">1</span><span class="build-priority-name">Ферма изоленты</span></div></div>
-<div class="build-priority-card"><div class="build-priority-media"><img loading="lazy" decoding="async" alt="Ферма нефти" src="images/buildings/oil.webp?v=ef981a9620f7"/></div><div class="build-priority-body"><span class="build-rank">2</span><span class="build-priority-name">Ферма нефти</span></div></div>
-<div class="build-priority-card"><div class="build-priority-media"><img loading="lazy" decoding="async" alt="Ферма железа" src="images/buildings/iron.webp?v=03cc26c5379e"/></div><div class="build-priority-body"><span class="build-rank">3</span><span class="build-priority-name">Ферма железа</span></div></div>
-<div class="build-priority-card"><div class="build-priority-media"><img loading="lazy" decoding="async" alt="Ферма пшеницы" src="images/buildings/wheat.webp?v=2a1772d9b6fa"/></div><div class="build-priority-body"><span class="build-rank">4</span><span class="build-priority-name">Ферма пшеницы</span></div></div>
-<div class="build-priority-card"><div class="build-priority-media"><img loading="lazy" decoding="async" alt="Госпиталь" src="images/buildings/hospital.webp?v=be12f7a4b599"/></div><div class="build-priority-body"><span class="build-rank">5</span><span class="build-priority-name">Госпиталь</span></div></div>
-</div>
-<div class="build-rules">
-<p><strong>Итоговый приоритет:</strong> Т9 и солдаты → здание альянса + инженерный отдел → центры спецподготовки воинов и тактиков → следующий уровень базы.</p>
-<p><strong>Остальные здания:</strong> те, что не вошли в гайд, можно не приоритизировать – по исходнику они лишь расходуют ускорения и ресурсы.</p>
-</div>
-</div>
-</details>
-</section>
-<section class="gear-guide" id="snaryazhenie">
-<details class="gear-guide-shell">
-<summary class="gear-guide-summary">
-<span class="gear-summary-mark">⚒</span>
-<span class="gear-summary-text"><strong>Снаряжение</strong><small>Порядок вложения ресурсов · сверху вниз</small></span>
-<span class="gear-summary-toggle">+</span>
-</summary>
-<div class="gear-guide-inner">
-<div class="gear-note"><strong>Главное правило:</strong> порядок прокачки идёт сверху вниз. Даже если в отряде пока нет кого-то из перечисленных героев, снаряжение прокачивается в том же порядке – герою, который заменяет отсутствующего.</div>
-<div aria-label="Обозначения снаряжения" class="gear-legend">
-<span class="gear-legend-chip"><img loading="lazy" decoding="async" alt="Пушка" data-gear="пушка.png"/>Пушка</span>
-<span class="gear-legend-chip"><img loading="lazy" decoding="async" alt="Прицел" data-gear="прицел.png"/>Прицел</span>
-<span class="gear-legend-chip"><img loading="lazy" decoding="async" alt="Броник" data-gear="броник.png"/>Броник</span>
-<span class="gear-legend-chip"><img loading="lazy" decoding="async" alt="Шлем" data-gear="шлем.png"/>Шлем</span>
-</div>
-<div aria-label="Роль" class="gear-role-tabs" role="tablist">
-<button aria-selected="true" class="gear-role-tab active" data-role="warriors" type="button">⚔ Воины</button>
-<button aria-selected="false" class="gear-role-tab" data-role="tacticians" type="button">♜ Тактики</button>
-</div>
-<div class="gear-role-panels" id="gear-role-panels"></div>
-</div>
-</details>
-</section>
-<h3>Исследования</h3>
-<p>В разработке.</p>
-<section class="soldier-guide" id="soldaty">
-<details class="gear-guide-shell soldier-guide-shell">
-<summary class="gear-guide-summary soldier-guide-summary">
-<span class="gear-summary-mark">⚔</span>
-<span class="gear-summary-text"><strong>Солдаты</strong><small>Казармы · ранги P1–P10 · эффективное обучение</small></span>
-<span class="gear-summary-toggle">+</span>
-</summary>
-<div class="gear-guide-inner soldier-guide-inner">
-<div class="soldier-note"><strong>Главная идея:</strong> для правильного и наиболее эффективного обучения солдат нужны четыре казармы разных уровней. В течение недели создаём солдат на один ранг ниже доступного для обучения, а в пятницу последовательно повышаем их ранг циклами.</div>
-<figure class="soldier-photo-main"><img loading="lazy" decoding="async" alt="Тренировочный лагерь солдат" src="images/troops/camp.webp?v=45c2baadf79b" width="1400" height="1038"><figcaption class="soldier-figure-caption">Тренировочный лагерь солдат</figcaption></figure>
-<div class="soldier-section-title">1. Уровни казарм и ранги солдат</div>
-<p class="soldier-lead">Каждому рангу соответствует диапазон уровней казармы. Создавать солдат можно любого ранга, но обучать в конкретной казарме можно только до максимального ранга, доступного на её уровне.</p>
-<div class="soldier-table-wrap"><table class="soldier-table"><thead><tr><th>Ранг солдат</th><th>Уровень казармы</th></tr></thead><tbody>
-<tr><td><span class="soldier-rank-pill">P10</span></td><td>28–30</td></tr>
-<tr><td><span class="soldier-rank-pill">P9</span></td><td>25–27</td></tr>
-<tr><td><span class="soldier-rank-pill">P8</span></td><td>21–24</td></tr>
-<tr><td><span class="soldier-rank-pill">P7</span></td><td>18–20</td></tr>
-<tr><td><span class="soldier-rank-pill">P6</span></td><td>15–17</td></tr>
-<tr><td><span class="soldier-rank-pill">P5</span></td><td>12–14</td></tr>
-<tr><td><span class="soldier-rank-pill">P4</span></td><td>10–11</td></tr>
-<tr><td><span class="soldier-rank-pill">P3</span></td><td>6–9</td></tr>
-<tr><td><span class="soldier-rank-pill">P2</span></td><td>3–5</td></tr>
-<tr><td><span class="soldier-rank-pill">P1</span></td><td>1–2</td></tr>
-</tbody></table></div>
-<div class="soldier-rank-gallery">
-<figure class="soldier-rank-card"><img loading="lazy" decoding="async" alt="Солдаты рангов P1, P2, P3 и P4" src="images/troops/p1-p4.webp?v=03d81f899c25" width="1600" height="490"><figcaption>Начальные ранги – P1–P4</figcaption></figure>
-<figure class="soldier-rank-card"><img loading="lazy" decoding="async" alt="Солдаты рангов P5, P6 и P7" src="images/troops/p5-p7.webp?v=a6abb9d47a1b" width="1600" height="517"><figcaption>Средние ранги – P5–P7</figcaption></figure>
-<figure class="soldier-rank-card"><img loading="lazy" decoding="async" alt="Солдаты рангов P8, P9 и P10" src="images/troops/p8-p10.webp?v=1c1c64e6c94e" width="1600" height="531"><figcaption>Высокие ранги – P8–P10</figcaption></figure>
-</div>
-<div class="soldier-section-title">2. Как обучать солдат циклами</div>
-<p class="soldier-lead">Всю неделю создавайте солдат на один уровень ниже максимального ранга, который можете обучать. В пятницу проводите четыре последовательных цикла повышения ранга.</p>
-<div class="soldier-training-visual"><div><div class="soldier-note"><strong>Кнопка «Обучить»:</strong> используйте её для повышения уже созданных солдат. Смысл схемы – получать очки за каждый шаг обучения, а не только за переход сразу к максимально доступному рангу.</div><p class="soldier-lead">Перед обучением проверьте ранг солдат и доступный уровень казарм: для каждого этапа цикла нужна подходящая казарма.</p></div><img loading="lazy" decoding="async" class="soldier-training-screenshot" alt="Кнопка обучения солдат в игровом интерфейсе" src="images/troops/training.webp?v=4b86223bbf2d" width="700" height="1517"></div>
-<div class="soldier-cycle-grid">
-<article class="soldier-cycle-card"><h4>База 27 уровня</h4><p>Доступны солдаты P9. В течение недели создавайте P5, а в пятницу обучайте по схеме:</p><span class="soldier-cycle-sequence">P5 → P6 → P7 → P8 → P9</span><p style="margin-top:8px">Каждый переход – отдельный цикл обучения.</p></article>
-<article class="soldier-cycle-card"><h4>База 24 уровня и ниже</h4><p>Схема сдвигается на ранг ниже: в течение недели создавайте P4, а затем проводите циклы:</p><span class="soldier-cycle-sequence">P4 → P5 → P6 → P7 → P8</span></article>
-</div>
-<div class="soldier-alert"><strong>Если нет четырёх казарм разных уровней:</strong> цикл будет короче или потребует повторить один из переходов. В исходном примере предлагается создавать P6 и обучать так: P6 → P7, затем ещё P6 → P7, после этого P7 → P8 и P8 → P9. Для перехода к P10 в гайде указаны казармы уровней <strong>30, 27, 24 и 20</strong>.</div>
-<div class="soldier-section-title">3. Почему выгодно обучать поэтапно</div>
-<div class="soldier-benefit-grid">
-<div class="soldier-benefit"><strong>Больше очков</strong><br>В примере прямое обучение P5 → P9 даёт условные <strong>100 очков</strong>. При пошаговом обучении начисляются очки за каждый этап: 70 + 80 + 90 + 100 = <strong>340 очков</strong>.</div>
-<div class="soldier-benefit"><strong>Удобнее распределяется время</strong><br>Основная и самая долгая часть создания солдат проходит в течение недели – примерно <strong>17–20 часов</strong>. На пятницу остаётся обучение – примерно <strong>2–4 часа</strong>.</div>
-</div>
-<div class="soldier-section-title">Краткий порядок действий</div>
-<ol class="soldier-points"><li>Поддерживайте четыре казармы разных уровней.</li><li>В течение недели создавайте солдат на один ранг ниже максимального обучаемого.</li><li>В пятницу обучайте их последовательными циклами, получая очки за каждый переход.</li></ol>
-</div>
-</details>
-</section>
-<section class="hero-guide" id="geroi">
-<details class="hero-guide-shell">
-<summary class="hero-guide-summary">
-<span class="hero-summary-mark">♞</span>
-<span class="hero-summary-text"><strong>Герои</strong><small>Топ героев · идеальные отряды · звёзды и навыки</small></span>
-<span class="hero-summary-toggle">+</span>
-</summary>
-<div class="hero-guide-inner">
-<div class="hero-note"><strong>Основа гайда:</strong> ниже собраны ваши идеальные 3 отряда и порядок развития героев. На первое время, если не добыты все персонажи нужного отряда, их можно заменять героями той же роли из второго или третьего отряда.</div>
-<div class="hero-section-title">1. Топ героев</div><p class="hero-lead">Это ваш топ героев и основа трёх идеальных отрядов.</p><div class="hero-ranking"><div class="hero-ranking-group"><span class="hero-ranking-group-badge">Идеальный отряд №1 · Воины</span></div><article class="hero-rank-row"><span class="hero-rank-num">1</span><img loading="lazy" decoding="async" alt="Монро" src="images/heroes/monroe.webp?v=5185ae3a9625"/><div class="hero-rank-body"><strong>Монро</strong><span>Дамагер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">2</span><img loading="lazy" decoding="async" alt="Картер" src="images/heroes/carter.webp?v=54f7a31eb5f2"/><div class="hero-rank-body"><strong>Картер</strong><span>Усилитель / Баффер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">3</span><img loading="lazy" decoding="async" alt="Дирк" src="images/heroes/dirk.webp?v=f5d60192bfdb"/><div class="hero-rank-body"><strong>Дирк</strong><span>Танк</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">4</span><img loading="lazy" decoding="async" alt="Арнольд" src="images/heroes/arnold.webp?v=6c9a6b4afa19"/><div class="hero-rank-body"><strong>Арнольд</strong><span>Танк</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">5</span><img loading="lazy" decoding="async" alt="Люциан" src="images/heroes/lucian.webp?v=6fac557393f9"/><div class="hero-rank-body"><strong>Люциан</strong><span>второй Дамагер</span></div></article><div class="hero-ranking-group"><span class="hero-ranking-group-badge">Идеальный отряд №2 · Тактики</span></div><article class="hero-rank-row"><span class="hero-rank-num">6</span><img loading="lazy" decoding="async" alt="Лия" src="images/heroes/leah.webp?v=cb46026bc54b"/><div class="hero-rank-body"><strong>Лия</strong><span>Дамагер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">7</span><img loading="lazy" decoding="async" alt="Бекка" src="images/heroes/becca.webp?v=4dde4b254bc6"/><div class="hero-rank-body"><strong>Бекка</strong><span>Танк</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">8</span><img loading="lazy" decoding="async" alt="Катя" src="images/heroes/katya.webp?v=324e1bdf4bb9"/><div class="hero-rank-body"><strong>Катя</strong><span>второй Дамагер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">9</span><img loading="lazy" decoding="async" alt="Сайлас" src="images/heroes/silas.webp?v=a5074dc60667"/><div class="hero-rank-body"><strong>Сайлас</strong><span>Усилитель / Баффер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">10</span><img loading="lazy" decoding="async" alt="Вирджилио" src="images/heroes/virgilio.webp?v=f554f1bfc99d"/><div class="hero-rank-body"><strong>Вирджилио</strong><span>Танк</span></div></article><div class="hero-ranking-group"><span class="hero-ranking-group-badge">Идеальный отряд №3</span></div><article class="hero-rank-row"><span class="hero-rank-num">11</span><img loading="lazy" decoding="async" alt="Ария" src="images/heroes/aria.webp?v=244762f4818b"/><div class="hero-rank-body"><strong>Ария</strong><span>Усилитель / Баффер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">12</span><img loading="lazy" decoding="async" alt="Рэйчел" src="images/heroes/rachel.webp?v=48810ff3765c"/><div class="hero-rank-body"><strong>Рэйчел</strong><span>Дамагер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">13</span><img loading="lazy" decoding="async" alt="Нора" src="images/heroes/nora.webp?v=e443bbed51ec"/><div class="hero-rank-body"><strong>Нора</strong><span>второй Дамагер</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">14</span><img loading="lazy" decoding="async" alt="Токсина" src="images/heroes/toxina.webp?v=ace5c31b9246"/><div class="hero-rank-body"><strong>Токсина</strong><span>Танк</span></div></article><article class="hero-rank-row"><span class="hero-rank-num">15</span><img loading="lazy" decoding="async" alt="Зара" src="images/heroes/zara.webp?v=34cced0aedc6"/><div class="hero-rank-body"><strong>Зара</strong><span>Танк</span></div></article><article class="hero-rank-row hero-rank-text-only"><span class="hero-rank-num">16</span><div class="hero-rank-placeholder">⚔</div><div class="hero-rank-body"><strong>Штурмовики</strong><span>Отдельно в топе</span></div></article><div class="hero-stars-note">На первое время, когда не добыли всех персонажей из отряда №1, ставьте вместо них персонажей той же роли из второго или третьего отряда. В любом случае сохраняйте структуру: Танк · Танк · Баффер · Дамагер · Второй Дамагер.</div></div>
-<div class="hero-section-title">2. Звёзды героев</div>
-<p class="hero-lead">В первую очередь фрагменты тратим только на первый отряд воинов.</p>
-<div class="hero-star-grid">
-<section class="hero-star-card">
-<h4>⚔ Воины</h4>
-<p><strong>Первая цель:</strong> прокачать всем воинам <strong>3★</strong>.</p>
-<p>Если у лег воина не 3★, выгоднее поставить 4/5★ фиол воина, нежели непрокачанного тактика.</p>
-<div class="hero-order">Монро 4★ → Картер 4★ → Дирк 4★ → Арнольд 4★ → Люциан 4★ → Монро 5★ → Дирк 5★ → Арнольд 5★ → Люциан 5★ → Картер 5★</div>
-</section>
-<section class="hero-star-card">
-<h4>♜ Тактики</h4>
-<p>Как только прокачали воинов, можно заняться тактиками: сначала всех до <strong>3★</strong>.</p>
-<div class="hero-order">Лия 4★ → Катя 4★ → Бекка 4★ → Сайлас 4★ → Вирджилио 4★ → Лия 5★ → Бекка 5★ → Катя 5★ → Сайлас 5★ → Вирджилио 5★</div>
-</section>
-</div>
-<div class="hero-stars-note">Если кого-то из персонажей нет, переходим к следующему в порядке. Для первого отряда воинов приоритет остаётся выше тактиков.</div>
-<div class="hero-section-title">3. Навыки</div>
-<p class="hero-lead"><strong>Автоатаку танкам можно не качать.</strong> Дальше порядок простой:</p>
-<div class="hero-skills">
-<article class="hero-skill-card"><img loading="lazy" decoding="async" alt="Навык Атака Монро" src="images/skills/monroe-attack.webp?v=62434eb7d0a1"/><div class="hero-skill-body"><strong>Монро</strong><span>Атака</span></div></article>
-<article class="hero-skill-card"><img loading="lazy" decoding="async" alt="Навык Ульта Монро" src="images/skills/monroe-ultimate.webp?v=65618fac18a1"/><div class="hero-skill-body"><strong>Монро</strong><span>Ульта</span></div></article>
-<article class="hero-skill-card"><img loading="lazy" decoding="async" alt="Навык Пассивка Картера" src="images/skills/carter-passive.webp?v=93981f4d1681"/><div class="hero-skill-body"><strong>Картер</strong><span>Пассивка</span></div></article>
-<article class="hero-skill-card"><img loading="lazy" decoding="async" alt="Навык Ульта Картера" src="images/skills/carter-ultimate.webp?v=939829e885ac"/><div class="hero-skill-body"><strong>Картер</strong><span>Ульта</span></div></article>
-</div>
-<div class="hero-skill-list">
-<div class="hero-skill-row"><div class="hero-skill-num">1</div><div><strong>Первый отряд воинов</strong><p>Сначала прокачиваем все навыки до <strong>20 уровня</strong>.</p></div></div>
-<div class="hero-skill-row"><div class="hero-skill-num">2</div><div><strong>Отряд тактиков</strong><p>Если прокачан отряд тактиков, можно поднять им навыки до <strong>15 уровня</strong> – затраты небольшие.</p></div></div>
-<div class="hero-skill-row"><div class="hero-skill-num">3</div><div><strong>Монро</strong><p>Прокачиваем <strong>атаку и ульту до 30 уровня</strong>.</p></div></div>
-<div class="hero-skill-row"><div class="hero-skill-num">4</div><div><strong>Картер</strong><p>Прокачиваем <strong>ульт и пассивку до 30 уровня</strong>.</p></div></div>
-<div class="hero-skill-row"><div class="hero-skill-num">5</div><div><strong>Дальше по очереди</strong><p>Остальные навыки воинов – до <strong>25 уровня</strong>, затем тактики также до <strong>25 уровня</strong>.</p></div></div>
-</div>
-<div class="hero-important"><strong>Важно:</strong> Фиолетовым героям навыки выше <strong>15 уровня</strong> не качайте.</div>
-</div>
-</details>
-</section>
-<a class="back-to-top" href="#">↑ Наверх, к оглавлению</a>
-</article>
-<article class="article s1-article" id="season-1">
-<p class="article-label">Раздел 05 · Новая эра</p>
+<article data-group="events" class="view article s1-article" id="season-1">
 <h2>Season 1 – Вирусная угроза</h2>
 <p>Сезон завязан на вирусе: сопротивлении, иммунном белке, заражении базы и новой карте из 400 городов. Это стартовый разбор механик, чтобы не потерять награды в первые дни.</p>
 
@@ -694,7 +678,7 @@
     <summary><span class="s1-topic-icon">✈️</span><span class="s1-topic-title"><strong>6. Бесплатные телепорты</strong><small>Как на VS – перезарядка 5 минут весь сезон</small></span><span class="s1-topic-toggle">+</span></summary>
     <div class="s1-topic-body">
       <p>Бесплатные телепорты работают так же, как на VS. Они появятся с открытием события «Экспедиция в военную зону».</p>
-      <div class="s1-path"><span>Путь в меню</span><strong>S1 <i>→</i> Season 1 <i>→</i> Военные группы</strong></div>
+      <div class="s1-path"><span>Путь в меню</span><strong>S1 <i>→</i> Сезон 1 <i>→</i> Военные группы</strong></div>
       <p>Перезарядка телепорта – <strong>5 минут</strong>. Доступ открыт весь сезон.</p>
     </div>
   </details>
@@ -716,24 +700,84 @@
   </details>
 </div>
 
-<a class="back-to-top" href="#">↑ Наверх, к оглавлению</a>
+<a class="back-to-top" href="#home"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Главная</a>
 </article>
+<div class="view" id="alliance" data-group="alliance">
+<section class="intro">
+<h2>О нас</h2>
+<p class="section-lead">Штаб альянса, где правила понятны, поезд расписан, а мемы считаются стратегическим ресурсом.</p>
+<div class="manifest">
+<p>Вместе мы сильнее. Одна команда, одна цель, одна победа – а по пути ещё и мемы.</p>
+<p>Торгуем <span class="flame-word">хорошим настроением</span>, собираем трофеи, проводим независимую экспертизу чувства юмора. Вход – с улыбкой и фото-доказательствами.</p>
+<p>Любим поболтать, <span class="flame-word">пожечь врагов</span> и создавать мемы быстрее, чем доходим до раскопок.</p>
+</div>
+</section>
+<section class="intro" id="rukovodstvo">
+<h2>Руководство</h2>
+<div class="council">
+<div class="officer" style="--pos:50%"><span class="crest" aria-hidden="true"></span>
+<span class="office"><b>R5</b>Глава альянса</span><h3>IRBIS777</h3></div>
+<div class="officer" data-role="steward"><span class="crest" aria-hidden="true"></span>
+<span class="office">Дворецкий</span><h3>Barabashka1234</h3></div>
+<div class="officer" data-role="goddess"><span class="crest" aria-hidden="true"></span>
+<span class="office">Богиня</span><h3>Valkyrja🖤</h3></div>
+<div class="officer" data-role="recruiter"><span class="crest" aria-hidden="true"></span>
+<span class="office">Рекрутер</span><h3>~AMAZONKA~</h3></div>
+<div class="officer" data-role="commander"><span class="crest" aria-hidden="true"></span>
+<span class="office">Полководец</span><h3>Вольдемар34</h3></div>
+</div>
+</section>
 <article class="article" id="novosti">
-<p class="article-label">Раздел 06</p>
 <h2>Новости</h2>
 <p>В разработке.</p>
-<a class="back-to-top" href="#">↑ Наверх, к оглавлению</a>
+<a class="back-to-top" href="#home"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Главная</a>
 </article>
+</div>
+<article data-group="alliance" class="view article rules-article" id="ustav">
+<h2>Правила</h2>
+<p class="rules-intro">Свод правил альянсов на сервере. Раздел можно развернуть полностью, когда нужно ознакомиться с условиями.</p>
+<details class="rules-accordion">
+<summary class="rules-summary">
+<span class="rules-summary-mark">⚔</span>
+<span class="rules-summary-text"><strong>Открыть свод правил</strong><small>11 правил · нажмите, чтобы развернуть</small></span>
+<span class="rules-summary-toggle">+</span>
+</summary>
+<div class="rules-list">
+<section class="rule-card"><div class="rule-num">01</div><div class="rule-body"><h3>Атака на базы во время атаки на города запрещена</h3><p>Наказание: если атака, со стороны захватчика, атака прекращается, город остается у альянса защитника. Если атака от альянса защитника, город отдается без боя. Фактом нарушения будет отчет о нападении.</p></div></section>
+<section class="rule-card"><div class="rule-num">02</div><div class="rule-body"><h3>Города 6 уровня</h3><p>Города 6 уровня принадлежат топ-3 альянсам с возможностью их передачи между друг другом по договоренности каждую неделю.</p></div></section>
+<section class="rule-card"><div class="rule-num">03</div><div class="rule-body"><h3>Лимит городов</h3><p>Каждый альянс может иметь во владении не больше 4 городов. Альянс с 3мя городами нападению не подлежит.</p><div class="rule-note"><strong>Для справки, не входит в правила:</strong> всего на карте 90 городов. 6ур.-3 шт.; 5 ур.-4 шт.; 4 ур.-7 шт.; 3ур.-13 шт.; 2 ур.-23 шт.; 1 ур. -40 шт. 90 городов на 20 альянсов это каждому 4 города, остаток 10 городов для ниже топ-20.</div></div></section>
+<section class="rule-card"><div class="rule-num">04</div><div class="rule-body"><h3>Города без хозяина</h3><p>Города без хозяина захватываются без каких либо договоренностей, кто успел, того и тапки.</p></div></section>
+<section class="rule-card"><div class="rule-num">05</div><div class="rule-body"><h3>Запрет на грабежи и нападения на своем сервере</h3><p>Нельзя грабить спец-ии/транспорт/поезда и нападать на плитки (за исключением договорных боев) на своем сервере.</p></div></section>
+<section class="rule-card"><div class="rule-num">06</div><div class="rule-body"><h3>Участие в защите и атаке города</h3><p>В неделю у каждого альянса есть одна атака/защита города, от которой сопернику нельзя отказаться. Всё, что свыше – только по обоюдному согласию.</p><p>Важно: если другой альянс уже договорился об атаке города с альянсом, который вы тоже хотели атаковать, вам могут законно отказать – приоритет за первой договорённостью, вы же становитесь в очередь следующими (выбираете время на следующей неделе и фиксируете его).</p><p>Если руководство альянсов не смогло договориться о дате и времени битвы на неделе, битва переносится на следующую. Если договориться не получилось и на следующей неделе – оба клана освобождают по одному городу.</p><p>Если защитник до времени атаки не подтвердил битву и не предложил своё время, город можно атаковать без защиты.</p><p>Все спорные моменты, не предусмотренные этим правилом, решаются в чате совета сервера.</p></div></section>
+<section class="rule-card"><div class="rule-num">07</div><div class="rule-body"><h3>Разовое и неоднократное нарушение</h3><p>Игрок, разово допустивший нарушение правил, возмещает причененный ущерб своими золотыми спецоперациями, грузовиками или ресурсами (на усмотрение сторон) в случае отказа - сжегание базы нарушителя до фундамента силами клана, с уведомлением главы нарушителя (нарушители бывают разными). В случае неоднократных нарушений правил - изгнание из клана.</p></div></section>
+<section class="rule-card"><div class="rule-num">08</div><div class="rule-body"><h3>Нарушение со стороны клана</h3><p>Клан, допустивший нарушение правил (массовые нарушения 2мя и более игроками клана), либо изгоняет нарушителей, либо выкладывает в чат мира активом клана (не менее 10 игроков) координаты золотых спецопераций и грузовиков, которые подлежат разграблению всем сервером.</p><p>В случае отказа, клан находится вне правил и с ним могут всякое вытворять и кто желает), до выполнения выше указанного условия.</p></div></section>
+<section class="rule-card"><div class="rule-num">09</div><div class="rule-body"><h3>Нападения на базы</h3><p>На сервере отсутствует нап. Атаки на базы, состоящие в клане запрещены (за исключением договорных боев). Без клана - можно атаковать любую базу, а так же с ником командора при нахождении в клане, если он не ответил на личное сообщение.</p></div></section>
+<section class="rule-card"><div class="rule-num">10</div><div class="rule-body"><h3>Оскорбления в чатах</h3><p>Оскорбления в чатах, дело двух игроков, сами разберутся. В случае атаки базы, клан имеет право крепить, атаковать имеют право друг друга только эти два собеседника.</p></div></section>
+<section class="rule-card"><div class="rule-num">11</div><div class="rule-body"><h3>Столица и ротация топ-3</h3><p>Столица: ротация каждые 2 недели между альянсами топ-3. Падение рейтинга (БМ): если альянс из топ3 опустился в рейтинге БМ и не вернул свой рейтинг по четверг включительно, в пятницу он передает город 6у новому клану топ3 без боя.</p></div></section>
+</div>
+</details>
+<a class="back-to-top" href="#home"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Главная</a>
+</article>
+</div>
 </main>
 <footer>
+<div class="wrap">
+<a class="signet" href="#home" aria-label="GoldenDRAGON"><img width="60" height="60" alt="" loading="lazy" src="images/alliance/logo.webp?v=e76aa979a9f5"></a>
 <p>GoldenDRAGON – одна команда, одна цель, одна победа</p>
-<p class="foot-tag">СЕРВЕР 104</p>
+<div class="foot-links"><a href="#taktika">Гайды</a><a href="#raspisanie">Поезд</a><a href="#rukovodstvo">Руководство</a><a href="#novosti">Новости</a></div>
+</div>
 </footer>
+<div class="quick-bar">
+<a href="#taktika" data-quick="guides"><svg aria-hidden="true" class="icon i-book"><use href="#i-book"></use></svg>Гайды</a>
+<a href="#raspisanie" data-quick="train"><svg aria-hidden="true" class="icon i-train"><use href="#i-train"></use></svg>Поезд</a>
+<a href="#alliance" data-quick="alliance"><svg aria-hidden="true" class="icon i-crown"><use href="#i-crown"></use></svg>Альянс</a>
+</div>
 <script type="application/json" id="gear-guide-data">{"intro":"Вероятны ситуации, когда у вас не будет в отряде перечисленных ниже героев, но тем не менее прокачивать снаряжение нужно в том же порядке, просто героям которые заменяют отсутствующих, так как рано или поздно вы раздобудете всех нужных воинов или тактиков.","warriors":[{"type":"steps","items":[{"hero":"Монро","actions":[{"gear":"пушка","target":"20лвл"},{"gear":"прицел","target":"20лвл"}]},{"hero":"Дирк","actions":[{"gear":"броник","target":"20лвл"}]},{"hero":"Арнольд","actions":[{"gear":"броник","target":"20 лвл"}]},{"hero":"Дирк","actions":[{"gear":"шлем","target":"20лвл"}]},{"hero":"Арнольд","actions":[{"gear":"шлем","target":"20лвл"}]},{"hero":"Люциан","actions":[{"gear":"пушка","target":"20 лвл"},{"gear":"броник","target":"20 лвл"}]},{"hero":"Картер","actions":[{"gear":"пушка","target":"10лвл"},{"gear":"прицел","target":"10лвл"},{"gear":"броник","target":"10лвл"},{"gear":"шлем","target":"10лвл"}]},{"hero":"Монро","actions":[{"gear":"броник","target":"20лвл"},{"gear":"шлем","target":"20лвл"}]},{"hero":"Дирк","actions":[{"gear":"прицел","target":"20лвл"}]},{"hero":"Арнольд","actions":[{"gear":"прицел","target":"20 лвл"}]},{"hero":"Люциан","actions":[{"gear":"прицел","target":"20 лвл"},{"gear":"шлем","target":"20 лвл"}]}],"label":"Базовая расстановка – до 20 уровня","start":1,"end":11},{"type":"steps","items":[{"hero":"Монро","actions":[{"gear":"пушка","target":"40лвл"}]},{"hero":"Дирк","actions":[{"gear":"броник","target":"40лвл"}]},{"hero":"Арнольд","actions":[{"gear":"броник","target":"40 лвл"}]},{"hero":"Монро","actions":[{"gear":"прицел","target":"40лвл"}]},{"hero":"Дирк","actions":[{"gear":"шлем","target":"40лвл"}]},{"hero":"Арнольд","actions":[{"gear":"шлем","target":"40 лвл"}]},{"hero":"Картер","actions":[{"gear":"пушка","target":"20лвл"},{"gear":"прицел","target":"20лвл"},{"gear":"броник","target":"20лвл"},{"gear":"шлем","target":"20лвл"}]}],"label":"Подъём ключевого снаряжения – до 40 уровня","start":12,"end":18},{"type":"steps","items":[{"hero":"Монро","actions":[{"gear":"пушка","target":"2 звезды"},{"gear":"броник","target":"40лвл"},{"gear":"шлем","target":"40 лвл"}]},{"hero":"Дирк","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"40 лвл"},{"gear":"прицел","target":"40лвл"}]},{"hero":"Арнольд","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"40 лвл"},{"gear":"прицел","target":"40лвл"}]},{"hero":"Люциан","actions":[{"gear":"пушка","target":"40 лвл"},{"gear":"броник","target":"40 лвл"},{"gear":"прицел","target":"40 лвл"},{"gear":"шлем","target":"40 лвл"}]},{"hero":"Дирк","actions":[{"gear":"шлем","target":"2 звезды"}]},{"hero":"Арнольд","actions":[{"gear":"шлем","target":"2 звезды"}]},{"hero":"Монро","actions":[{"gear":"пушка","target":"4 звезды"}]},{"hero":"Картер","actions":[{"gear":"пушка","target":"40лвл"},{"gear":"прицел","target":"40лвл"},{"gear":"броник","target":"40лвл"},{"gear":"шлем","target":"40лвл"}]}],"label":"Первые звёзды + добивка 40 уровня","start":19,"end":26},{"type":"switch","text":"На этом этапе лучше переходить качать тактиков (ссылка на гайд снаряжения для тактиков) или же прокачивать воинов далее:","label":"Точка выбора"},{"type":"steps","items":[{"hero":"Монро","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Люциан","actions":[{"gear":"пушка","target":"2 звезды"}]},{"hero":"Дирк","actions":[{"gear":"броник","target":"4 звезды"}]},{"hero":"Арнольд","actions":[{"gear":"броник","target":"4 звезды"}]},{"hero":"Дирк","actions":[{"gear":"шлем","target":"4 звезды"}]},{"hero":"Арнольд","actions":[{"gear":"шлем","target":"4 звезды"}]},{"hero":"Монро","actions":[{"gear":"прицел","target":"4 звезды"}]},{"hero":"Люциан","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Монро","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"2 звезды"}]},{"hero":"Дирк","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Арнольд","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Люциан","actions":[{"gear":"пушка","target":"4 звезды"},{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"2 звезды"}]}],"label":"Продолжение после точки перехода","start":27,"end":38}],"tacticians":[{"type":"steps","items":[{"hero":"Лия","actions":[{"gear":"пушка","target":"20лвл"},{"gear":"прицел","target":"20лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"броник","target":"20лвл"}]},{"hero":"Бекка","actions":[{"gear":"броник","target":"20 лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"шлем","target":"20лвл"}]},{"hero":"Бекка","actions":[{"gear":"шлем","target":"20лвл"}]},{"hero":"Сайлас","actions":[{"gear":"пушка","target":"20 лвл"},{"gear":"броник","target":"20 лвл"}]},{"hero":"Катя","actions":[{"gear":"пушка","target":"10лвл"},{"gear":"прицел","target":"10лвл"},{"gear":"броник","target":"10лвл"},{"gear":"шлем","target":"10лвл"}]},{"hero":"Лия","actions":[{"gear":"броник","target":"20лвл"},{"gear":"шлем","target":"20лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"прицел","target":"20лвл"}]},{"hero":"Бекка","actions":[{"gear":"прицел","target":"20 лвл"}]},{"hero":"Сайлас","actions":[{"gear":"прицел","target":"20 лвл"},{"gear":"шлем","target":"20 лвл"}]}],"label":"Базовая расстановка – до 20 уровня","start":1,"end":11},{"type":"steps","items":[{"hero":"Лия","actions":[{"gear":"пушка","target":"40лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"броник","target":"40лвл"}]},{"hero":"Бекка","actions":[{"gear":"броник","target":"40 лвл"}]},{"hero":"Лия","actions":[{"gear":"прицел","target":"40лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"шлем","target":"40лвл"}]},{"hero":"Бекка","actions":[{"gear":"шлем","target":"40 лвл"}]},{"hero":"Катя","actions":[{"gear":"пушка","target":"20лвл"},{"gear":"прицел","target":"20лвл"},{"gear":"броник","target":"20лвл"},{"gear":"шлем","target":"20лвл"}]}],"label":"Подъём ключевого снаряжения – до 40 уровня","start":12,"end":18},{"type":"steps","items":[{"hero":"Лия","actions":[{"gear":"пушка","target":"2 звезды"},{"gear":"броник","target":"40лвл"},{"gear":"шлем","target":"40 лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"40 лвл"},{"gear":"прицел","target":"40лвл"}]},{"hero":"Бекка","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"40 лвл"},{"gear":"прицел","target":"40лвл"}]},{"hero":"Катя","actions":[{"gear":"пушка","target":"40 лвл"},{"gear":"броник","target":"40 лвл"},{"gear":"прицел","target":"40 лвл"},{"gear":"шлем","target":"40 лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"шлем","target":"2 звезды"}]},{"hero":"Бекка","actions":[{"gear":"шлем","target":"2 звезды"}]},{"hero":"Лия","actions":[{"gear":"пушка","target":"4 звезды"}]},{"hero":"Сайлас","actions":[{"gear":"пушка","target":"40лвл"},{"gear":"прицел","target":"40лвл"},{"gear":"броник","target":"40лвл"},{"gear":"шлем","target":"40лвл"}]}],"label":"Первые звёзды + добивка 40 уровня","start":19,"end":26},{"type":"switch","text":"На этом этапе лучше переходить качать воинов (ссылка на гайд снаряжения для воинов) или же прокачивать тактиков далее:","label":"Точка выбора"},{"type":"steps","items":[{"hero":"Лия","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Катя","actions":[{"gear":"пушка","target":"2 звезды"}]},{"hero":"Вирджилио","actions":[{"gear":"броник","target":"4 звезды"}]},{"hero":"Бекка","actions":[{"gear":"броник","target":"4 звезды"}]},{"hero":"Вирджилио","actions":[{"gear":"шлем","target":"4 звезды"}]},{"hero":"Бекка","actions":[{"gear":"шлем","target":"4 звезды"}]},{"hero":"Лия","actions":[{"gear":"прицел","target":"4 звезды"}]},{"hero":"Катя","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Сайлас","actions":[{"gear":"пушка","target":"2 звезды"},{"gear":"прицел","target":"2 звезды"}]},{"hero":"Лия","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"2 звезды"}]},{"hero":"Вирджилио","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Бекка","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Катя","actions":[{"gear":"пушка","target":"4 звезды"},{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"2 звезды"}]},{"hero":"Сайлас","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"2 звезды"}]}],"label":"Продолжение после точки перехода","start":27,"end":40}],"images":{"Монро.png":"images/gear/monroe.webp?v=c92eca106491","Дирк.png":"images/gear/dirk.webp?v=fa9b7bfb5848","Арнольд.png":"images/gear/arnold.webp?v=92df68d23626","Люциан.png":"images/gear/lucian.webp?v=d1994387ca73","Картер.png":"images/gear/carter.webp?v=05e4a35aad29","Лия.png":"images/gear/leah.webp?v=ad598abc10be","Вирджилио.png":"images/gear/virgilio.webp?v=c8ac8bc80f01","Бекка.png":"images/gear/becca.webp?v=a25763716c05","Сайлас.png":"images/gear/silas.webp?v=0cf165187756","Катя.png":"images/gear/katya.webp?v=7ca56f883b0c","пушка.png":"images/gear/gun.webp?v=e3bfcb384833","прицел.png":"images/gear/scope.webp?v=868a174fd320","броник.png":"images/gear/armor.webp?v=5e7cf37df226","шлем.png":"images/gear/helmet.webp?v=31f46dc95f46","пушка_40лвл.png":"images/gear/gun40.webp?v=0a02c8ce9c0a","прицел_40лвл.png":"images/gear/scope40.webp?v=ad6f40798d97","броник_40лвл.png":"images/gear/armor40.webp?v=0b58c68944d8","шлем_40лвл.png":"images/gear/helmet40.webp?v=ef54d7cf6b68","пушка_со_звездами.png":"images/gear/gun-stars.webp?v=ed957894aa06","пушка_10лвл.png":"images/gear/gun10.webp?v=b8541a921f4e","пушка_20лвл.png":"images/gear/gun20.webp?v=1ad4b47fa776","прицел_10лвл.png":"images/gear/scope10.webp?v=825c211b4187","прицел_20лвл.png":"images/gear/scope20.webp?v=6e7f7f2cee8b","броник_10лвл.png":"images/gear/armor10.webp?v=d57715b37403","броник_20лвл.png":"images/gear/armor20.webp?v=73b3adb13771","шлем_10лвл.png":"images/gear/helmet10.webp?v=71f05d18a11d","шлем_20лвл.png":"images/gear/helmet20.webp?v=1538f1867bc3"}}</script>
-<script type="application/json" id="language-data">{"ru":"languages/ru.json?v=e6632dec478d","en":"languages/en.json?v=9493e49e277b","es":"languages/es.json?v=22ba48873b6f","tr":"languages/tr.json?v=230c2ec6b6c7"}</script>
-<script defer src="js/calendar.js?v=bdf63f09668c"></script>
-<script defer src="js/navigation.js?v=f498027007f5"></script>
-<script defer src="js/gear.js?v=3ddce365b263"></script>
+<script type="application/json" id="language-data">{"ru":"languages/ru.json?v=a6096cafa714","en":"languages/en.json?v=b7efccfe92b5","es":"languages/es.json?v=5f71752cd59a","tr":"languages/tr.json?v=fe4edfca23da"}</script>
+<script defer src="js/gear.js?v=b97c4b674ced"></script>
+<script defer src="js/calendar.js?v=d7cc91fcc744"></script>
+<script defer src="js/navigation.js?v=6e55f0680b1f"></script>
 <script defer src="js/language.js?v=ac3266c54445"></script>
+<script defer src="js/effects.js?v=d88f6ca5007b"></script>
 </body>
 </html>

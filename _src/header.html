@@ -1,13 +1,43 @@
-<body>
-<nav>
+<nav class="masthead" aria-label="{{text:menu}}">
 <div class="nav-inner">
-<span class="nav-brand">
+<a class="nav-brand" href="#home" aria-label="GoldenDRAGON">
 <img alt="" class="nav-logo" width="120" height="120" src="images/alliance/logo.webp"/>
-<span class="clan-title">GoldenDRAGON</span> <span class="server-tag" style="color:var(--ash-dim); font-weight:400; font-family:'Cormorant Garamond',serif; font-size:15px;">· 104</span>
-</span>
+<span>Golden<span>Dragon</span></span>
+</a>
+<div class="nav-links" id="site-menu">
+<a href="#home" data-nav="home">{{text:home}}</a>
+<div class="nav-folder">
+<button type="button" data-nav="guides" aria-controls="guide-links" aria-expanded="false">{{text:guides}}{{icon:down}}</button>
+<div class="sub-menu" id="guide-links">
+<a href="#taktika">{{icon:book}}{{text:all_guides}}</a>
+<a href="#geroi">{{icon:crown}}{{text:heroes}}</a>
+<a href="#snaryazhenie">{{icon:sword}}{{text:gear}}</a>
+<a href="#stroitelstvo">{{icon:castle}}{{text:construction}}</a>
+<a href="#soldaty">{{icon:shield}}{{text:troops}}</a>
+</div>
+</div>
+<a href="#raspisanie" data-nav="train">{{text:train}}</a>
+<div class="nav-folder">
+<button type="button" data-nav="events" aria-controls="event-links" aria-expanded="false">{{text:events}}{{icon:down}}</button>
+<div class="sub-menu" id="event-links">
+<a href="#vs-week">{{icon:blades}}{{text:vs_title}}</a>
+<a href="#season-1">{{icon:shield}}{{text:season_1}}</a>
+</div>
+</div>
+<div class="nav-folder">
+<button type="button" data-nav="alliance" aria-controls="alliance-links" aria-expanded="false">{{text:alliance}}{{icon:down}}</button>
+<div class="sub-menu" id="alliance-links">
+<a href="#alliance">{{icon:shield}}{{text:about_us}}</a>
+<a href="#rukovodstvo">{{icon:crown}}{{text:leadership}}</a>
+<a href="#ustav">{{icon:scroll}}{{text:rules}}</a>
+<a href="#novosti">{{icon:star}}{{text:news}}</a>
+</div>
+</div>
+</div>
+<div class="nav-controls">
+<button class="icon-button find" aria-label="{{text:site_search}}" aria-haspopup="dialog" type="button">{{icon:search}}</button>
 <label class="lang-picker">
-<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
-<span aria-hidden="true" id="lang-code">RU</span>
+{{icon:globe}}<span aria-hidden="true" id="lang-code">RU</span>{{icon:down}}
 <select id="site-language" aria-label="{{text:language}}">
 <option value="ru" lang="ru">Русский</option>
 <option value="en" lang="en">English</option>
@@ -15,29 +45,12 @@
 <option value="tr" lang="tr">Türkçe</option>
 </select>
 </label>
-<button aria-controls="site-menu" aria-expanded="false" class="nav-toggle" type="button">{{text:menu}}</button>
-<div class="nav-links" id="site-menu">
-<a href="#vs-week">VS</a>
-<a href="#rukovodstvo">{{text:leadership}}</a>
-<a href="#raspisanie">{{text:train}}</a>
-<a href="#ustav">{{text:rules}}</a>
-<a href="#taktika">{{text:tactics}}</a>
-<a href="#season-1">{{text:season_1}}</a> <a href="#novosti">{{text:news}}</a>
+<button aria-controls="site-menu" aria-label="{{text:menu}}" aria-expanded="false" class="icon-button nav-toggle" type="button">{{icon:menu}}{{icon:close}}</button>
 </div>
 </div>
+<span class="reading-progress"></span>
 </nav>
-<header class="hero">
-<div class="cover-copy"><span>{{text:drag_server_104}}</span><span>{{text:stronger_together}}</span></div>
-<div aria-hidden="true" class="hero-frame"></div>
-<div aria-hidden="true" class="mobile-title-bright">
-<div class="m-title">GOLDEN DRAGON</div>
-<div class="m-meta">{{text:drag_server_104}}</div>
-<div class="m-motto">{{text:stronger_together}}</div>
-</div>
-<div class="hero-content">
-<div class="hero-kicker">{{text:alliance_server_104}}</div>
-<h1>GoldenDRAGON</h1>
-<p class="tag-line">{{text:drag_one_team_one_goal}}</p>
-<p class="tagline">{{text:stronger_together_one_team_one_goal}}</p>
-</div>
-</header>
+<dialog id="search-box" aria-label="{{text:site_search}}">
+<div class="search-line">{{icon:search}}<input type="text" inputmode="search" autocomplete="off" autofocus aria-label="{{text:site_search}}" placeholder="{{text:search_hint}}"><button type="button" class="icon-button dismiss" aria-label="{{text:close}}">{{icon:close}}</button></div>
+<div class="search-results"></div><p class="empty-search" hidden>{{text:no_result}}</p>
+</dialog>

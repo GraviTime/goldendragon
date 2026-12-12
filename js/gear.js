@@ -48,13 +48,30 @@
   panels.innerHTML=rolePanel('warriors',data.warriors)+rolePanel('tacticians',data.tacticians).replace(' class="gear-role-panel active"',' class="gear-role-panel"');
   document.querySelectorAll('[data-gear]').forEach(el=>{const key=el.dataset.gear;if(img(key))el.src=img(key);});
   const tabs=[...document.querySelectorAll('.gear-role-tab')];
+  tabs.forEach((tab,i)=>{
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls','gear-'+tab.dataset.role);
+    tab.setAttribute('aria-selected',String(i === 0));
+    tab.tabIndex=i === 0 ? 0 : -1;
+    const panel=document.getElementById('gear-'+tab.dataset.role);
+    panel.setAttribute('role','tabpanel');
+    tab.id = 'tab-'+tab.dataset.role;
+    panel.setAttribute('aria-labelledby',tab.id);
+    tab.addEventListener('keydown',event=>{
+      if (!['ArrowRight','ArrowLeft'].includes(event.key)) return;
+      event.preventDefault();
+      const next=tabs[1-i];
+      next.click();
+      next.focus();
+    });
+  });
   tabs.forEach(tab=>tab.addEventListener('click',()=>{
     const role=tab.dataset.role;
-    tabs.forEach(t=>{t.classList.toggle('active',t===tab);t.setAttribute('aria-selected',String(t===tab));});
+    tabs.forEach(t=>{t.tabIndex=t===tab?0:-1;t.classList.toggle('active',t===tab);t.setAttribute('aria-selected',String(t===tab));});
     document.querySelectorAll('.gear-role-panel').forEach(p=>p.classList.toggle('active',p.dataset.panel===role));
   }));
   document.querySelectorAll('.gear-jump-btn').forEach(btn=>btn.addEventListener('click',()=>{
     const role=btn.dataset.jump; document.querySelector(`.gear-role-tab[data-role="${role}"]`)?.click();
-    document.querySelector('.gear-role-tabs')?.scrollIntoView({behavior:'smooth',block:'center'});
+    document.querySelector('.gear-role-tabs')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'center'});
   }));
 })();

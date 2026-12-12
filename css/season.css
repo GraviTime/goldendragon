@@ -1,7 +1,4 @@
 /* SEASON 1 – GLOBAL SEASON GUIDE */
-  .season-toc-card{border-color:rgba(53,170,158,.34);background:radial-gradient(circle at 90% 10%,rgba(53,170,158,.10),transparent 34%),linear-gradient(180deg,rgba(25,24,16,.97),rgba(14,12,8,.98))}
-  .season-toc-card .rune{color:#5fc9bc;filter:drop-shadow(0 0 12px rgba(53,170,158,.2))}
-  .season-toc-card:hover{border-color:rgba(95,201,188,.65)}
   .s1-article h2{background:linear-gradient(90deg,var(--gold-hot),#f7e6bc 44%,#69c9b8 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
   .s1-overview{max-width:1000px;margin:26px 0 34px;border:1px solid rgba(53,170,158,.28);background:radial-gradient(circle at 90% 0,rgba(53,170,158,.10),transparent 30%),linear-gradient(135deg,rgba(22,24,17,.96),rgba(14,10,7,.98));box-shadow:var(--shadow);padding:24px 26px}
   .s1-overview-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}

@@ -1,6 +1,25 @@
-<article class="article" id="raspisanie" style="--day-color:#c69a2b;">
-<p class="article-label">{{text:section_02}}</p>
-<h2>{{text:train_schedule}}</h2>
+<article id="raspisanie" class="view article train-page" data-group="train">
+<header class="chapter-head"><span class="express-art"></span><h2>{{text:alliance_train}}</h2><p>{{text:train_desc}}</p></header>
+<div class="rail-tabs">
+<a href="#vip">{{icon:calendar}}{{text:vip_board}}</a>
+<a href="#passengers">{{icon:people}}{{text:passengers_list}}</a>
+</div>
+<label class="player-search">{{icon:search}}<input type="search" placeholder="{{text:find_player}}" aria-label="{{text:find_player}}" autocomplete="off"></label>
+<section id="vip" class="train-calendar-accordion" data-labels="{{labels}}">
+<div class="calendar-heading"><div><h3>{{text:driver_and_vip_calendar}}</h3><small>{{period}} · {{dash}}</small></div>
+<button type="button" class="today">{{text:today}}</button></div>
+<p class="no-trips" hidden>{{text:no_trains}}</p>
+<div class="train-calendar-wrap">
+<table class="train-calendar-table">
+<thead><tr><th>{{text:date}}</th><th>{{text:day}}</th><th>{{text:driver}}</th><th>{{text:rank}}</th><th>VIP</th><th>{{text:rank}}</th></tr></thead>
+<tbody>
+{{calendar}}
+</tbody>
+</table>
+</div>
+</section>
+<section id="passengers">
+<p class="no-members" hidden>{{text:not_on_list}}</p>
 <p data-message="weekday_roster" data-count="{{size}}">{{description}}</p>
 <div class="schedule-grid">
 <div class="day-card" style="--day-color:#c69a2b;">
@@ -45,21 +64,6 @@
 <p>{{text:no_fixed_roster_vip_turns_follow}}</p>
 </div>
 </div>
-<details class="rules-accordion train-calendar-accordion" data-labels="{{labels}}">
-<summary class="rules-summary">
-<span class="rules-summary-mark" aria-hidden="true">▦</span>
-<span class="rules-summary-text"><strong>{{text:driver_and_vip_calendar}}</strong><small>{{period}} · {{dash}}</small></span>
-<span class="rules-summary-toggle" aria-hidden="true">+</span>
-</summary>
-<div class="train-calendar-wrap">
-<table class="train-calendar-table">
-<thead><tr><th>{{text:date}}</th><th>{{text:day}}</th><th>{{text:driver}}</th><th>{{text:rank}}</th><th>VIP</th><th>{{text:rank}}</th></tr></thead>
-<tbody>
-{{calendar}}
-</tbody>
-</table>
-</div>
-</details>
-
-<a class="back-to-top" href="#">{{text:back_to_contents}}</a>
+</section>
+<a class="back-to-top" href="#home">{{icon:forward}}{{text:home}}</a>
 </article>

@@ -1,0 +1,94 @@
+.reader{max-width:1120px}
+.reader-tools,.topic-links,.rail-tabs{display:flex;align-items:center;gap:18px;font:600 14px/1.3 var(--sans)}
+.reader-tools{justify-content:space-between;padding:27px 0}
+.reader-tools a,.rail-tabs a,.back-to-top{display:inline-flex;align-items:center;gap:9px}
+.reader-tools .i-forward,.back-to-top .i-forward{transform:rotate(180deg)}
+.reader .article{margin:0;padding:0 0 48px;border:0}
+.reader .article::before,.reader .article h2::after{display:none}
+.reader h2,.reader .article h2{font:600 clamp(32px,4vw,57px)/1.08 var(--display);color:#ffe2a5}
+.guide .chapter-head,.train-page .chapter-head{
+  position:relative;overflow:hidden;isolation:isolate;margin:0 0 24px;
+  background:#0d1015;border:1px solid #866337;border-radius:4px;padding:clamp(25px,4vw,60px) 35px;
+}
+.chapter-head .art{left:32%;background-position:50% 29%}
+.chapter-head::before{
+  background:linear-gradient(90deg,#0c1016 32%,#0c1016aa 51%,#0c101608 84%),
+    linear-gradient(0deg,#06080b88,transparent 55%);
+}
+.reader .chapter-head h2{margin-bottom:10px}
+.chapter-head p{max-width:55%;color:#e9d8c5;margin:0;font:500 16px/1.55 var(--sans)}
+.topic-links{flex-wrap:wrap;gap:8px 13px;margin:0 0 24px}
+.topic-links a{padding:9px 12px;border:1px solid #80644066;color:#f1ddb6;background:#f2ba5110;border-radius:3px}
+.topic-links a:hover{border-color:var(--gold);background:#e5b66a22}
+.reader .hero-guide-inner,.reader .gear-guide-inner,.reader .build-guide-inner{padding-inline:0}
+.reader .hero-section-title,.reader .build-section-title,.reader .soldier-section-title{font-family:var(--display);font-size:clamp(24px,2.2vw,33px)}
+.reader .hero-guide-inner p,.reader .gear-guide-inner p,.reader .build-guide-inner p,.reader .rule-body p{font-size:18px;line-height:1.55}
+.reader .hero-guide-inner,.reader .gear-guide-inner,.reader .build-guide-inner{line-height:1.55}
+.reader .back-to-top{font:600 15px var(--sans);color:var(--gold);margin:32px 0 10px}
+.reader .back-to-top:hover{color:#fff2c4}
+.guide img{max-width:100%}
+.reader .gear-role-tabs{scroll-margin-top:14px}
+.reader .intro{padding:8px 0 55px}
+.reader .officer:first-child{background:transparent}
+.reader #novosti{margin-top:12px;padding-top:30px;border-top:1px solid var(--line-soft)}
+.reader .s1-article h2{color:transparent}
+.train-page .chapter-head::before{background:linear-gradient(90deg,#080e16 5%,#080e16d6 33%,transparent 72%)}
+.train-page .chapter-head p{max-width:46%}
+.rail-tabs{display:inline-flex;gap:25px;min-height:58px}
+.rail-tabs a{padding:14px 0;color:#ccbfaa;border-bottom:2px solid transparent}
+.rail-tabs a[aria-current]{border-color:var(--gold);color:var(--gold)}
+.player-search{float:right;width:min(32%,310px);font:500 15px var(--sans);padding:10px 16px;background:#12151a;border:1px solid #ad8b5459;margin-top:5px;border-radius:4px}
+.player-search:focus-within{border-color:var(--gold)}
+.player-search input::placeholder,.search-line input::placeholder{color:#b7b0a4}
+.train-calendar-accordion{margin:22px 0 0;border:1px solid var(--line-soft);background:#0f1115}
+.calendar-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:20px}
+.calendar-heading small{display:block;font:500 13px/1.5 var(--sans);color:var(--ash-dim)}
+.calendar-heading h3{margin:0 0 7px;background:none;border:0;padding:0;font:600 26px/1.15 var(--display)}
+.today{border:1px solid #a4783e;color:var(--gold);padding:10px 16px;border-radius:3px;font:600 14px var(--sans)}
+.today:hover{background:#e4ae5422}
+.no-trips{margin:0;padding:20px}
+.train-calendar-table{font:500 14px/1.5 var(--sans);min-width:0}
+.train-calendar-table th{font:600 14px/1.3 var(--sans);color:var(--gold);background:#211e19}
+.train-calendar-table .is-today td{background:#e1a64327;color:#ffe6ad}
+.train-calendar-table .is-today td:first-child{box-shadow:inset 0 1px #cba250;position:relative}
+.train-calendar-table .is-today td:first-child::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#ffcb59;box-shadow:0 0 7px #eba238;margin:0 0 2px 8px}
+.rank-pill{font:700 12px var(--sans)}
+.schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.day-card{background:linear-gradient(150deg,#191c20,#0c0f14);border-radius:4px}
+.roster ol{margin-bottom:0;min-width:0}
+.roster li{font:500 15px/1.55 var(--sans);overflow-wrap:anywhere}
+.day-card h4{font:600 24px/1.2 var(--display)}
+.day-count{font:500 14px var(--sans)}
+.reader .train-page .day-card:hover{transform:none}
+#passengers>p{margin:24px auto 16px;color:#d7cdbd;font:500 15px/1.6 var(--sans)}
+@media(min-width:821px){
+  .train-calendar-wrap{max-height:min(74svh,900px);scrollbar-color:#906e3f #0e1014}
+}
+@media(max-width:980px){
+  .schedule-grid{grid-template-columns:1fr}
+  .player-search{float:none;width:100%;margin:15px 0}
+  .train-calendar-table{font-size:13px}
+  .train-calendar-table td,.train-calendar-table th{padding:9px 8px}
+}
+.topics-toggle{display:none}
+.reader .guide :is(.hero-note,.hero-stars-note,.hero-important,.build-note,.build-alert,.gear-note,.soldier-note,.soldier-alert,.hero-lead,.build-lead,.soldier-lead,.gear-switch,.soldier-points,.build-rules),
+.reader .guide :is(.hero-guide-inner,.gear-guide-inner,.build-guide-inner) p,
+.reader .rule-body p,.reader .s1-check-text,.reader .vs-day li{
+  font:500 16px/1.65 var(--sans);letter-spacing:0
+}
+.guide :is(.gear-action-text,.gear-action-target,.gear-legend-chip,.gear-step-hero,.gear-step-no,.hero-rank-body,.hero-skill-body,.hero-order,.hero-unit-body){
+  font-family:var(--sans);line-height:1.5
+}
+.guide .gear-action-text{font-size:14px}
+.guide .gear-action-target{font-size:13px}
+.guide .gear-role-head p{font-size:14px}
+.guide .gear-role-tab{font:600 16px/1.25 var(--sans)}
+.guide .gear-step-hero strong,.guide .hero-rank-body strong{font:700 16px/1.35 var(--sans)}
+.guide .gear-step,.guide .hero-rank-row,.guide .hero-skill-card,.guide .build-card,.guide .soldier-rank-card{border-radius:5px;background:linear-gradient(120deg,#181a1f,#101116)}
+.guide .gear-step:hover,.guide .hero-rank-row:hover{border-color:#a5814d88}
+@media(max-width:720px){
+  .reader .guide :is(.hero-note,.hero-stars-note,.hero-important,.build-note,.build-alert,.gear-note,.soldier-note,.soldier-alert,.hero-lead,.build-lead,.soldier-lead,.gear-switch,.soldier-points,.build-rules),
+  .reader .guide :is(.hero-guide-inner,.gear-guide-inner,.build-guide-inner) p,
+  .reader .rule-body p,.reader .s1-check-text,.reader .vs-day li{font-size:15px}
+  .guide .gear-role-tab{font-size:14px}
+}

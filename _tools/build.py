@@ -11,8 +11,8 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS = ('fonts', 'main', 'mobile', 'desktop', 'guides', 'season', 'leadership', 'language')
-JS = ('calendar', 'navigation', 'gear', 'language')
+CSS = ('fonts', 'main', 'guides', 'season', 'leadership', 'navigation', 'kingdom', 'reader', 'mobile')
+JS = ('gear', 'calendar', 'navigation', 'language', 'effects')
 DAYS = 'Понедельник Вторник Среда Четверг Пятница Суббота Воскресенье'.split()
 CLASSES = 'monday tuesday wednesday thursday friday weekend weekend'.split()
 CURRENT = 'backup/index.html'
@@ -100,6 +100,9 @@ def source(ru):
     values['dash'] = escape(ru['calendar_dash'])
     values['news'] = '\n'.join(f'<p data-message="{escape(key)}">{escape(ru[key])}</p>'
                                for key in load('data/news.json')) or f'<p>{escape(ru["coming_soon"])}</p>'
+    for icon in re.findall(r'<symbol id="i-([a-z-]+)"', page):
+        values['icon:' + icon] = (f'<svg aria-hidden="true" class="icon i-{icon}">'
+                                  f'<use href="#i-{icon}"></use></svg>')
     return page, values
 
 
