@@ -98,7 +98,8 @@ def open_section(page, slug):
 
 
 def check_navigation(page):
-    page.locator('.hero .gold').click()
+    guides = '.quick-bar [data-quick="guides"]' if page.locator('.quick-bar').is_visible() else '.hero .gold'
+    page.locator(guides).click()
     page.wait_for_function("location.hash === '#taktika'")
     page.locator('a.chapter.heroes').click()
     page.locator('#geroi').wait_for()
@@ -213,6 +214,13 @@ def check_page(browser, base, backup, width):
             for section in ('home', 'geroi', 'snaryazhenie', 'stroitelstvo', 'soldaty',
                             'alliance', 'ustav', 'vs-week', 'season-1', 'passengers', 'vip'):
                 open_section(page, section)
+                if section == 'home':
+                    assert page.locator('.cover-copy span').all_text_contents() == [
+                        locale['drag_server_104'], locale['stronger_together']]
+                    assert page.evaluate('''() => [...document.querySelectorAll('.hero .action, .quick-bar a')]
+                        .filter(a => a.offsetWidth).every(a =>
+                          a.scrollWidth <= a.clientWidth + 1 && a.getBoundingClientRect().left >= 0 &&
+                          a.getBoundingClientRect().right <= innerWidth)'''), (backup, code, width)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (
                     backup, section, code, width)
         else:
