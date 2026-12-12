@@ -77,9 +77,33 @@ def calendar(trains):
     return '\n'.join(rows), f'{start:%d.%m.%Y} — {day:%d.%m.%Y}'
 
 
+def guide_views():
+    """Build the menu, tiles and reader in the same order from a single list."""
+    links, cards, sections = [], [], []
+    for slug, guide in load('data/guides.json').items():
+        if not all(re.fullmatch(r'[a-z][a-z0-9_-]*', key) for key in (slug, *guide.values())):
+            raise ValueError(f'Invalid guide key near {slug}')
+        section = read('_src/' + guide['section'] + '.html').rstrip()
+        if f'id="{slug}"' not in section:
+            raise ValueError(f'Missing destination for guide #{slug}')
+        sections.append(section)
+        title = '{{text:' + guide['title'] + '}}'
+        description = '{{text:' + guide['description'] + '}}'
+        icon = '{{icon:' + guide['icon'] + '}}'
+        theme = guide['theme']
+        links.append(f'<a href="#{slug}">{icon}{title}</a>')
+        cards.append(f'<a href="#{slug}" class="chapter {theme}">\n'
+                     f'<span class="art"></span><span class="chapter-copy"><strong>{title}</strong>'
+                     f'<small>{description}</small></span>' + '{{icon:forward}}\n</a>')
+    return {'guide_links': '\n'.join(links), 'guide_cards': '\n'.join(cards),
+            'guide_sections': '\n'.join(sections)}
+
+
 def source(ru):
     page = re.sub(r'{{section:(\w+)}}', lambda m: read('_src/' + m[1] + '.html').rstrip(),
                   read('_src/index.html'))
+    for slot, content in guide_views().items():
+        page = page.replace('{{' + slot + '}}', content)
     values = {'officer:' + k: escape(v) for k, v in load('data/leadership.json').items()}
     values.update({'text:' + key: escape(text) for key, text in ru.items()})
     members = load('data/members.json')

@@ -28,7 +28,7 @@
 .i-down{width:13px;height:13px;stroke-width:2;color:var(--gold-soft);transition:transform .22s}
 .nav-folder button[aria-expanded=true] .icon{transform:rotate(180deg)}
 .sub-menu{
-  display:none;min-width:208px;position:absolute;top:100%;left:-24px;padding:9px;
+  display:none;min-width:208px;max-height:calc(100dvh - var(--mast));overflow:auto;position:absolute;top:100%;left:-24px;padding:9px;
   border:1px solid #8f6c3e;background:linear-gradient(135deg,#1c1c20,#0c0d11);box-shadow:0 15px 30px #0009;
 }
 .nav-folder button[aria-expanded=true]+.sub-menu{display:grid;animation:drop .18s ease-out}

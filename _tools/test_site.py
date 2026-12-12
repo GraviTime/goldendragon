@@ -101,6 +101,8 @@ def check_navigation(page):
     guides = '.quick-bar [data-quick="guides"]' if page.locator('.quick-bar').is_visible() else '.hero .gold'
     page.locator(guides).click()
     page.wait_for_function("location.hash === '#taktika'")
+    for selector in ('.chapters a', '#guide-links a:not([href="#taktika"])', '.view.guide'):
+        assert page.locator(selector).evaluate_all('nodes => nodes.map(n => n.id || n.hash.slice(1))') == list(data('data/guides'))
     page.locator('a.chapter.heroes').click()
     page.locator('#geroi').wait_for()
     topics = page.locator('#geroi .topics-toggle')

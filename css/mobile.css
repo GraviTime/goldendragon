@@ -20,10 +20,14 @@
   .menu-open .nav-links{display:block;animation:drop .18s ease-out}
   .nav-links [data-nav]{font-size:16px;min-height:50px;width:100%;justify-content:space-between;border-bottom:1px solid var(--line-soft)}
   .nav-links [data-nav]::before,.nav-links [data-nav]::after{display:none}
-  .sub-menu{position:static;border:none;width:100%;box-shadow:none;background:#070a0d}
+  .sub-menu{position:static;max-height:none;overflow:visible;border:none;width:100%;box-shadow:none;background:#070a0d}
   .effect-toggle{top:14px;right:14px;background:#080a0c87}
   .action,.station .action{font-size:14px;min-height:48px;gap:9px;padding:10px 17px}
-  .chapters,.more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .chapters{--gap:18px}
+  .chapter{flex-basis:calc((100% - var(--gap)) / 2)}
+  .chapter:last-child:nth-child(odd){flex-basis:100%}
+  .chapter:last-child:nth-child(odd) .art{background-position:center 30%}
+  .more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .chapter{min-height:28vw;padding:22px}
   .chapter strong{font-size:29px}
   .chapter small{font-size:14px}
@@ -65,7 +69,7 @@
   .section-title i{width:clamp(20px,7vw,42px)}
   .section-title i::before{width:7px;height:7px;top:-4px}
   .section-title i::after{right:10px}
-  .chapters,.more-grid{gap:12px}
+  .chapters{--gap:12px}
   .chapter{min-height:clamp(136px,min(40vw,17.55svh),248px);padding:13px 13px 16px}
   .chapter .art{bottom:18%}
   .chapter strong{font-size:clamp(20px,5.5vw,29px)}

@@ -1,0 +1,6 @@
+{
+  "geroi":        {"section": "heroes",       "theme": "heroes", "icon": "crown",  "title": "heroes",       "description": "heroes_desc"},
+  "snaryazhenie": {"section": "gear",         "theme": "gear",   "icon": "sword",  "title": "gear",         "description": "gear_desc"},
+  "stroitelstvo": {"section": "construction", "theme": "city",   "icon": "castle", "title": "construction", "description": "city_desc"},
+  "soldaty":      {"section": "troops",       "theme": "army",   "icon": "shield", "title": "troops",       "description": "army_desc"}
+}
