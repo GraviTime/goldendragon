@@ -29,7 +29,6 @@
 .guide img{max-width:100%}
 .reader .gear-role-tabs{scroll-margin-top:14px}
 .reader .intro{padding:8px 0 55px}
-.reader .officer:first-child{background:transparent}
 .reader #novosti{margin-top:12px;padding-top:30px;border-top:1px solid var(--line-soft)}
 .reader .s1-article h2{color:transparent}
 .train-page .chapter-head::before{background:linear-gradient(90deg,#080e16 5%,#080e16d6 33%,transparent 72%)}

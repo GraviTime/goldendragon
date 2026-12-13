@@ -1,12 +1,34 @@
 /* GoldenDRAGON — руководство */
-  #rukovodstvo{--crests:url("../images/alliance/leader.webp");padding-top:28px}
+  #rukovodstvo{padding-top:28px}
   .council{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px;text-align:center}
-  .officer{isolation:isolate;position:relative;padding:10px 3px 19px;background:radial-gradient(ellipse at 50% 10%,#28180f,#0e0a08 76%);border:1px solid #56391c;box-shadow:inset 0 0 0 4px #100b07,inset 0 0 0 5px #372410}
-  .officer::after{content:"";position:absolute;bottom:1px;left:calc(50% - 4px);width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,#fff2ab,#aa611b);box-shadow:0 0 9px #e9922744}
-  .officer:first-child{grid-column:1/-1;background:#0e0a08;box-shadow:none;border:0;padding:0 0 10px}
-  .officer:first-child::after{display:none}
-  .crest{display:block;width:min(100%,192px);aspect-ratio:1.15;margin:auto;background:var(--crests) var(--pos) 88.5% /400% auto no-repeat;mix-blend-mode:lighten}
-  .officer:first-child .crest{width:min(100%,375px);aspect-ratio:2;background-size:200% auto;background-position:center top}
+  .officer{position:relative;padding:14px 3px 19px}
+  .officer:first-child{grid-column:1/-1;padding:0 0 10px}
+  .crest{display:block;margin:auto;background-repeat:no-repeat}
+  /* Trace the crown, wings and ribbons in the upper half of the original sprite.
+     The dark surround is opaque and must not be painted on the page. */
+  .officer:first-child .crest{
+    width:min(100%,375px);aspect-ratio:2;
+    background-image:url("../images/alliance/leader.webp");
+    background-size:200% auto;background-position:center top;
+    clip-path:polygon(
+      4.79% 9.24%,7.50% 12.18%,23.62% 25.70%,22.15% 17.14%,33.20% 24.58%,33.88% 26.38%,
+      34.55% 25.48%,36.47% 21.42%,36.70% 22.77%,38.73% 18.94%,38.50% 21.87%,41.09% 21.87%,
+      42.67% 19.39%,40.98% 10.15%,41.88% 5.86%,43.91% 8.34%,45.15% 13.08%,47.63% 11.72%,
+      48.31% 9.92%,48.42% 7.67%,50.11% 3.38%,51.92% 7.89%,52.14% 10.60%,52.82% 11.72%,
+      55.07% 12.85%,56.09% 8.12%,58.23% 5.86%,59.13% 10.15%,57.55% 18.71%,59.13% 21.87%,
+      61.61% 21.87%,61.39% 20.52%,62.74% 22.10%,63.87% 21.65%,66.35% 25.70%,66.57% 26.83%,
+      67.36% 24.80%,78.30% 17.14%,76.83% 25.70%,90.92% 14.21%,94.98% 9.24%,94.98% 11.72%,
+      93.63% 20.74%,92.16% 27.96%,90.47% 32.92%,88.90% 34.95%,75.25% 45.32%,75.25% 47.13%,
+      89.01% 41.04%,87.32% 47.13%,84.16% 55.24%,75.59% 57.50%,75.82% 60.88%,78.41% 61.78%,
+      76.27% 65.84%,75.93% 68.55%,75.03% 70.57%,75.14% 75.08%,71.31% 84.33%,70.86% 74.18%,
+      69.95% 74.86%,70.18% 80.95%,67.93% 85.23%,67.70% 88.39%,66.80% 90.19%,59.36% 99.21%,
+      59.36% 88.84%,55.19% 91.54%,50.11% 94.70%,44.70% 91.32%,40.87% 88.84%,40.87% 99.21%,
+      33.31% 90.19%,32.19% 88.39%,32.07% 85.23%,29.82% 81.40%,29.93% 74.63%,29.03% 73.96%,
+      28.47% 84.33%,24.63% 75.31%,24.52% 70.80%,22.94% 67.19%,22.83% 65.16%,21.48% 61.78%,
+      23.06% 61.10%,23.28% 57.05%,16.07% 55.47%,13.70% 49.38%,11.44% 41.04%,23.96% 46.22%,
+      23.96% 44.42%,10.99% 34.95%,9.08% 32.24%,7.72% 28.41%,6.03% 20.07%,4.90% 12.40%
+    );
+  }
   .office{display:block;font:bold 17px/1.4 Georgia,serif;color:#f3bd55;margin-top:7px}
   .officer h3{font:600 clamp(16px,1.65vw,21px)/1.3 Georgia,serif;color:#ffefd2;margin:3px 0 0}
   .officer:first-child h3{font-size:28px;letter-spacing:1px}
@@ -23,13 +45,11 @@
     .officer:first-child .crest{width:min(85%,310px)}
   }
 
-  .officer[data-role]{background:none;border:0;box-shadow:none;padding-top:14px}
-  .officer[data-role]::after{display:none}
   .officer[data-role] .crest{
     background-image:url("../images/alliance/orders.webp");
     background-size:200% auto;background-position:var(--order);
     width:min(84%,158px);aspect-ratio:1;margin-bottom:16px;
-    mix-blend-mode:normal;filter:drop-shadow(0 6px 5px #000b);
+    filter:drop-shadow(0 6px 5px #000b);
   }
   .officer[data-role="steward"] .crest{clip-path:polygon(0 0,100% 0,100% 100%,72% 100%,57% 89%,45% 89%,32% 100%,0 100%)}
   .officer[data-role="recruiter"] .crest{clip-path:polygon(0 0,96% 0,96% 35%,100% 60%,100% 100%,0 100%)}
