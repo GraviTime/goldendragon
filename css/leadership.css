@@ -51,9 +51,11 @@
     width:min(84%,158px);aspect-ratio:1;margin-bottom:16px;
     filter:drop-shadow(0 6px 5px #000b);
   }
-  .officer[data-role="steward"] .crest{clip-path:polygon(0 0,100% 0,100% 100%,72% 100%,57% 89%,45% 89%,32% 100%,0 100%)}
+  .officer[data-role="steward"] .crest{
+    background-image:url("../images/alliance/steward.webp");
+    background-size:contain;background-position:center;
+  }
   .officer[data-role="recruiter"] .crest{clip-path:polygon(0 0,96% 0,96% 35%,100% 60%,100% 100%,0 100%)}
-  .officer[data-role="steward"]{--order:0 0}
   .officer[data-role="goddess"]{--order:100% 0}
   .officer[data-role="recruiter"]{--order:0 100%}
   .officer[data-role="commander"]{--order:100% 100%}
@@ -61,7 +63,7 @@
     .officer[data-role]:hover .crest{filter:drop-shadow(0 6px 10px #cc83294d) brightness(1.1)}
   }
 
-/* The two large sprites are only needed when the council approaches the viewport. */
+/* The council insignia are only needed when the council approaches the viewport. */
 @media (scripting: enabled) {
   #rukovodstvo:not(.nearby) .crest {background-image:none}
 }
