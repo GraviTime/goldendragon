@@ -5,9 +5,6 @@
   position:relative;isolation:isolate;overflow:hidden;container-type:size;background:#080604;
   height:clamp(min(39vw,820px),100svh - var(--mast) - 20px,min(194vw,1240px));
 }
-.hero h1,html:lang(ru) .cover-copy,html:lang(en) .cover-copy span:first-child{
-  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:0;
-}
 .panorama{
   --art-height:max(100cqh,min(56.28cqw,1170px));
   position:absolute;left:50%;top:88%;transform:translate(-50%,-88%);z-index:-3;isolation:isolate;
@@ -23,33 +20,67 @@
 @media(min-width:2079px){
   .panorama{mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}
 }
-/* The wordmark is baked into both backgrounds. Fit the selected crest between
-   the original gold flourishes and leave the letters below untouched. */
+/* The title is live type. One em sets the scale of the entire composition.
+   Anchor the baseline area in the open sky, clear of both the dragon and the figure. */
+.regalia{
+  --title-size:min(calc(var(--art-height) * .084),9cqw);
+  position:absolute;left:50%;top:57.1%;z-index:2;transform:translateX(-50%);
+  width:max-content;height:0;font-size:var(--title-size);line-height:1;text-align:center;
+  color:#ffe8b9;white-space:nowrap;
+}
 .cover-mark{
-  position:absolute;z-index:2;pointer-events:none;left:50.21%;top:47.08%;
-  width:calc(var(--art-height) * .122);aspect-ratio:1;transform:translate(-50%,-50%);
+  display:flex;position:absolute;bottom:.47em;left:50%;transform:translateX(-50%);
+  align-items:flex-end;justify-content:center;gap:.03em;pointer-events:none;
 }
-.cover-mark::before{
-  content:"";position:absolute;inset:-17% -15% -16%;
-  background:radial-gradient(ellipse closest-side,#100e0c 0%,#0b0b0d 78%,transparent 100%);
-  clip-path:polygon(0 0,100% 0,100% 80%,62% 80%,62% 86%,40% 86%,40% 87%,0 87%);
+.cover-mark img{width:1.48em;height:auto;display:block}
+.cover-mark::before,.cover-mark::after{
+  content:"";width:3.75em;aspect-ratio:350/46;margin-bottom:.16em;
+  background:url("../images/kingdom/flourish.svg") center/100% 100% no-repeat;
+  filter:drop-shadow(0 1px 1px #48220a);
 }
-.cover-mark::after{
-  content:"";position:absolute;left:43%;top:87%;width:22%;height:30%;
-  background:linear-gradient(180deg,#0b0b0d00,#09090a 25%,#09090b 86%,#09090b00);
-  clip-path:polygon(0 0,100% 0,100% 35%,100% 63%,66% 100%,0 100%);
+.cover-mark::after{transform:scaleX(-1)}
+.regalia h1{
+  margin:-.54em 0 0;font:700 1em/1.08 'Cinzel Decorative',Georgia,serif;
+  letter-spacing:-.016em;word-spacing:.05em;
+  color:#ffdd98;filter:drop-shadow(0 .028em .008em #5e210b) drop-shadow(0 .043em .078em #0c0704);
 }
-.cover-mark img{position:relative;display:block;width:100%;height:auto;z-index:1;filter:drop-shadow(0 3px 3px #090505cc)}
-.cover-copy span{
-  position:absolute;left:50%;top:63.85%;transform:translate(-50%,-50%);
-  display:grid;place-items:center;width:32%;height:4.4%;white-space:nowrap;
-  font:normal calc(.0275 * var(--art-height))/1 Georgia,serif;letter-spacing:.15em;
-  color:#ffebc5;text-shadow:0 0 7px #e59d4144;
-  background:linear-gradient(90deg,transparent,#0d0b0a 13% 87%,transparent);
+@supports (background-clip:text){
+  .regalia h1{
+    background:
+      linear-gradient(108deg,transparent 43%,#fffbe8bb 50%,transparent 57%) 100% 0/250% 100% no-repeat,
+      linear-gradient(178deg,#e9973c 2%,#fff6d9 20%,#ffefbd 35%,#e0a04a 55%,#ffbf51 61%,#d33f08 75%,#ffca54 91%);
+    background-clip:text;color:transparent;-webkit-text-stroke:.006em #ffdc909c;
+  }
 }
-.cover-copy span+span{
-  top:69.32%;width:30%;height:4.05%;color:#efb760;
-  font-size:calc(.0212 * var(--art-height));letter-spacing:.13em;
+.cover-copy{
+  position:absolute;top:.73em;left:50%;transform:translateX(-50%);
+  display:grid;justify-items:center;gap:.15em;line-height:1.15;
+  color:#fff5dc;text-shadow:0 1px 3px #09080a,0 2px 9px #07070b;
+}
+.cover-copy span:first-child{
+  display:flex;align-items:center;gap:.8em;font:600 max(.35em,11px)/1.15 var(--display);letter-spacing:.16em;
+}
+.cover-copy span:first-child::before,.cover-copy span:first-child::after{
+  content:"";width:3.6em;height:.24em;
+  background:linear-gradient(90deg,transparent,#ffc872) left center/100% 1px no-repeat;
+}
+.cover-copy span:first-child::after{transform:scaleX(-1)}
+.cover-copy span+span{font:600 max(.266em,10px)/1.1 var(--display);letter-spacing:.18em;color:#ffda95}
+.cover-copy::after{
+  content:"";width:.12em;height:.12em;transform:rotate(45deg);margin-top:.08em;
+  background:#ffedb4;box-shadow:0 0 .09em .025em #ff7900,inset 0 0 .025em #f28517;
+  outline:1px solid #ffd483;outline-offset:.035em;
+}
+@keyframes gilding{
+  0%,73%{background-position:100% 0,0 0}
+  95%,100%{background-position:0 0,0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .regalia h1{animation:gilding 12s ease-in-out -6s infinite}
+  .no-motion .regalia h1{animation-play-state:paused}
+}
+@media(forced-colors:active){
+  .regalia h1{color:CanvasText;background:none;-webkit-text-stroke:0;filter:none}
 }
 .hero::before{
   content:'';position:absolute;inset:0;pointer-events:none;z-index:-2;
@@ -59,15 +90,16 @@
 /* Both canvases share the illustration's native coordinates, including when cropped. */
 .panorama canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .panorama #flame{mix-blend-mode:screen}
-html:not(:lang(ru)) .cover-copy{position:absolute;inset:0;z-index:2}
 @container(max-aspect-ratio:9/10){
   .panorama{
     --art-height:max(100cqh,150cqw);
     aspect-ratio:2/3;background-image:url("../images/cover/mobile.webp");
   }
-  .cover-mark{left:50.03%;top:51.75%;width:calc(var(--art-height) * .099)}
-  .cover-copy span{top:63.55%;width:50%;height:2.94%;font-size:calc(.018 * var(--art-height));letter-spacing:.09em}
-  .cover-copy span+span{top:67.14%;width:56%;height:3.3%;font-size:calc(.0143 * var(--art-height));letter-spacing:.13em}
+  .regalia{--title-size:min(calc(var(--art-height) * .051),9.3cqw);top:59.35%}
+  .cover-mark img{width:1.72em}
+  .cover-copy{gap:.24em;top:.81em}
+  .cover-copy span:first-child{font-size:max(.4em,11px);letter-spacing:.13em;gap:.55em}
+  .cover-copy span+span{font-size:max(.32em,10px);letter-spacing:.15em}
 }
 .actions{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
 .action{

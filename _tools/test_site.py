@@ -232,6 +232,12 @@ def check_page(browser, base, backup, width):
                             'alliance', 'ustav', 'vs-week', 'season-1', 'passengers', 'vip'):
                 open_section(page, section)
                 if section == 'home':
+                    assert page.locator('.regalia h1').inner_text() == 'Golden Dragon'
+                    assert page.evaluate('''() => [...document.querySelectorAll('.regalia h1,.cover-copy span')]
+                        .every(el => {
+                            const r = el.getBoundingClientRect();
+                            return r.width > 1 && r.height > 1 && r.left >= 0 && r.right <= innerWidth;
+                        })'''), (backup, code, width)
                     assert page.locator('.cover-copy span').all_text_contents() == [
                         locale['drag_server_104'], locale['stronger_together']]
                     assert page.evaluate('''() => [...document.querySelectorAll('.nav-brand, .quick-bar a')]
