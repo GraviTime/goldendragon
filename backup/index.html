@@ -2956,15 +2956,65 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const c=document.createElement('canvas'); c.width=w; c.height=h; return c;
   }
   // A small CPU rasterizer keeps the embroidered fabric available without WebGL.
+  function fabric(source,x0,y0,w,h,nx,ny,scale=1) {
+    const src=source.getContext('2d').getImageData(x0,y0,w,h).data;
+    const row=nx+1, stride=w*scale, rows=h*scale;
+    const depth=scale>1 ? new Float32Array(stride*rows) : null;
+    const part=newCanvas(stride,rows),p=part.getContext('2d'),frame=p.createImageData(stride,rows),out=frame.data;
+    function face(a,b,c){
+      const dx1=b.x-a.x,dy1=b.y-a.y,dx2=c.x-a.x,dy2=c.y-a.y;
+      const det=dx1*dy2-dy1*dx2;
+      if(depth ? Math.abs(det)<.01 : det<.01)return;
+      const yl=Math.max(0,Math.ceil(Math.min(a.y,b.y,c.y))),yh=Math.min(rows-1,Math.floor(Math.max(a.y,b.y,c.y)));
+      const xl=Math.max(0,Math.ceil(Math.min(a.x,b.x,c.x))),xh=Math.min(stride-1,Math.floor(Math.max(a.x,b.x,c.x)));
+      const ki=dy2/det,kj=-dy1/det;
+      for(let y=yl;y<=yh;y++){
+        let i=((xl-a.x)*dy2-(y-a.y)*dx2)/det, j=((y-a.y)*dx1-(xl-a.x)*dy1)/det;
+        for(let x=xl;x<=xh;x++,i+=ki,j+=kj){
+          if(i<-.0001 || j<-.0001 || i+j>1.0001)continue;
+          const k=1-i-j;
+          const X=k*a.sx+i*b.sx+j*c.sx,Y=k*a.sy+i*b.sy+j*c.sy;
+          if(X<0 || X>=w-1 || Y<0 || Y>=h-1)continue;
+          const q=X|0,r=Y|0,rx=X-q,ry=Y-r,off=4*(y*stride+x),s=4*(r*w+q),d=s+w*4;
+          if(depth){
+            const z=k*a.z+i*b.z+j*c.z;
+            if(z<depth[off>>2])continue;
+            depth[off>>2]=z;
+          }
+          const light=k*a.l+i*b.l+j*c.l;
+          const A=(1-rx)*(1-ry), B=rx*(1-ry), C=(1-rx)*ry,D=rx*ry;
+          for(let channel=0;channel<3;channel++){
+            const n=s+channel,m=d+channel;
+            out[off+channel]=(A*src[n]+B*src[n+4]+C*src[m]+D*src[m+4])*light;
+          }
+          if(depth){
+            const edge=k*a.rim+i*b.rim+j*c.rim;
+            out[off]+=edge;out[off+1]+=edge*.65;out[off+2]+=edge*.34;
+          }
+          out[off+3]=255*(k*a.opacity+i*b.opacity+j*c.opacity);
+        }
+      }
+    }
+    return function draw(ctx,nodes) {
+      if(depth) depth.fill(-Infinity);
+      out.fill(0);
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+        const index=j*row+i,a=nodes[index],b=nodes[index+1],c=nodes[index+row],d=nodes[index+row+1];
+        face(a,b,c);face(b,d,c);
+      }
+      p.putImageData(frame,0,0);
+      ctx.drawImage(part,x0,y0,w,h);
+    }
+  }
+
   function cloth(shape,idx,source) {
     const [ax,ay,bx,by,cx,cy,dx,dy,drop]=shape;
     const span=bx-ax, left=ax<source.width/2;
     const x0=Math.max(0,Math.floor(Math.min(ax,cx)-span*.14)),y0=Math.floor(Math.min(ay,by)-2);
     const w=Math.min(source.width-x0,Math.ceil(Math.max(bx,dx)+span*.14)-x0);
     const h=Math.ceil(Math.max(cy,dy)+drop-y0+10);
-    const src=source.getContext('2d').getImageData(x0,y0,w,h).data;
-    const part=newCanvas(w,h),p=part.getContext('2d'),frame=p.createImageData(w,h),out=frame.data;
     const nx=Math.max(9,Math.round(span/6)),ny=Math.max(13,Math.round(h/8)),row=nx+1;
+    const draw=fabric(source,x0,y0,w,h,nx,ny);
     const nodes=[];
     for(let j=0;j<=ny;j++) for(let i=0;i<=nx;i++){
       const u=i/nx,v=j/ny;
@@ -2974,31 +3024,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const freedom=Math.sin(u*Math.PI);
       nodes.push({u,v,sx,sy,freedom,x:sx,y:sy,z:0,l:1,
         opacity:Math.min(1,Math.min(u,1-u)*nx,Math.min(v,1-v)*ny)});
-    }
-    function face(a,b,c){
-      const dx1=b.x-a.x,dy1=b.y-a.y,dx2=c.x-a.x,dy2=c.y-a.y;
-      const det=dx1*dy2-dy1*dx2;
-      if(det<.01)return;
-      const yl=Math.max(0,Math.ceil(Math.min(a.y,b.y,c.y))),yh=Math.min(h-1,Math.floor(Math.max(a.y,b.y,c.y)));
-      const xl=Math.max(0,Math.ceil(Math.min(a.x,b.x,c.x))),xh=Math.min(w-1,Math.floor(Math.max(a.x,b.x,c.x)));
-      const ki=dy2/det,kj=-dy1/det;
-      for(let y=yl;y<=yh;y++){
-        let i=((xl-a.x)*dy2-(y-a.y)*dx2)/det, j=((y-a.y)*dx1-(xl-a.x)*dy1)/det;
-        for(let x=xl;x<=xh;x++,i+=ki,j+=kj){
-          if(i<-.0001 || j<-.0001 || i+j>1.0001)continue;
-          const k=1-i-j;
-          const X=k*a.sx+i*b.sx+j*c.sx,Y=k*a.sy+i*b.sy+j*c.sy;
-          if(X<0 || X>=w-1 || Y<0 || Y>=h-1)continue;
-          const q=X|0,r=Y|0,rx=X-q,ry=Y-r,off=4*(y*w+x),s=4*(r*w+q),d=s+w*4;
-          const light=k*a.l+i*b.l+j*c.l;
-          const A=(1-rx)*(1-ry), B=rx*(1-ry), C=(1-rx)*ry,D=rx*ry;
-          for(let channel=0;channel<3;channel++){
-            const n=s+channel,m=d+channel;
-            out[off+channel]=(A*src[n]+B*src[n+4]+C*src[m]+D*src[m+4])*light;
-          }
-          out[off+3]=255*(k*a.opacity+i*b.opacity+j*c.opacity);
-        }
-      }
     }
     const lag=(left?ax:source.width-ax)*.0067+(left?.5:2.15);
     return function drawCloth(ctx,t,wind){
@@ -3023,14 +3048,176 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const diffuse=(.58-.66*zx+.32*zy)/Math.hypot(1,zx,zy);
         n.l=1+Math.min(1,n.v*5)*(.86*(diffuse-.58)+1.24*Math.max(0,diffuse-.62)+.13*gust);
       }
-      out.fill(0);
-      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
-        const index=j*row+i,a=nodes[index],b=nodes[index+1],c=nodes[index+row],d=nodes[index+row+1];
-        face(a,b,c);face(b,d,c);
-      }
-      p.putImageData(frame,0,0);
-      ctx.drawImage(part,x0,y0);
+      draw(ctx,nodes);
     }
+  }
+
+  // The two paintings have different cuts. Cross sections trace the cloth from
+  // the shoulders down, then the last row follows each notch of the free hem.
+  const cloaks = {
+    landscape: {
+      bounds:[670,760,240,160], centre:835, floor:905, left:731, right:892,
+      boots:[[816,825],[844,854]],
+      reveal:'M770 863 L824 842 L855 837 Q866 868 885 902 L882 905 L872 906 H786 L760 901 L736 881 L737 875 Q747 868 770 863Z',
+      rows:[[817,775,850,775],[811,797,852,797],[804,814,854,814],
+        [799,823,858,829],[791,834,861,841],[780,846,864,853],
+        [767,857,867,864],[754,867,870,876],[746,873,876,890]],
+      hem:[[741,877],[744,881],[748,878],[755,883],[759,890],[770,890],[767,897],
+        [773,901],[780,902],[786,901],[791,903],[801,904],[810,904],[816,901],
+        [822,900],[830,903],[837,904],[844,902],[849,901],[855,904],[862,904],
+        [865,904],[867,902],[872,904],[876,902],[879,903],[882,901]]
+    },
+    portrait: {
+      bounds:[300,1300,300,192], centre:515, floor:1477, left:378, right:571,
+      boots:[[490,502],[522,534]],
+      reveal:'M433 1410 L503 1397 L536 1394 Q547 1436 565 1471 L548 1478 L480 1478 L448 1475 L415 1463 L388 1437 L386 1421 Q405 1411 433 1410Z',
+      rows:[[496,1321,532,1321],[487,1343,533,1343],[477,1361,535,1361],
+        [470,1370,537,1378],[461,1380,540,1391],[448,1391,543,1406],
+        [433,1401,545,1421],[415,1410,548,1436],[399,1419,554,1454]],
+      hem:[[390,1424],[393,1434],[398,1429],[404,1433],[409,1429],[417,1436],
+        [407,1444],[418,1458],[426,1451],[438,1455],[432,1462],[440,1467],
+        [448,1472],[453,1468],[460,1470],[464,1475],[472,1475],[480,1474],
+        [488,1476],[496,1470],[504,1473],[512,1475],[519,1473],[525,1469],
+        [531,1473],[539,1474],[544,1472],[549,1474],[552,1471],[557,1472],[561,1470]]
+    }
+  };
+
+  // Only the small part of the courtyard revealed by the lifting cloak needs a
+  // second layer. Continue the cobbles and ranks on either side at their own height.
+  function behindCape(source,cut) {
+    const {bounds:[x,y,w,h],left,right,centre,floor,boots,reveal} = cut;
+    const base = newCanvas(w,h), c = base.getContext('2d');
+    c.translate(-x,-y);
+    function courtyard(pivot) {
+      c.save();
+      c.translate(2*pivot,0);
+      c.scale(-1,1);
+      c.drawImage(source,0,0);
+      c.restore();
+    }
+    courtyard(left);
+    c.globalCompositeOperation='destination-in';
+    const blend=c.createLinearGradient(centre-26,0,centre+22,0);
+    blend.addColorStop(0,'black');
+    blend.addColorStop(1,'transparent');
+    c.fillStyle=blend;
+    c.fillRect(x,y,w,h);
+    c.globalCompositeOperation='destination-over';
+    courtyard(right);
+
+    // Feather the exposed floor into the existing reflection and cast a low,
+    // soft shadow. The planted feet stay fixed as the pleats lift above them.
+    const mask=newCanvas(w,h), m=mask.getContext('2d');
+    m.translate(-x,-y);
+    m.filter='blur(2px)';
+    m.lineWidth=7;
+    m.fill(new Path2D(reveal));
+    m.stroke(new Path2D(reveal));
+    m.filter='none';
+    m.globalCompositeOperation='destination-in';
+    const fade=m.createLinearGradient(0,floor-1,0,floor+3);
+    fade.addColorStop(0,'black');
+    fade.addColorStop(1,'transparent');
+    m.fillStyle=fade;m.fillRect(x,y,w,h);
+    c.globalCompositeOperation='destination-in';
+    c.drawImage(mask,x,y);
+    c.globalCompositeOperation='source-over';
+    c.save();
+    c.translate(centre-5,floor);
+    c.scale(1,.16);
+    const shade=c.createRadialGradient(0,0,1,0,0,62);
+    shade.addColorStop(0,'#0c0705b0');
+    shade.addColorStop(1,'#1b0b0300');
+    c.fillStyle=shade;c.fillRect(-62,-62,124,124);
+    c.restore();
+    for(const [a,b] of boots) {
+      const leather=c.createLinearGradient(a,0,b,0);
+      leather.addColorStop(0,'#35251b');
+      leather.addColorStop(.2,'#131119');
+      leather.addColorStop(.85,'#070608');
+      leather.addColorStop(1,'#41261a');
+      c.fillStyle=leather;
+      c.beginPath();
+      c.moveTo(a-3,floor-40); c.lineTo(b+3,floor-40);
+      c.lineTo(b-1,floor-4);c.lineTo(b+.5,floor+2);
+      c.lineTo(a-1,floor+2);c.lineTo(a+1,floor-4);
+      c.fill();
+    }
+    return base;
+  }
+
+  function cape(source,type) {
+    const cut=cloaks[type], {bounds:[x,y,w,h],rows,hem} = cut;
+    const base=behindCape(source,cut);
+    const nx=hem.length-1, ny=rows.length*3, stride=nx+1, scale=2;
+    const draw=fabric(source,x,y,w,h,nx,ny,scale);
+    const size=type==='portrait'?1.22:1;
+    const nodes=[];
+    const mix=(a,b,t)=>a+(b-a)*t;
+    function point(index,i,u) {
+      if(index===rows.length) return hem[i];
+      const [x1,y1,x2,y2]=rows[index];
+      return [mix(x1,x2,u),mix(y1,y2,u)];
+    }
+    // Attach the outer pleats to the shoulders. Each strand stores its rest
+    // length in 3D so a gust lifts the loose end without stretching the fabric.
+    for(let j=0;j<=ny;j++) for(let i=0;i<=nx;i++) {
+      const u=i/nx, v=j/ny, band=Math.min(rows.length-1,Math.floor(j/3));
+      const a=point(band,i,u), b=point(band+1,i,u);
+      const sx=mix(a[0],b[0],j/3-band)-x, sy=mix(a[1],b[1],j/3-band)-y;
+      const sz=size*(1+5*v)*Math.sin(23*u+1.2*v);
+      const parent=nodes[nodes.length-stride];
+      const length=j?Math.hypot(sx-parent.sx,sy-parent.sy,sz-parent.sz):0;
+      const freedom=clamp((v-.18)/.82);
+      nodes.push({sx,sy,sz,u,v,length,freedom,
+        opacity:Math.min(1,v*12),x:sx,y:sy,z:sz,l:1,rim:0});
+    }
+    return function drape(ctx,t,wind) {
+      const phase=TAU*t/8;
+      for(let i=0;i<nodes.length;i++) {
+        const n=nodes[i], {u,v,freedom:f,sx,sy,sz,length}=n;
+        const above=nodes[i-stride];
+        // A longer gust, a lighter return, then fine flutter travelling outwards.
+        const gust=(.5+.5*Math.sin(phase*2-2.6*v+1.8*u+.52*Math.sin(phase)))**1.65;
+        const ripple=Math.sin(phase*5-6*v+9*u+.65*Math.sin(phase*2));
+        const fold=Math.sin(phase*3-4.8*v-10*u);
+        const lift=(.045+.4*gust+.045*ripple)*((1-u)**2.3);
+        const angle=wind*f*(lift+.036*fold-.035*u*gust);
+        const radiusX=sx-(cut.centre-x), radiusY=sy-(rows[0][1]-y);
+        const xx=sx+radiusX*(Math.cos(angle)-1)-radiusY*Math.sin(angle);
+        const yy=sy+radiusX*Math.sin(angle)+radiusY*(Math.cos(angle)-1)
+                   -wind*size*f*f*(2.5+3*ripple+6*gust);
+        const zz=sz+wind*size*f*(9*fold+4*ripple+11*gust);
+        if(!above) {
+          n.x=xx;n.y=yy;n.z=zz;
+        } else {
+          const dx=xx-above.x,dy=yy-above.y,dz=zz-above.z;
+          const tension=Math.min(1,length/Math.max(.001,Math.hypot(dx,dy,dz)));
+          n.x=above.x+dx*tension;
+          n.y=above.y+dy*tension;
+          n.z=above.z+dz*tension;
+        }
+      }
+      // Warm rim light catches the crests of the folds, leaving the lining in shade.
+      for(let j=0;j<=ny;j++) for(let i=0;i<=nx;i++) {
+        const k=j*stride+i,n=nodes[k];
+        const a=nodes[i?k-1:k],b=nodes[i<nx?k+1:k];
+        const c=nodes[j?k-stride:k],d=nodes[j<ny?k+stride:k];
+        const dx=(b.z-a.z)/Math.max(2,b.x-a.x);
+        const dy=(d.z-c.z)/Math.max(2,d.y-c.y);
+        const sun=(.54-.7*dx+.36*dy)/Math.hypot(1,dx,dy);
+        n.l=1+n.freedom*(.23+.6*(sun-.54));
+        n.rim=n.freedom*(10*Math.max(0,sun-.37)**2+(i===nx?17:i===0?7:0));
+      }
+      for(const n of nodes) {
+        // Curl the free corner over the adjoining fold.
+        const edge=n.freedom**3*(1-n.u)**6;
+        n.x=(n.x-10*size*edge)*scale;
+        n.y=(n.y+size*edge*(8*Math.min(1,n.u*nx)+1.5))*scale;
+      }
+      ctx.drawImage(base,x,y);
+      draw(ctx,nodes);
+    };
   }
 
   // Path coordinates follow the gold seams already painted between each row of scales.
@@ -3316,10 +3503,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (!last || now-last >= 32) {
       if (last) clock = (clock + Math.min(.08,(now-last)/1000)) % 8;
       last = now;
-      const {flags, dragonFire, w, h} = scene;
+      const {flags, mantle, dragonFire, w, h} = scene;
       clothLayer.clearRect(0,0,w,h);
       light.clearRect(0,0,w,h);
       for (const flag of flags) flag(clothLayer,clock,power.wind);
+      mantle(clothLayer,clock,power.wind);
       dragonFire(light,clock,power.flame,power.breath);
       embers(light,w,h,clock,power.ash);
     }
@@ -3364,6 +3552,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       scene = {
         w, h,
         flags: standards[type].map((shape,i)=>cloth(shape,i,canvas)),
+        mantle: cape(canvas,type),
         dragonFire: dragon(canvas,type)
       };
       hero.dataset.art = type;

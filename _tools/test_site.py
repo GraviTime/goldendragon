@@ -148,8 +148,29 @@ def check_train(page):
     page.locator('.today').click()
     assert page.locator('#vip tr.is-today').count() == 1
     page.locator('.nav-brand').click()
+    page.locator('.hero[data-art]').wait_for()
+    # Check the free corner of the cloak separately from the banners and sparks.
+    page.evaluate('''() => {
+        const wind = document.getElementById('wind');
+        const crop = wind.width < wind.height ? [340,1340,135,126] : [698,816,95,85];
+        const sample = document.createElement('canvas');
+        sample.width = sample.height = 22;
+        const ctx = sample.getContext('2d');
+        window.sampleCloak = () => {
+            ctx.clearRect(0,0,22,22);
+            ctx.drawImage(wind,...crop,0,0,22,22);
+            return sample.toDataURL();
+        };
+    }''')
+    initial = page.evaluate('sampleCloak()')
+    page.wait_for_function('first => first !== sampleCloak()', arg=initial)
     page.locator('.effect-toggle').click()
     assert page.locator('.effect-toggle').get_attribute('aria-pressed') == 'false'
+    assert page.evaluate('''async () => {
+        const paused = sampleCloak();
+        await new Promise(resolve => setTimeout(resolve, 160));
+        return paused === sampleCloak();
+    }''')
 
 
 def check_page(browser, base, backup, width):
