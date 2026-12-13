@@ -3,7 +3,7 @@
 /* Keep the emblem and the translated lines aligned with the original artwork. */
 .hero{
   position:relative;isolation:isolate;overflow:hidden;container-type:size;background:#080604;
-  height:clamp(min(45vw,960px),100svh - var(--mast) - 24px,min(92vw,1020px));
+  height:clamp(min(39vw,820px),100svh - var(--mast) - 20px,min(194vw,1240px));
 }
 .hero h1,html:lang(ru) .cover-copy,html:lang(en) .cover-copy span:first-child{
   position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:0;
@@ -14,12 +14,9 @@
   height:var(--art-height);aspect-ratio:1672/941;
   background:url("../images/cover/desktop.webp") center/100% 100% no-repeat;
 }
-@media(min-aspect-ratio:2/1){
-  .hero{height:max(280px,100svh - var(--mast) - 18px)}
-}
 @container(min-aspect-ratio:11/5){
   .panorama{
-    --art-height:119cqh;
+    --art-height:125cqh;
     mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);
   }
 }
@@ -54,28 +51,15 @@
   top:69.32%;width:30%;height:4.05%;color:#efb760;
   font-size:calc(.0212 * var(--art-height));letter-spacing:.13em;
 }
-.panorama::after,.panorama::before{content:'';position:absolute;mix-blend-mode:screen;opacity:0;pointer-events:none}
-.panorama::after{
-  left:50%;top:72.2%;transform:translate(-50%,-50%);height:8%;aspect-ratio:4;
-  background:radial-gradient(ellipse,#fffedd 0%,#ffe888a6 7%,#ff932441 34%,transparent 70%);
-}
-.panorama::before{
-  inset:0;background:radial-gradient(ellipse 23% 28% at 83% 43%,#ffe1af77,#f5b46827 43%,transparent);
-}
 .hero::before{
   content:'';position:absolute;inset:0;pointer-events:none;z-index:-2;
   background:linear-gradient(90deg,#0804024f,transparent 18% 82%,#0804024f),
     linear-gradient(0deg,#080604a6,transparent 23%);
 }
-#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-.hero .actions{
-  position:absolute;left:50%;bottom:8%;transform:translateX(-50%);
-  width:max-content;display:grid;grid-template-columns:repeat(2,1fr);gap:min(27cqh,37vw);
-  filter:drop-shadow(0 4px 14px #080503df);
-}
-@media(max-aspect-ratio:10/11){
-  .hero{height:min(100svh - var(--mast) - 24px,194vw)}
-}
+/* Both canvases share the illustration's native coordinates, including when cropped. */
+.panorama canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.panorama #flame{mix-blend-mode:screen}
+html:not(:lang(ru)) .cover-copy{position:absolute;inset:0;z-index:2}
 @container(max-aspect-ratio:9/10){
   .panorama{
     --art-height:max(100cqh,150cqw);
@@ -84,8 +68,6 @@
   .cover-mark{left:50.03%;top:51.75%;width:calc(var(--art-height) * .099)}
   .cover-copy span{top:63.55%;width:50%;height:2.94%;font-size:calc(.018 * var(--art-height));letter-spacing:.09em}
   .cover-copy span+span{top:67.14%;width:56%;height:3.3%;font-size:calc(.0143 * var(--art-height));letter-spacing:.13em}
-  .panorama::after{top:69.5%}
-  .panorama::before{background:radial-gradient(ellipse 28% 26% at 75% 32%,#ffcc836b,transparent)}
 }
 .actions{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
 .action{
@@ -190,11 +172,8 @@
   .chapter{min-height:clamp(205px,26.8svh,262px)}
 }
 @keyframes dawn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes sunlight{from{opacity:.04}to{opacity:.68}}
 @keyframes rekindle{0%,100%{opacity:0}40%{opacity:.45}48%{opacity:.26}66%{opacity:.63}}
 @media(prefers-reduced-motion:no-preference){
-  .hero:not(.no-motion) .panorama::after{animation:rekindle 5.5s ease-in-out infinite}
-  .hero:not(.no-motion) .panorama::before{animation:sunlight 9s ease-in-out infinite alternate}
   .reader .view:not([hidden]),.gear-role-panel.active,.train-page>section:not([hidden]){animation:dawn .27s ease-out}
   .express-art::after{content:'';position:absolute;top:47%;left:37%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);
     background:radial-gradient(circle,#fffebb 1%,#ff99007d 20%,transparent 66%);mix-blend-mode:screen;animation:rekindle 6s ease-in-out infinite}

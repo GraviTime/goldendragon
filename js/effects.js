@@ -1,11 +1,469 @@
 (() => {
-  const canvas = document.getElementById('embers');
+  // Textured cloth in the coordinate system of each illustration.
+  // Coordinates are the two suspension points, two lower corners and hem drop.
+  const standards = {
+    landscape: [
+      [22,270,151,316,-40,573,94,602,64],[135,463,240,484,95,671,210,674,47],
+      [262,588,339,596,242,731,323,739,30],[354,647,416,650,346,770,408,774,26],
+      [422,685,469,689,416,791,462,791,18],[484,728,524,731,477,806,519,806,18],
+      [534,756,563,759,526,820,557,821,14],[569,782,595,783,567,827,593,830,10],
+      [1572,336,1685,307,1596,602,1710,565,90],[1411,496,1493,489,1427,671,1501,684,58],
+      [1345,609,1405,610,1358,733,1413,736,39],[1287,689,1338,690,1295,782,1342,780,23],
+      [1235,736,1274,736,1242,799,1282,795,22],[1178,771,1202,770,1183,823,1208,819,12],
+      [1150,784,1171,783,1151,824,1174,824,10]
+    ],
+    portrait: [
+      [-27,957,65,966,-44,1226,39,1248,45],[69,1101,146,1106,48,1283,128,1294,40],
+      [150,1174,209,1177,139,1318,198,1321,31],[214,1227,259,1227,205,1331,251,1336,24],
+      [263,1262,295,1264,256,1348,288,1349,18],[299,1293,323,1294,295,1363,318,1363,16],
+      [949,975,1031,970,959,1234,1053,1230,47],[873,1119,944,1119,881,1299,948,1286,35],
+      [820,1191,870,1191,826,1327,874,1311,26],[779,1244,816,1243,785,1341,821,1336,21],
+      [742,1275,774,1273,747,1358,779,1353,15],[714,1296,738,1296,717,1367,743,1364,13]
+    ]
+  };
+  function newCanvas(w,h) {
+    const c=document.createElement('canvas'); c.width=w; c.height=h; return c;
+  }
+  // A small CPU rasterizer keeps the embroidered fabric available without WebGL.
+  function cloth(shape,idx,source) {
+    const [ax,ay,bx,by,cx,cy,dx,dy,drop]=shape;
+    const span=bx-ax, left=ax<source.width/2;
+    const x0=Math.max(0,Math.floor(Math.min(ax,cx)-span*.14)),y0=Math.floor(Math.min(ay,by)-2);
+    const w=Math.min(source.width-x0,Math.ceil(Math.max(bx,dx)+span*.14)-x0);
+    const h=Math.ceil(Math.max(cy,dy)+drop-y0+10);
+    const src=source.getContext('2d').getImageData(x0,y0,w,h).data;
+    const part=newCanvas(w,h),p=part.getContext('2d'),frame=p.createImageData(w,h),out=frame.data;
+    const nx=Math.max(9,Math.round(span/6)),ny=Math.max(13,Math.round(h/8)),row=nx+1;
+    const nodes=[];
+    for(let j=0;j<=ny;j++) for(let i=0;i<=nx;i++){
+      const u=i/nx,v=j/ny;
+      const top=ay+(by-ay)*u, base=cy+(dy-cy)*u+drop*(1-Math.abs(2*u-1));
+      const sx=(ax+u*(bx-ax))*(1-v)+(cx+u*(dx-cx))*v-x0;
+      const sy=top+(base-top)*v-y0;
+      const freedom=Math.sin(u*Math.PI);
+      nodes.push({u,v,sx,sy,freedom,x:sx,y:sy,z:0,l:1,
+        opacity:Math.min(1,Math.min(u,1-u)*nx,Math.min(v,1-v)*ny)});
+    }
+    function face(a,b,c){
+      const dx1=b.x-a.x,dy1=b.y-a.y,dx2=c.x-a.x,dy2=c.y-a.y;
+      const det=dx1*dy2-dy1*dx2;
+      if(det<.01)return;
+      const yl=Math.max(0,Math.ceil(Math.min(a.y,b.y,c.y))),yh=Math.min(h-1,Math.floor(Math.max(a.y,b.y,c.y)));
+      const xl=Math.max(0,Math.ceil(Math.min(a.x,b.x,c.x))),xh=Math.min(w-1,Math.floor(Math.max(a.x,b.x,c.x)));
+      const ki=dy2/det,kj=-dy1/det;
+      for(let y=yl;y<=yh;y++){
+        let i=((xl-a.x)*dy2-(y-a.y)*dx2)/det, j=((y-a.y)*dx1-(xl-a.x)*dy1)/det;
+        for(let x=xl;x<=xh;x++,i+=ki,j+=kj){
+          if(i<-.0001 || j<-.0001 || i+j>1.0001)continue;
+          const k=1-i-j;
+          const X=k*a.sx+i*b.sx+j*c.sx,Y=k*a.sy+i*b.sy+j*c.sy;
+          if(X<0 || X>=w-1 || Y<0 || Y>=h-1)continue;
+          const q=X|0,r=Y|0,rx=X-q,ry=Y-r,off=4*(y*w+x),s=4*(r*w+q),d=s+w*4;
+          const light=k*a.l+i*b.l+j*c.l;
+          const A=(1-rx)*(1-ry), B=rx*(1-ry), C=(1-rx)*ry,D=rx*ry;
+          for(let channel=0;channel<3;channel++){
+            const n=s+channel,m=d+channel;
+            out[off+channel]=(A*src[n]+B*src[n+4]+C*src[m]+D*src[m+4])*light;
+          }
+          out[off+3]=255*(k*a.opacity+i*b.opacity+j*c.opacity);
+        }
+      }
+    }
+    const lag=(left?ax:source.width-ax)*.0067+(left?.5:2.15);
+    return function drawCloth(ctx,t,wind){
+      const phase=t*TAU/8;
+      const gust=wind*(.74+.19*Math.sin(2*phase-lag)+.12*Math.sin(phase+idx*.7));
+      for(const n of nodes){
+        const {u,v,freedom}=n;
+        const swell=3*phase-4.3*v+lag+Math.sin(phase+idx);
+        const wave=9.4*u+2.75*v-4*phase+lag+.7*Math.sin(2*phase-v*4);
+        const roll=Math.sin(wave)+.33*Math.sin(wave*1.5-3.4*v+lag);
+        const depth=span*gust*(.055+.075*v);
+        n.z=depth*(roll+.6*Math.sin(swell))*Math.min(1,v*5);
+        const depthShift=(left?-1:1)*.28*n.z;
+        n.x=n.sx+freedom*(v*span*.105*gust*Math.sin(swell)+depthShift+span*.021*roll*gust);
+        n.y=n.sy-Math.min(1,v*6)*span*gust*(.022*roll+.036*v*Math.cos(swell+u*2));
+      }
+      for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
+        const index=j*row+i,n=nodes[index];
+        const a=nodes[i>0?index-1:index],b=nodes[i<nx?index+1:index];
+        const c=nodes[j>0?index-row:index],d=nodes[j<ny?index+row:index];
+        const zx=(b.z-a.z)/Math.max(1,b.x-a.x),zy=(d.z-c.z)/Math.max(1,d.y-c.y);
+        const diffuse=(.58-.66*zx+.32*zy)/Math.hypot(1,zx,zy);
+        n.l=1+Math.min(1,n.v*5)*(.86*(diffuse-.58)+1.24*Math.max(0,diffuse-.62)+.13*gust);
+      }
+      out.fill(0);
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+        const index=j*row+i,a=nodes[index],b=nodes[index+1],c=nodes[index+row],d=nodes[index+row+1];
+        face(a,b,c);face(b,d,c);
+      }
+      p.putImageData(frame,0,0);
+      ctx.drawImage(part,x0,y0);
+    }
+  }
+
+  // Path coordinates follow the gold seams already painted between each row of scales.
+  // Each group ignites a little later, from the neck to the jaw.
+  const profiles={
+   landscape:{eye:[1007,225],nose:[1094,318],scale:1,
+    veins:[
+     [0,.85, 330,111,348,77,375,56,390,24],[0,.75,421,114,438,82,458,59,499,19],
+     [0,.78,487,130,501,83,522,60,555,31],[.25,.94,556,103,575,75,600,55,610,31],
+     [.46,.8,592,53,638,75,685,93,707,109,733,117,767,136,813,158],
+     [.69,.95,646,93,677,105,713,121,726,146,740,156,747,177,771,197,788,218],
+     [.68,.75,670,224,707,239,737,246,773,265,806,266,842,273],
+     [.89,.7,784,178,814,196,841,180,864,199,895,209,915,230],
+     [1.06,.88,867,167,892,197,920,216,931,226,938,242,961,263],
+     [1.22,1,886,204,906,218,916,231,926,233,931,246,940,258,954,264,955,275,965,283,974,293,980,296,983,307],
+     [1.44,1.25,964,287,974,294,982,305,993,310,996,318,1004,317,1006,329,1014,329,1016,345,1023,343,1023,357,1034,360,1038,369],
+     [1.65,1.26,1020,351,1026,362,1037,359,1035,374,1045,368,1045,380,1057,375,1053,389,1064,382,1068,395,1076,386,1077,395,1091,394],
+     [1.45,.82,947,155,958,178,975,192,981,211,985,234,1003,250,1023,266],
+     [1.55,.85,896,290,920,292,934,310,950,318,963,338,975,350],
+     [1.73,.82,1034,257,1044,284,1061,296,1062,310,1071,324,1067,337,1074,351,1080,366],
+     [1.9,.65,1097,334,1108,348,1104,366,1110,385,1106,406]
+   ]},
+   portrait:{eye:[621,374],nose:[755,510],scale:1.58,
+    veins:[
+     [.05,.78,99,46,153,46,185,54,212,70,235,38,241,0],
+     [.08,.84,90,143,142,153,170,166,200,187,230,203,285,228,317,248,349,264,363,273],
+     [.1,.92,205,70,269,85,283,112,328,150,366,157,406,180,459,215],
+     [.35,.87,266,23,303,81,340,102,372,129,402,153,440,204,483,230,501,256],
+     [.48,.8,142,267,180,275,234,298,272,337,294,374,300,388,325,400],
+     [.62,.95,317,255,339,289,355,333,369,349,394,368,420,385,443,388,460,382],
+     [.9,.91,432,202,477,250,486,284,522,322,555,339,565,365],
+     [.95,.85,336,440,384,459,415,468,459,482,478,495],
+     [1.09,.99,433,383,464,385,484,397,500,410,519,421,533,440,550,451,558,467,573,469,575,486,587,481],
+     [1.32,1.16,549,450,551,463,571,472,573,489,589,483,586,499,596,496,600,513,612,515,619,509,623,526,632,523,635,542,645,557,652,551],
+     [1.62,1.24,635,544,642,562,653,550,652,574,664,570,660,590,678,578,673,607,699,592,696,623,707,614,708,641,726,619,720,641,738,631,748,645],
+     [1.36,.86,543,256,561,304,561,338,579,353,582,376,604,404,634,409,652,430],
+     [1.48,.75,525,467,530,490,539,509,553,520,561,550,592,569,607,599,625,608],
+     [1.66,.75,628,418,642,450,667,474,682,482,678,509,701,535,693,559,697,576],
+     [1.8,.72,752,535,741,553,755,577,750,590,741,607,750,633]
+   ]}
+  };
+  const TAU=2*Math.PI;
+  const clamp=(x,l=0,h=1)=>Math.max(l,Math.min(x,h));
+  const mod=(x,n)=>((x%n)+n)%n;
+  function seedRandom(seed){
+    return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  }
+  function flare(colors){
+    const el=newCanvas(128,128),c=el.getContext('2d'),g=c.createRadialGradient(64,64,0,64,64,64);
+    for(const [t,col] of colors)g.addColorStop(t,col);
+    c.fillStyle=g;c.fillRect(0,0,128,128);return el;
+  }
+  const firelight=flare([[0,'#ffdb8c'],[.07,'#ff882d'],[.24,'#ff4b06ac'],[.57,'#fa310042'],[1,'#f8230000']]);
+  const shine=flare([[0,'#fffde7'],[.09,'#ffd765'],[.22,'#ffa424cc'],[.57,'#ff571733'],[1,'#ff370000']]);
+  function sprite(c,img,x,y,r,h=r,alpha=1,rot=0){
+    if(alpha<.002)return;
+    c.globalAlpha=Math.min(alpha,1);
+    if(rot){
+      c.save();c.translate(x,y);c.rotate(rot);c.drawImage(img,-r,-h,2*r,2*h);c.restore();
+    }else c.drawImage(img,x-r,y-h,2*r,2*h);
+  }
+  // Derive a heat map from the native contrast, hue and fine details of the cover.
+  // Adjacent white scales stay unlit. Only cavities and gold flecks reach white heat.
+  function vein(source,scale,points,index){
+    const [delay,gain,...p]=points, X=p.filter((_,i)=>!(i%2)),Y=p.filter((_,i)=>i%2);
+    const pad=Math.round(38*scale), x=Math.max(0,Math.min(...X)-pad), y=Math.max(0,Math.min(...Y)-pad);
+    const w=Math.max(...X)+pad-x,h=Math.max(...Y)+pad-y;
+    const layer=newCanvas(w,h),c=layer.getContext('2d',{willReadFrequently:true});
+    const pic=source.getContext('2d').getImageData(x,y,w,h).data;
+    const ridge=new Path2D();
+    ridge.moveTo(p[0]-x,p[1]-y);for(let i=2;i<p.length;i+=2)ridge.lineTo(p[i]-x,p[i+1]-y);
+    c.lineJoin=c.lineCap='round';
+    for(const [d,a] of [[44,.12],[30,.21],[17,.31],[10,.43],[4,.53],[1.8,.73]]){
+      c.lineWidth=d*scale;c.strokeStyle='rgba(255,255,255,'+a+')';c.stroke(ridge);
+    }
+    const mask=c.getImageData(0,0,w,h),pixels=mask.data,n=Math.round(3*scale)*4;
+    for(let i=0;i<pixels.length;i+=4){
+      const f=pixels[i+3]/255;
+      if(!f)continue;
+      const r=pic[i],g=pic[i+1],b=pic[i+2],l=(r+2*g+b)*.25;
+      const local=((pic[i+n+1]+pic[i-n+1]+pic[i+1+n*w]+pic[i+1-n*w])*.25-g)||0;
+      const gold=clamp((r-b-39)/91)*clamp((r-102)/127);
+      const gap=clamp((local-4)/27)*clamp((158-l)/73);
+      const strength=clamp((.51*gold+1.46*gap+.012)*f*1.39);
+      pixels[i]=255;pixels[i+1]=56+113*strength**2;pixels[i+2]=7+68*strength**4;
+      pixels[i+3]=255*strength;
+    }
+    c.putImageData(mask,0,0);
+    const texture=newCanvas(w,h),tex=texture.getContext('2d');
+    tex.globalCompositeOperation='lighter';
+    for(const [blur,opacity] of [[13,.83],[5,.65],[2,.32],[0,1]]){
+      tex.filter=blur?'blur('+Math.round(blur*scale)+'px)':'none';tex.globalAlpha=opacity;tex.drawImage(layer,0,0);
+    }
+    return (ctx,t,amount)=>{
+      const phase=TAU*(t-delay)/8;
+      const pulse=.035+.965*Math.pow((1-Math.cos(phase))*.5,2.4);
+      const flicker=.94+.08*Math.sin(phase*13+index*1.92)+.054*Math.sin(phase*22+index);
+      const value=pulse*gain*amount*flicker;
+      ctx.globalAlpha=clamp(value);ctx.drawImage(texture,x,y);
+      if(value>1){ctx.globalAlpha=clamp(value-1);ctx.drawImage(texture,x,y)}
+    };
+  }
+  function dragon(source,type){
+    const {eye,nose,scale,veins}=profiles[type], [ex,ey]=eye, [nx,ny]=nose;
+    const smoke=vapour();
+    const maps=veins.map((v,i)=>vein(source,scale,v,i));
+    const rnd=seedRandom(1024);
+    const motes=Array.from({length:100},()=>[rnd(),rnd(),rnd(),rnd()]);
+    const glowPath=type==='landscape'?[[638,87],[764,178],[924,248],[986,301],[1040,360],[1072,391]]:[[221,79],[369,247],[485,400],[571,475],[644,549],[704,618]];
+    return function draw(ctx,t,burn,breath){
+      ctx.globalCompositeOperation='lighter';
+      const k=TAU*(t-1.39)/8;
+      const inhale=((1-Math.cos(k))*.5)**2.2;
+      if(burn){
+        for(const map of maps)map(ctx,t,burn);
+        for(let j=0;j<glowPath.length;j++){
+          const [x,y]=glowPath[j],z=TAU*(t-.25-.29*j)/8;
+          const glow=((1-Math.cos(z))*.5)**2.6*burn;
+          sprite(ctx,firelight,x,y,84*scale,42*scale,.22*glow,.65);
+        }
+        const intensity=burn*(.06+.94*inhale)*(.95+.05*Math.sin(19*k));
+        sprite(ctx,firelight,ex,ey,46*scale,25*scale,1.48*intensity,.63);
+        sprite(ctx,shine,ex,ey,17*scale,6*scale,1.9*intensity,.69);
+        sprite(ctx,shine,ex,ey,41*scale,2.0*scale,.88*intensity,.1);
+        sprite(ctx,firelight,nx,ny,12*scale,17*scale,.26*intensity, -.44);
+      }
+      if(breath){
+        const puff=u=>Math.pow((1+Math.cos(TAU*(u-5.49)/8))*.5,7);
+        const gust=puff(t);
+        smoke(clothLayer,nx,ny,scale,t,breath);
+        sprite(ctx,firelight,nx,ny,31*scale,26*scale,breath*gust*.43);
+        sprite(ctx,shine,nx,ny,3*scale,9*scale,breath*gust*.65, -.44);
+        ctx.save();ctx.translate(nx,ny);ctx.scale(scale,scale);
+        // Hot turbulent gases leave the nostril, expand and rise with the wind.
+        for(let j=0;j<58;j++){
+          const a=j/58, flow=t-a*1.7, phase=flow*TAU/8;
+          const power=puff(flow)*breath;
+          if(power<.016)continue;
+          const x=148*a+9*a*Math.sin(phase*9)+16*a*a*Math.cos(phase*5);
+          const y=153*a-82*a*a+10*a*Math.sin(phase*6)+9*a*Math.cos(phase*12);
+          const r=(3+40*a+16*a*a)*(.94+.15*Math.sin(phase*10));
+          const fade=(1-a)**1.5;
+          sprite(ctx,firelight,x,y,r*.85,r,power*fade*.205);
+          sprite(ctx,shine,x+Math.cos(phase*13)*r*.14,y+Math.sin(phase*13)*r*.36,
+            r*.72,r*.35,power*fade*.155,1.1-a);
+        }
+        for(const [f,b,c,d] of motes){
+          const life=mod(t*(b>.45?4:5)/8+f,1),alpha=breath*puff(t-life*(b>.45?2:1.6))*(1-life)**1.2;
+          if(alpha<.025)continue;
+          const x=(122+97*b)*life+life*Math.sin(t*TAU*.5+f*33)*19;
+          const y=(127+69*d)*life-(68+80*c)*life*life+life*Math.cos(t*TAU*.75+d*6)*9;
+          const r=1.05+2.25*b;
+          sprite(ctx,shine,x,y,2.4*r,r,alpha,.93-life+.47*Math.sin(c*10));
+        }
+        ctx.restore();
+      }
+      ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    };
+  }
+
+  // An expanding jet of hot gas. Wind advects a periodic turbulence field;
+  // buoyancy bends its centreline upwards as the gas mixes into the clouds.
+  function vapour(){
+    const rnd=seedRandom(113),field=Float32Array.from({length:128*128},()=>rnd()-.5);
+    function noise(x,y){
+      const i=Math.floor(x),j=Math.floor(y);
+      let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);
+      const a=i&127,b=(i+1)&127,c=(j&127)<<7,d=((j+1)&127)<<7;
+      return (field[a+c]*(1-u)+field[b+c]*u)*(1-v)+(field[a+d]*(1-u)+field[b+d]*u)*v;
+    }
+    const gas=newCanvas(232,212),c=gas.getContext('2d'),frame=c.createImageData(232,212),rgba=frame.data;
+    return function plume(layer,x,y,scale,time,amount){
+      const now=mod(time,8);
+      if(now<2.6 || now>8.0 || !amount)return;
+      rgba.fill(0);
+      for(let i=2;i<232;i++){
+        const a=i/232,age=a*2.45,born=now-age;
+        const strength=Math.pow((1+Math.cos(TAU*(born-5.32)/8))*.5,10)*amount;
+        if(strength<.008)continue;
+        const u=(i-now*91)/36;
+        const centre=i*(1.12-a*.84)+29+14*a*Math.sin(u*1.3+now);
+        const size=4+i*.294;
+        const power=(1-a)**1.36*strength;
+        for(let j=Math.max(0,Math.floor(centre-size*1.6));j<Math.min(212,centre+size*1.6);j++){
+          const v=(j-centre*.63+now*13)/33;
+          const vx=noise(u+8.1,v*1.6);
+          const vy=noise(u-17.4,v-9.8);
+          const cross=(j-centre)/size+vx*.74+vy*.57;
+          const band=Math.max(0,1-cross*cross);
+          if(!band)continue;
+          const s=(u+vy*.78),t=(v+vx*.65);
+          const f=noise(s*1.7,t*2)+.58*noise(s*3.85,t*4.3)+.28*noise(s*8,t*9)+.12*noise(s*19,t*21);
+          const density=clamp(.54+f*1.11);
+          const heat=clamp((1.12-1.8*a)*band+f*.35);
+          const light=clamp(.68+vx*.57-f*.37);
+          const off=(j*232+i)*4;
+          rgba[off]=(90+82*light)*(1-heat)+255*heat;
+          rgba[off+1]=(64+75*light)*(1-heat)+(86+99*heat**3)*heat;
+          rgba[off+2]=(54+64*light)*(1-heat)+(8+73*heat**4)*heat;
+          rgba[off+3]=clamp(power*(.16+.89*density)*band*(.84+heat*.17))*255;
+        }
+      }
+      c.putImageData(frame,0,0);
+      layer.drawImage(gas,x,y-29*scale,232*scale,212*scale);
+    };
+  }
+
+  // The field of each foreground banner in native art pixels: centre, radii and slant.
+  // Tint the crest as gold thread before lighting the fabric. Keep the hems and trim.
+  const embroidery = {
+    landscape: [
+      [63,425,55,91,.18],[168,575,37,64,.12],[294,666,27,46,.1],
+      [380,709,21,39,.08],[445,738,17,32,.06],[504,768,14,26,.05],
+      [547,791,11,21,.04],[584,805,9,15,.04],
+      [1646,456,47,88,-.1],[1462,587,30,58,-.06],[1380,678,22,44,-.05],
+      [1317,735,18,31,-.05],[1255,771,14,22,-.04],[1193,798,10,17,-.04],
+      [1162,806,8,14,-.03]
+    ],
+    portrait: [
+      [3,1084,46,87,.08],[102,1192,30,58,.075],[177,1244,22,45,.055],
+      [235,1284,17,33,.03],[278,1307,13,28,.03],[309,1323,10,20,.03],
+      [1005,1094,42,81,-.04],[914,1201,29,52,-.04],[848,1255,21,41,-.03],
+      [798,1292,16,30,-.03],[759,1314,13,24,-.02],[726,1330,10,21,-.02]
+    ]
+  };
+  function embroider(c, type, crest) {
+    const stamp = newCanvas(144, 144);
+    const ink = stamp.getContext('2d');
+    ink.filter = 'sepia(1) saturate(1.9) brightness(.79)';
+    ink.drawImage(crest, 0, 0, stamp.width, stamp.height);
+    for (const [x,y,w,h,angle] of embroidery[type]) {
+      c.save();
+      c.translate(x,y);
+      c.rotate(angle);
+      c.scale(w,h);
+      const dye = c.createRadialGradient(0,0,.38,0,0,1.07);
+      dye.addColorStop(0, '#310306');
+      dye.addColorStop(.64, '#310306f7');
+      dye.addColorStop(1, '#31030600');
+      c.fillStyle = dye;
+      c.fillRect(-1.08,-1.08,2.16,2.16);
+      c.globalAlpha = type === 'portrait' ? .72 : .58;
+      c.drawImage(stamp,-1,-.73,2,1.46);
+      c.restore();
+    }
+  }
+
+  function embers(c,w,h,t,strength){
+    const phase=TAU*t/8;
+    c.globalCompositeOperation='lighter';
+    for(const [u,v,b,d,z] of ash){
+      const q=mod(v+t/8*(z>.84?2:1),1);
+      const x=(u+.065*q+.03*Math.sin(phase+v*28)+.01*Math.cos(phase*3+d*7))*w;
+      const y=h*(1.08-q*(.24+.48*d));
+      const r=(.5+2.4*Math.pow(b,5))*(.8+.28*z);
+      const alpha=strength*(.58+.4*Math.sin(phase*4+u*8))*Math.sin(Math.PI*q)**1.35;
+      sprite(c,firelight,x,y,r*4,r*4,alpha*.7);
+      sprite(c,shine,x,y,r,r*(2+z),alpha*1.6,.45+Math.cos(phase*2+z*4)*.47);
+    }
+    c.globalCompositeOperation='source-over';c.globalAlpha=1;
+  }
+
+  // Parade — one eight-second loop for wind, breath, light and airborne sparks.
   const hero = document.querySelector('.hero');
-  const control = document.querySelector('.effect-toggle');
-  const ctx = canvas.getContext('2d');
+  const photo = hero.querySelector('.panorama');
+  const crest = photo.querySelector('.cover-mark img');
+  const control = hero.querySelector('.effect-toggle');
+  const wind = photo.querySelector('#wind');
+  const fire = photo.querySelector('#flame');
+  const clothLayer = wind.getContext('2d');
+  const light = fire.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const saveData = navigator.connection?.saveData;
-  // Directional glints follow a mouse or a pen, never a touch gesture.
+  const key = 'goldendragon.effects';
+  const random = seedRandom(97);
+  const ash = Array.from({length:154},()=>[random(),random(),random(),random(),random()]);
+  const power = {wind:1.06, flame:.79, breath:.47, ash:.64};
+  let enabled = !reduce.matches && !navigator.connection?.saveData;
+  let visible = false, scene = null, sourceURL = '';
+  let clock = 3.75, frame, last = 0;
+  try { if (localStorage.getItem(key) === 'off') enabled=false; } catch {}
+
+  function animate(now) {
+    if (!last || now-last >= 32) {
+      if (last) clock = (clock + Math.min(.08,(now-last)/1000)) % 8;
+      last = now;
+      const {flags, dragonFire, w, h} = scene;
+      clothLayer.clearRect(0,0,w,h);
+      light.clearRect(0,0,w,h);
+      for (const flag of flags) flag(clothLayer,clock,power.wind);
+      dragonFire(light,clock,power.flame,power.breath);
+      embers(light,w,h,clock,power.ash);
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    control.setAttribute('aria-pressed',String(enabled));
+    hero.classList.toggle('no-motion',!enabled);
+    if (scene && visible && !document.hidden && enabled) {
+      frame = requestAnimationFrame(animate);
+    }
+  }
+
+  // Use the same source as CSS, even in the self-contained recovery file.
+  // A rotation can switch the image while an earlier decode is still in flight.
+  async function loadArt() {
+    if (!photo.offsetWidth) return;
+    const url = getComputedStyle(photo).backgroundImage.slice(4,-1).replace(/^["']|["']$/g,'');
+    if (!url || sourceURL === url) return;
+    sourceURL = url;
+    scene = null;
+    delete hero.dataset.art;
+    sync();
+    wind.width = fire.width = 1;
+    const img = new Image();
+    img.src = url;
+    try {
+      await Promise.all([img.decode(),crest.decode()]);
+      if (sourceURL !== url) return;
+      const w = img.naturalWidth, h = img.naturalHeight;
+      const type = w < h ? 'portrait' : 'landscape';
+      wind.width = fire.width = w;
+      wind.height = fire.height = h;
+      embroider(clothLayer,type,crest);
+      const canvas = newCanvas(w,h);
+      const c = canvas.getContext('2d',{willReadFrequently:true});
+      c.drawImage(img,0,0);
+      c.drawImage(wind,0,0);
+      scene = {
+        w, h,
+        flags: standards[type].map((shape,i)=>cloth(shape,i,canvas)),
+        dragonFire: dragon(canvas,type)
+      };
+      hero.dataset.art = type;
+      control.hidden = false;
+      sync();
+    } catch (error) {
+      if (sourceURL !== url) return;
+      // Browsers can block canvas reads for separate files opened via file://.
+      control.hidden = true;
+      if (!['SecurityError','EncodingError'].includes(error.name)) throw error;
+    }
+  }
+
+  control.addEventListener('click',()=>{
+    enabled = !enabled;
+    try { localStorage.setItem(key,enabled?'on':'off'); } catch {}
+    sync();
+  });
+  reduce.addEventListener('change',()=>{
+    enabled = !reduce.matches && !navigator.connection?.saveData;
+    try { if (localStorage.getItem(key) === 'off') enabled=false; } catch {}
+    sync();
+  });
+  document.addEventListener('visibilitychange',sync);
+  new ResizeObserver(loadArt).observe(photo);
+  new IntersectionObserver(([entry])=>{
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(hero);
+  sync();
+
   for (const card of document.querySelectorAll('.chapter')) {
     card.addEventListener('pointermove',event=>{
       if (reduce.matches || event.pointerType === 'touch') return;
@@ -14,81 +472,4 @@
       card.style.setProperty('--glow-y',(event.clientY-rect.top)+'px');
     });
   }
-  const key = 'goldendragon.effects';
-  let enabled = !reduce.matches && !saveData;
-  try { if (localStorage.getItem(key) === 'off') enabled=false; } catch {}
-  let visible = false, frame, last = 0, width, height, sparks;
-
-  function resize() {
-    const rect = hero.getBoundingClientRect();
-    if (!rect.width || (rect.width === width && rect.height === height)) return;
-    width = rect.width;
-    height = rect.height;
-    const scale = Math.min(devicePixelRatio,1.75);
-    canvas.width = width*scale;
-    canvas.height = height*scale;
-    ctx.setTransform(scale,0,0,scale,0,0);
-    sparks = Array.from({length:Math.min(100,Math.floor(width/12))},()=>{
-      const spark = {};
-      spawn(spark);
-      spark.age = Math.random();
-      return spark;
-    });
-  }
-  function spawn(s) {
-    s.x = Math.random()*width;
-    s.y = height*(.85+Math.random()*.24);
-    s.drift = 20+Math.random()*34;
-    s.age = 0;
-    s.speed = .085+Math.random()*.18;
-    s.radius = .45+Math.random()**3*1.45;
-    s.seed = Math.random()*20;
-  }
-  function draw(time) {
-    frame = requestAnimationFrame(draw);
-    if (!width || time-last<32) return;
-    const delta = Math.min(.06,(time-last)/1000);
-    last = time;
-    ctx.clearRect(0,0,width,height);
-    ctx.globalCompositeOperation = 'lighter';
-    for (const s of sparks) {
-      s.age += s.speed*delta;
-      if (s.age>1) spawn(s);
-      const w = Math.sin(time*.0015+s.seed);
-      const x = s.x+s.drift*Math.sin(s.seed+s.age*4)+w*7;
-      const y = s.y-s.age*height*.88;
-      const r = s.radius;
-      ctx.globalAlpha = Math.sin(s.age*Math.PI)*(.6+.3*w);
-      ctx.fillStyle = '#ff641b36';
-      ctx.beginPath();
-      ctx.arc(x,y,r*2.6,0,Math.PI*2);
-      ctx.fill();
-      ctx.fillStyle = '#ffa139';
-      ctx.beginPath();
-      ctx.ellipse(x,y,r*.69,r*1.5,.48,0,Math.PI*2);
-      ctx.fill();
-    }
-  }
-  function sync() {
-    cancelAnimationFrame(frame);
-    control.setAttribute('aria-pressed',String(enabled));
-    hero.classList.toggle('no-motion',!enabled);
-    if (visible && enabled && !document.hidden) {
-      resize();
-      frame=requestAnimationFrame(draw);
-    } else ctx.clearRect(0,0,width||0,height||0);
-  }
-  control.addEventListener('click',()=>{
-    enabled=!enabled;
-    try { localStorage.setItem(key,enabled?'on':'off'); } catch {}
-    sync();
-  });
-  new ResizeObserver(resize).observe(hero);
-  new IntersectionObserver(entries=>{
-    visible=entries[0].isIntersecting;
-    sync();
-  }).observe(hero);
-  reduce.addEventListener('change',()=>{enabled=!reduce.matches;sync()});
-  document.addEventListener('visibilitychange',sync);
-  sync();
 })();

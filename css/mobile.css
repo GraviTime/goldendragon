@@ -53,9 +53,7 @@
   .quick-bar a{min-height:58px;display:flex;align-items:center;justify-content:center;gap:4px;flex-direction:column;font:600 11px/1.2 var(--sans);color:#d4c7b4}
   .quick-bar a .icon{width:21px;height:21px;color:var(--gold)}
   .quick-bar a.active{color:#ffdc94;background:linear-gradient(#df963b26,transparent);box-shadow:inset 0 2px #efbd69}
-  .hero{height:clamp(32vw,100svh - var(--mast) - 76px - env(safe-area-inset-bottom),194vw)}
-  /* The same two destinations are always visible on the fixed bottom bar. */
-  .hero .actions{display:none}
+  .hero{height:clamp(28vw,100svh - var(--mast) - 75px - env(safe-area-inset-bottom),194vw)}
   .hero::before{background:linear-gradient(0deg,#08060455,transparent 14%)}
   .effect-toggle{width:33px;height:33px}
   .actions{justify-content:center;gap:10px;flex-wrap:nowrap}

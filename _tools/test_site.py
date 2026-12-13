@@ -98,8 +98,14 @@ def open_section(page, slug):
 
 
 def check_navigation(page):
-    guides = '.quick-bar [data-quick="guides"]' if page.locator('.quick-bar').is_visible() else '.hero .gold'
-    page.locator(guides).click()
+    assert page.locator('.hero .action').count() == 0
+    if page.locator('.quick-bar').is_visible():
+        page.locator('.quick-bar [data-quick="guides"]').click()
+    else:
+        if page.locator('.nav-toggle').is_visible():
+            page.locator('.nav-toggle').click()
+        page.locator('[aria-controls="guide-links"]').click()
+        page.locator('#guide-links a[href="#taktika"]').click()
     page.wait_for_function("location.hash === '#taktika'")
     for selector in ('.chapters a', '#guide-links a:not([href="#taktika"])', '.view.guide'):
         assert page.locator(selector).evaluate_all('nodes => nodes.map(n => n.id || n.hash.slice(1))') == list(data('data/guides'))
@@ -228,7 +234,7 @@ def check_page(browser, base, backup, width):
                 if section == 'home':
                     assert page.locator('.cover-copy span').all_text_contents() == [
                         locale['drag_server_104'], locale['stronger_together']]
-                    assert page.evaluate('''() => [...document.querySelectorAll('.hero .action, .quick-bar a')]
+                    assert page.evaluate('''() => [...document.querySelectorAll('.nav-brand, .quick-bar a')]
                         .filter(a => a.offsetWidth).every(a =>
                           a.scrollWidth <= a.clientWidth + 1 && a.getBoundingClientRect().left >= 0 &&
                           a.getBoundingClientRect().right <= innerWidth)'''), (backup, code, width)
