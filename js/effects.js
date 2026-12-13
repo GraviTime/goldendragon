@@ -494,30 +494,46 @@
     };
   }
 
-  // The field of each foreground banner in native art pixels: centre, radii and slant.
-  // Tint the crest as gold thread before lighting the fabric. Keep the hems and trim.
+  // Each banner uses native pixels: centre, radii, slant and gallery number.
+  // The first row on either side is nearest the viewer. Keep neighbouring
+  // insignia distinct even where a phone crops the two outermost standards.
   const embroidery = {
     landscape: [
-      [63,425,55,91,.18],[168,575,37,64,.12],[294,666,27,46,.1],
-      [380,709,21,39,.08],[445,738,17,32,.06],[504,768,14,26,.05],
-      [547,791,11,21,.04],[584,805,9,15,.04],
-      [1646,456,47,88,-.1],[1462,587,30,58,-.06],[1380,678,22,44,-.05],
-      [1317,735,18,31,-.05],[1255,771,14,22,-.04],[1193,798,10,17,-.04],
-      [1162,806,8,14,-.03]
+      [63,425,55,91,.18,2],[168,575,37,64,.12,6],[294,666,27,46,.1,1],
+      [380,709,21,39,.08,3],[445,738,17,32,.06,5],[504,768,14,26,.05,6],
+      [547,791,11,21,.04,2],[584,805,9,15,.04,1],
+      [1646,456,47,88,-.1,1],[1462,587,30,58,-.06,3],[1380,678,22,44,-.05,5],
+      [1317,735,18,31,-.05,2],[1255,771,14,22,-.04,6],[1193,798,10,17,-.04,1],
+      [1162,806,8,14,-.03,3]
     ],
     portrait: [
-      [3,1084,46,87,.08],[102,1192,30,58,.075],[177,1244,22,45,.055],
-      [235,1284,17,33,.03],[278,1307,13,28,.03],[309,1323,10,20,.03],
-      [1005,1094,42,81,-.04],[914,1201,29,52,-.04],[848,1255,21,41,-.03],
-      [798,1292,16,30,-.03],[759,1314,13,24,-.02],[726,1330,10,21,-.02]
+      [3,1084,46,87,.08,1],[102,1192,30,58,.075,2],[177,1244,22,45,.055,6],
+      [235,1284,17,33,.03,5],[278,1307,13,28,.03,3],[309,1323,10,20,.03,1],
+      [1005,1094,42,81,-.04,5],[914,1201,29,52,-.04,3],[848,1255,21,41,-.03,1],
+      [798,1292,16,30,-.03,2],[759,1314,13,24,-.02,6],[726,1330,10,21,-.02,5]
     ]
   };
-  function embroider(c, type, crest) {
-    const stamp = newCanvas(144, 144);
-    const ink = stamp.getContext('2d');
-    ink.filter = 'sepia(1) saturate(1.9) brightness(.79)';
-    ink.drawImage(crest, 0, 0, stamp.width, stamp.height);
-    for (const [x,y,w,h,angle] of embroidery[type]) {
+
+  // The sheet contains only the four additional crests. No. 5 reuses the main logo.
+  // Preserve some red enamel on the shield and the ruby between the wings.
+  function threadPatterns(sheet,crest) {
+    const stamps = new Map();
+    const tile = sheet.naturalHeight;
+    for (const [index,id] of [1,2,3,6,5].entries()) {
+      const stamp = newCanvas(144,144);
+      const ink = stamp.getContext('2d');
+      ink.imageSmoothingQuality = 'high';
+      ink.filter = id===2 || id===3 ? 'sepia(.32) brightness(.96)' : 'sepia(.74) saturate(1.4) brightness(.86)';
+      if (id===5 || !tile) ink.drawImage(crest,0,0,144,144);
+      else ink.drawImage(sheet,index*tile,0,tile,tile,0,0,144,144);
+      stamps.set(id,stamp);
+    }
+    return stamps;
+  }
+
+  function embroider(c,type,sheet,crest) {
+    const stamps = threadPatterns(sheet,crest);
+    for (const [x,y,w,h,angle,id] of embroidery[type]) {
       c.save();
       c.translate(x,y);
       c.rotate(angle);
@@ -528,8 +544,12 @@
       dye.addColorStop(1, '#31030600');
       c.fillStyle = dye;
       c.fillRect(-1.08,-1.08,2.16,2.16);
-      c.globalAlpha = type === 'portrait' ? .72 : .58;
-      c.drawImage(stamp,-1,-.73,2,1.46);
+      // Fit each silhouette to the fabric before the folds are lit and animated.
+      const width = id===2 ? 1.31 : 1;
+      const height = Math.min(.82, (id===2 ? 1.47 : 1.16)*w/h);
+      c.globalAlpha = type==='portrait' ? .81 : .72;
+      c.imageSmoothingQuality = 'high';
+      c.drawImage(stamps.get(id),-width,-height,2*width,2*height);
       c.restore();
     }
   }
@@ -553,6 +573,7 @@
   const hero = document.querySelector('.hero');
   const photo = hero.querySelector('.panorama');
   const crest = photo.querySelector('.cover-mark img');
+  const sheet = photo.querySelector('.banner-crests');
   const control = hero.querySelector('.effect-toggle');
   const wind = photo.querySelector('#wind');
   const fire = photo.querySelector('#flame');
@@ -607,13 +628,13 @@
     const img = new Image();
     img.src = url;
     try {
-      await Promise.all([img.decode(),crest.decode()]);
+      await Promise.all([img.decode(),crest.decode(),sheet.decode().catch(()=>{})]);
       if (sourceURL !== url) return;
       const w = img.naturalWidth, h = img.naturalHeight;
       const type = w < h ? 'portrait' : 'landscape';
       wind.width = fire.width = w;
       wind.height = fire.height = h;
-      embroider(clothLayer,type,crest);
+      embroider(clothLayer,type,sheet,crest);
       const canvas = newCanvas(w,h);
       const c = canvas.getContext('2d',{willReadFrequently:true});
       c.drawImage(img,0,0);

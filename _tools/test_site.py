@@ -235,6 +235,8 @@ def check_page(browser, base, backup, width):
             return marks.length === 3 && [...marks].every(img =>
                 img.src === marks[0].src && img.naturalWidth === 256);
         }""")
+        assert page.locator('.banner-crests').evaluate(
+            'img => img.naturalHeight > 0 && img.naturalWidth === 4 * img.naturalHeight')
         assert page.locator('link[rel="icon"][type="image/png"]').count() == 1
         assert page.locator('.officer:first-child .crest').evaluate(
             "el => getComputedStyle(el).clipPath.startsWith('polygon(')")
