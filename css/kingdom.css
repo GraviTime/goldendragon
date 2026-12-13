@@ -28,6 +28,16 @@
   width:max-content;height:0;font-size:var(--title-size);line-height:1;text-align:center;
   color:#ffe8b9;white-space:nowrap;
 }
+/* A broad shadow follows the lettering. The upper falloff stays soft around
+   the horns, with the sky still visible through the transparent crest. */
+.regalia::before{
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  inset:-2.85em -28% auto;height:5.7em;
+  background:
+    radial-gradient(ellipse 25% 46% at 50% 42%,#050609b3 1%,#07080b66 48%,transparent 100%),
+    radial-gradient(ellipse 50% 37% at 50% 52%,#050507de 0%,#070709b8 51%,#0a090963 73%,transparent 100%),
+    radial-gradient(ellipse 36% 31% at 50% 69%,#070609a1 10%,transparent 100%);
+}
 .cover-mark{
   display:flex;position:absolute;bottom:.47em;left:50%;transform:translateX(-50%);
   align-items:flex-end;justify-content:center;gap:.03em;pointer-events:none;
@@ -96,6 +106,7 @@
     aspect-ratio:2/3;background-image:url("../images/cover/mobile.webp");
   }
   .regalia{--title-size:min(calc(var(--art-height) * .051),9.3cqw);top:59.35%}
+  .regalia::before{top:-3.2em;height:6.5em}
   .cover-mark img{width:1.72em}
   .cover-copy{gap:.24em;top:.81em}
   .cover-copy span:first-child{font-size:max(.4em,11px);letter-spacing:.13em;gap:.55em}
