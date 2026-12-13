@@ -202,6 +202,15 @@ def check_page(browser, base, backup, width):
     page.wait_for_function('''() => [...document.querySelectorAll('.crest')].every(el =>
         getComputedStyle(el).backgroundImage !== 'none')''')
     check_images(page)
+    if modern and backup != 'previous':
+        assert page.evaluate("""() => {
+            const marks = document.querySelectorAll('.nav-logo,.cover-mark img,.signet img');
+            return marks.length === 3 && [...marks].every(img =>
+                img.src === marks[0].src && img.naturalWidth === 256);
+        }""")
+        assert page.locator('link[rel="icon"][type="image/png"]').count() == 1
+        assert page.locator('.officer:first-child .crest').evaluate(
+            "el => getComputedStyle(el).clipPath.startsWith('polygon(')")
     if modern:
         open_section(page, 'raspisanie')
     texts = {}

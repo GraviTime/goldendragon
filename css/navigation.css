@@ -10,7 +10,7 @@
 .nav-inner{height:var(--mast);justify-content:space-between;gap:16px}
 .nav-brand{color:#efc681;font:700 clamp(17px,1.48vw,23px) 'Cinzel Decorative',serif;white-space:nowrap;letter-spacing:-.045em}
 .nav-brand>span>span{margin-left:.14em}
-.nav-logo{width:64px;height:64px;margin:0 2px 0 -12px;object-fit:contain;filter:brightness(1.35) drop-shadow(0 0 9px #eeaa4629)}
+.nav-logo{width:56px;height:56px;margin:0 10px 0 -5px;object-fit:contain;filter:drop-shadow(0 0 8px #eeaa4629)}
 .nav-links{height:100%;gap:clamp(20px,2.7vw,49px)}
 .nav-links a,.nav-folder button{gap:8px;min-height:44px;color:#e9e2d6;transition:color .22s}
 .nav-links [data-nav]{position:relative;height:100%}
@@ -63,7 +63,7 @@ html:has(dialog[open]){overflow:hidden}
 @keyframes drop{from{transform:translateY(-6px);opacity:0}to{transform:translateY(0);opacity:1}}
 @media(max-width:1150px){
   .nav-links{gap:18px;font-size:14px}
-  .nav-logo{width:55px;height:55px}
+  .nav-logo{width:49px;height:49px}
   .nav-controls{gap:14px}
   .nav-inner{width:94%}
 }

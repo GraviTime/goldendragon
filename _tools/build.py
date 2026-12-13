@@ -173,7 +173,8 @@ def render(page, fields, locales, offline):
             styles.append('<!--\n' + license_file.read_text(encoding='utf-8') + '\n-->')
     # Expand only template image tags, never arbitrary player or news text.
     page = re.sub(r'src="(images/[^"]+)"', lambda m: 'src="' + url(m[1], offline) + '"', page)
-    return fill(page, dict(fields, styles='\n'.join(styles), gear=inline_json(gear),
+    return fill(page, dict(fields, favicon=url('images/alliance/favicon.png', offline),
+                           styles='\n'.join(styles), gear=inline_json(gear),
                            languages=inline_json(languages),
                            scripts='\n'.join(script(name, offline) for name in JS))).encode()
 
@@ -186,7 +187,7 @@ def standalone(content):
     # Legacy one-file builds can have optional remote fonts, but no local dependencies.
     markup = re.sub(rb'<script(?![^>]*\bsrc=)[^>]*>.*?</script>', b'', content, flags=re.S)
     return (b'data:image/' in markup and b'</html>' in markup
-            and not re.search(rb'<script[^>]+\bsrc=|<link[^>]+href="(?!https:)|<img[^>]+src="(?!data:)', markup))
+            and not re.search(rb'<script[^>]+\bsrc=|<link[^>]+href="(?!https:|data:image/)|<img[^>]+src="(?!data:)', markup))
 
 
 def previous(base, current):

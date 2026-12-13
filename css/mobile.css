@@ -12,7 +12,7 @@
 @media(max-width:999px){
   :root{--mast:64px;--gutter:5vw}
   .nav-inner{width:calc(100% - 44px)}
-  .nav-logo{width:54px;height:54px}
+  .nav-logo{width:48px;height:48px;margin-right:7px}
   .nav-toggle{display:grid}
   .nav-toggle .icon{width:23px;height:23px}
   .nav-toggle[aria-expanded=false] .i-close,.nav-toggle[aria-expanded=true] .i-menu{display:none}
@@ -43,7 +43,7 @@
   .nav-inner{width:calc(100% - var(--gutter)*2);gap:6px}
   .nav-brand{font-size:15px}
   .nav-controls{gap:9px;margin-right:-7px}
-  .nav-logo{width:48px;height:48px;margin-left:-10px}
+  .nav-logo{width:41px;height:41px;margin-left:-4px}
   .nav-controls .icon-button{width:36px;height:40px}
   .find .icon{width:20px;height:20px}
   .find::after{display:none}

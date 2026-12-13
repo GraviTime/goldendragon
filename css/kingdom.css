@@ -1,6 +1,6 @@
 .landing{position:relative;isolation:isolate}
 .landing::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:url("../images/kingdom/grain.svg");opacity:.18}
-/* Keep the translated lines and the reflection on the jewel tied to the artwork. */
+/* Keep the emblem and the translated lines aligned with the original artwork. */
 .hero{
   position:relative;isolation:isolate;overflow:hidden;container-type:size;background:#080604;
   height:clamp(min(45vw,960px),100svh - var(--mast) - 24px,min(92vw,1020px));
@@ -10,7 +10,7 @@
 }
 .panorama{
   --art-height:max(100cqh,min(56.28cqw,1170px));
-  position:absolute;left:50%;top:88%;transform:translate(-50%,-88%);z-index:-3;
+  position:absolute;left:50%;top:88%;transform:translate(-50%,-88%);z-index:-3;isolation:isolate;
   height:var(--art-height);aspect-ratio:1672/941;
   background:url("../images/cover/desktop.webp") center/100% 100% no-repeat;
 }
@@ -26,6 +26,23 @@
 @media(min-width:2079px){
   .panorama{mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}
 }
+/* The wordmark is baked into both backgrounds. Fit the selected crest between
+   the original gold flourishes and leave the letters below untouched. */
+.cover-mark{
+  position:absolute;z-index:2;pointer-events:none;left:50.21%;top:47.08%;
+  width:calc(var(--art-height) * .122);aspect-ratio:1;transform:translate(-50%,-50%);
+}
+.cover-mark::before{
+  content:"";position:absolute;inset:-17% -15% -16%;
+  background:radial-gradient(ellipse closest-side,#100e0c 0%,#0b0b0d 78%,transparent 100%);
+  clip-path:polygon(0 0,100% 0,100% 80%,62% 80%,62% 86%,40% 86%,40% 87%,0 87%);
+}
+.cover-mark::after{
+  content:"";position:absolute;left:43%;top:87%;width:22%;height:30%;
+  background:linear-gradient(180deg,#0b0b0d00,#09090a 25%,#09090b 86%,#09090b00);
+  clip-path:polygon(0 0,100% 0,100% 35%,100% 63%,66% 100%,0 100%);
+}
+.cover-mark img{position:relative;display:block;width:100%;height:auto;z-index:1;filter:drop-shadow(0 3px 3px #090505cc)}
 .cover-copy span{
   position:absolute;left:50%;top:63.85%;transform:translate(-50%,-50%);
   display:grid;place-items:center;width:32%;height:4.4%;white-space:nowrap;
@@ -64,6 +81,7 @@
     --art-height:max(100cqh,150cqw);
     aspect-ratio:2/3;background-image:url("../images/cover/mobile.webp");
   }
+  .cover-mark{left:50.03%;top:51.75%;width:calc(var(--art-height) * .099)}
   .cover-copy span{top:63.55%;width:50%;height:2.94%;font-size:calc(.018 * var(--art-height));letter-spacing:.09em}
   .cover-copy span+span{top:67.14%;width:56%;height:3.3%;font-size:calc(.0143 * var(--art-height));letter-spacing:.13em}
   .panorama::after{top:69.5%}
