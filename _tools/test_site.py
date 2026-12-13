@@ -129,7 +129,7 @@ def check_navigation(page):
     page.wait_for_function("location.hash === '#snaryazhenie'")
 
 
-def check_train(page):
+def check_train(page, check_title):
     search = page.locator('.player-search input')
     nick = page.locator('#vip tbody tr:not([hidden]) .calendar-player').all_text_contents()
     player = next(n for n in nick if n != '—')
@@ -149,6 +149,9 @@ def check_train(page):
     assert page.locator('#vip tr.is-today').count() == 1
     page.locator('.nav-brand').click()
     page.locator('.hero[data-art]').wait_for()
+    if check_title:
+        page.locator('h1.obsidian canvas[aria-hidden="true"]').wait_for()
+        assert page.get_by_role('heading', name='Golden Dragon', exact=True).count() == 1
     # Check the free corner of the cloak separately from the banners and sparks.
     page.evaluate('''() => {
         const wind = document.getElementById('wind');
@@ -162,14 +165,29 @@ def check_train(page):
             return sample.toDataURL();
         };
     }''')
-    initial = page.evaluate('sampleCloak()')
-    page.wait_for_function('first => first !== sampleCloak()', arg=initial)
+    # Sample the lettering independently so cloth movement cannot mask a frozen title.
+    if check_title:
+        page.evaluate('''() => {
+            const title = document.querySelector('h1.obsidian canvas');
+            const sample = document.createElement('canvas');
+            sample.width = 225;
+            sample.height = 45;
+            const ctx = sample.getContext('2d');
+            window.sampleTitle = () => {
+                ctx.clearRect(0,0,225,45);
+                ctx.drawImage(title,0,0,225,45);
+                return sample.toDataURL();
+            };
+        }''')
+    for sample in (['sampleCloak', 'sampleTitle'] if check_title else ['sampleCloak']):
+        initial = page.evaluate('name => window[name]()', sample)
+        page.wait_for_function('([name, first]) => first !== window[name]()', arg=[sample, initial])
     page.locator('.effect-toggle').click()
     assert page.locator('.effect-toggle').get_attribute('aria-pressed') == 'false'
     assert page.evaluate('''async () => {
-        const paused = sampleCloak();
+        const paused = sampleCloak(), title = window.sampleTitle?.();
         await new Promise(resolve => setTimeout(resolve, 160));
-        return paused === sampleCloak();
+        return paused === sampleCloak() && title === window.sampleTitle?.();
     }''')
 
 
@@ -214,7 +232,7 @@ def check_page(browser, base, backup, width):
     if backup != 'previous':
         check_data(page, rows)
     if modern:
-        check_train(page)
+        check_train(page, check_title=backup != 'previous')
         check_navigation(page)
     else:
         page.locator('#snaryazhenie .gear-guide-summary').click()

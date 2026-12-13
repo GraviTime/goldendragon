@@ -50,15 +50,13 @@
 }
 .cover-mark::after{transform:scaleX(-1)}
 .regalia h1{
-  margin:-.54em 0 0;font:700 1em/1.08 'Cinzel Decorative',Georgia,serif;
+  position:relative;margin:-.54em 0 0;font:700 1em/1.08 'Cinzel Decorative',Georgia,serif;
   letter-spacing:-.016em;word-spacing:.05em;
   color:#ffdd98;filter:drop-shadow(0 .028em .008em #5e210b) drop-shadow(0 .043em .078em #0c0704);
 }
 @supports (background-clip:text){
   .regalia h1{
-    background:
-      linear-gradient(108deg,transparent 43%,#fffbe8bb 50%,transparent 57%) 100% 0/250% 100% no-repeat,
-      linear-gradient(178deg,#e9973c 2%,#fff6d9 20%,#ffefbd 35%,#e0a04a 55%,#ffbf51 61%,#d33f08 75%,#ffca54 91%);
+    background:linear-gradient(178deg,#e9973c 2%,#fff6d9 20%,#ffefbd 35%,#e0a04a 55%,#ffbf51 61%,#d33f08 75%,#ffca54 91%);
     background-clip:text;color:transparent;-webkit-text-stroke:.006em #ffdc909c;
   }
 }
@@ -81,16 +79,18 @@
   background:#ffedb4;box-shadow:0 0 .09em .025em #ff7900,inset 0 0 .025em #f28517;
   outline:1px solid #ffd483;outline-offset:.035em;
 }
-@keyframes gilding{
-  0%,73%{background-position:100% 0,0 0}
-  95%,100%{background-position:0 0,0 0}
+/* The real heading measures the title and remains selectable and accessible. */
+.regalia h1.obsidian{
+  background:none;filter:none;-webkit-text-stroke:0;color:transparent;
 }
-@media(prefers-reduced-motion:no-preference){
-  .regalia h1{animation:gilding 12s ease-in-out -6s infinite}
-  .no-motion .regalia h1{animation-play-state:paused}
+.regalia .obsidian canvas{
+  position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+  height:auto;pointer-events:none;
+  filter:drop-shadow(0 2px 1px #240904) drop-shadow(0 0 7px #ff720443);
 }
 @media(forced-colors:active){
-  .regalia h1{color:CanvasText;background:none;-webkit-text-stroke:0;filter:none}
+  .regalia h1,.regalia h1.obsidian{color:CanvasText;background:none;-webkit-text-stroke:0;filter:none}
+  .obsidian canvas{display:none}
 }
 .hero::before{
   content:'';position:absolute;inset:0;pointer-events:none;z-index:-2;
@@ -98,7 +98,7 @@
     linear-gradient(0deg,#080604a6,transparent 23%);
 }
 /* Both canvases share the illustration's native coordinates, including when cropped. */
-.panorama canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.panorama>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .panorama #flame{mix-blend-mode:screen}
 @container(max-aspect-ratio:9/10){
   .panorama{
