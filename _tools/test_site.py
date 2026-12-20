@@ -139,7 +139,7 @@ def check_train(page, check_title):
     assert page.locator('.no-trips').is_visible()
     page.locator('.rail-tabs a[href="#passengers"]').click()
     page.locator('#passengers').wait_for()
-    search.fill(data('data/members')['Понедельник'][0])
+    search.fill(page.locator('.roster li').first.text_content())
     assert page.locator('.roster li:visible').count() >= 1
     search.fill('no-player-998877')
     assert page.locator('.no-members').is_visible()
@@ -260,13 +260,16 @@ def check_page(browser, base, backup, width):
             "el => getComputedStyle(el).clipPath.startsWith('polygon(')")
     if modern:
         open_section(page, 'raspisanie')
+    # A previous release has its own roster and embedded translations.
+    archived = json.loads(page.locator('#language-data').text_content()) if modern and backup == 'previous' else None
     texts = {}
     for code in LANGS:
         change_language(page, code)
-        if backup != 'previous':
-            locale = data('languages/' + code)
+        if modern or backup != 'previous':
+            locale = archived[code] if archived is not None else data('languages/' + code)
             assert page.locator('#site-menu a[href="#raspisanie"]').inner_text() == locale['train']
             assert locale['calendar_dash'] in page.locator(PANEL + ' small').inner_text()
+        if backup != 'previous':
             check_data(page, rows)
         if modern:
             for section in ('home', 'geroi', 'snaryazhenie', 'stroitelstvo', 'soldaty',
