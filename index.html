@@ -15,6 +15,15 @@
 <link rel="stylesheet" href="css/kingdom.css?v=da33525e9255">
 <link rel="stylesheet" href="css/reader.css?v=5d6a29a7c23e">
 <link rel="stylesheet" href="css/mobile.css?v=e99c4e9010d8">
+<link rel="stylesheet" href="css/catalog.css?v=ca3c33ecb81b">
+<link rel="stylesheet" href="css/resources.css?v=2cdbbe121ebb">
+<link rel="stylesheet" href="css/daily.css?v=cedf1f9b67b4">
+<link rel="stylesheet" href="css/alliance.css?v=93cdad4b53a5">
+<link rel="stylesheet" href="css/vip.css?v=861ebdc455b3">
+<link rel="stylesheet" href="css/trials.css?v=61c5dfecf926">
+<link rel="stylesheet" href="css/honor.css?v=8cd576f50927">
+<link rel="stylesheet" href="css/troops.css?v=ca73b0920ed5">
+<link rel="stylesheet" href="css/drones.css?v=9240e1acf3e3">
 </head>
 <body id="top">
 <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -38,6 +47,49 @@
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 10 22 12Q13 13 12 24Q11 13 2 12Q11 10 12 0Z"/></symbol>
+<symbol id="i-escort" viewBox="0 0 24 24"><circle cx="5" cy="5" r="3.7"/><circle cx="19" cy="5" r="3.7"/><circle cx="5" cy="19" r="3.7"/><circle cx="19" cy="19" r="3.7"/><rect x="9.5" y="8.5" width="5" height="7" rx="2"/><path d="M5 5l5 5m9-5-5 5m5 9-5-5m-9 5 5-5"/></symbol>
+<symbol id="i-wing-plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10.4 7.6V3.9Q12-2 13.6 3.9V7.6L23 13v2.1l-9.4-2.7v6l3.2 2.4V23L12 21.4 7.2 23v-2.2l3.2-2.4v-6L1 15.1V13z"/></symbol>
+<symbol id="i-wing-armor" viewBox="0 0 24 24"><path d="M12 2l8.5 2v7c0 5-4 9-8.5 11C7.5 20 3.5 16 3.5 11V4Z"/><path d="M12 5l5.5 1.3V11q0 4.5-5.5 8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-wing-bullet" viewBox="0 0 24 24"><path d="M5 13l7-7q3-3 9-3 0 6-3 9l-7 7z" fill="currentColor" stroke="none"/><path d="M3.5 14.5l6 6M2 17l5 5"/></symbol>
+<symbol id="i-wing-bolt" viewBox="0 0 24 24"><path d="M10 2h9l-6 8h6L6 23l4-10H5Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-locked" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 11v10h18V11M2 9l2-6h16l2 6a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM7 9l1-6m4 6V3m5 6-1-6M9 21v-6h6v6"/></symbol>
+<symbol id="i-day" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12m-12-4a6 6 0 0 1 12 0M12 3v4m-8 0 3 3m13-3-3 3M2 12l2 1m18-1-2 1"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></g></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16"/></symbol>
+ <symbol id="gem" viewBox="0 0 36 32"><path fill="#a8e8ff" d="M9 2h18l8 10-17 19L1 12Z"/><path fill="#459ff7" d="m1 12 9 0 8 19ZM35 12l-9 0-8 19Z"/><path fill="#1564ba" d="m10 12 8 19 8-19Z"/><path fill="#71caff" d="M10 12h8v19Z"/><path fill="#fff" d="M10 12 18 2l8 10ZM1 12l8-10 1 10Z"/><path fill="#2d8ce8" d="M26 12l1-10 8 10Z"/><path d="M1 12h34M18 2l-8 10 8 19 8-19Z" fill="none" stroke="#eafaff" stroke-opacity=".8" stroke-width=".75"/></symbol>
+
+  <linearGradient id="metal" x1="0" x2=".3" y1="0" y2="1">
+    <stop stop-color="#fff4cf"/><stop offset=".32" stop-color="#ebac57"/><stop offset=".59" stop-color="#ffdf8b"/><stop offset="1" stop-color="#ab622c"/>
+  </linearGradient>
+
+ <symbol id="banner" viewBox="0 0 48 48">
+  <path fill="#7b2822" stroke="url(#metal)" stroke-width="2.5" d="M10 8h28v25L24 44 10 33Z"/>
+  <path stroke="url(#metal)" stroke-linecap="round" stroke-width="3" d="M5 7h38M17 4v6m14-6v6"/>
+  <path fill="url(#metal)" d="m24 13 4 7 6 3-6 3-4 9-4-9-6-3 6-3Z"/>
+ </symbol>
+ <symbol id="crown" viewBox="0 0 48 48">
+  <path d="m5 13 10 8 9-15 9 15 10-8-6 19H11Z" stroke="url(#metal)" fill="#753323" stroke-width="2.6" stroke-linejoin="round"/>
+  <path fill="url(#metal)" d="m24 15 5 9-5 5-5-5ZM8 19l10 11h-6Zm32 0L30 30h6ZM11 35h26l2 4H9Z"/>
+  <g fill="#ffeabc"><circle cx="4.5" cy="11" r="2.5"/><circle cx="24" cy="5" r="2.5"/><circle cx="43.5" cy="11" r="2.5"/></g>
+ </symbol>
+ <symbol id="swords" viewBox="0 0 48 48">
+  <g stroke="url(#metal)" stroke-linejoin="round" stroke-linecap="round">
+   <path fill="#76664e" stroke-width="2" d="m5 4 9 3 22 24-5 5-24-22Z"/>
+   <path stroke-width="3.3" d="M27 38 38 27M34 34l8 8m-2 1 3-3"/>
+   <path fill="#76664e" stroke-width="2" d="m43 4-9 3-22 24 5 5 24-22Z"/>
+   <path stroke-width="3.3" d="M21 38 10 27M14 34l-8 8m2 1-3-3"/>
+   <path stroke="#ffe9ae" stroke-width="1.5" d="M17 31 39 8"/>
+  </g>
+ </symbol>
+ <symbol id="honor" viewBox="0 0 48 48">
+  <path fill="#892f27" stroke="url(#metal)" stroke-width="1.8" d="M15 26 9 44l9-4 5 5 2-17ZM33 26l6 18-9-4-5 5-2-17Z"/>
+  <circle cx="24" cy="19" r="15.5" fill="#39303a" stroke="url(#metal)" stroke-width="3"/>
+  <path fill="url(#metal)" d="m24 7 3.5 8 8.5 1-6.5 5.7 2 8.3-7.5-4.5-7.5 4.5 2-8.3L12 16l8.5-1Z"/>
+ </symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 </defs>
 </svg>
 <nav class="masthead" aria-label="Меню">
@@ -56,6 +108,9 @@
 <a href="#snaryazhenie"><svg aria-hidden="true" class="icon i-sword"><use href="#i-sword"></use></svg>Снаряжение</a>
 <a href="#stroitelstvo"><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>Строительство</a>
 <a href="#soldaty"><svg aria-hidden="true" class="icon i-shield"><use href="#i-shield"></use></svg>Солдаты</a>
+<a href="#shops"><svg aria-hidden="true" class="icon i-shop"><use href="#i-shop"></use></svg>Магазины</a>
+<a href="#daily"><svg aria-hidden="true" class="icon i-day"><use href="#i-day"></use></svg>Ежедневная активность</a>
+<a href="#vedomye"><svg aria-hidden="true" class="icon i-escort"><use href="#i-escort"></use></svg>Ведомые</a>
 </div>
 </div>
 <a href="#raspisanie" data-nav="train">Поезд</a>
@@ -116,17 +171,29 @@
 <h2 class="section-title"><i></i>Гайды по развитию<i></i></h2>
 <div class="chapters">
 <a href="#geroi" class="chapter heroes">
-<span class="art"></span><span class="chapter-copy"><strong>Герои</strong><small>Отряды, звёзды и навыки</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
+<span class="art"><span class="painting"></span></span><span class="chapter-copy"><strong>Герои</strong><small>Отряды, звёзды и навыки</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
 </a>
 <a href="#snaryazhenie" class="chapter gear">
-<span class="art"></span><span class="chapter-copy"><strong>Снаряжение</strong><small>Порядок прокачки</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
+<span class="art"><span class="painting"></span></span><span class="chapter-copy"><strong>Снаряжение</strong><small>Порядок прокачки</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
 </a>
 <a href="#stroitelstvo" class="chapter city">
-<span class="art"></span><span class="chapter-copy"><strong>Строительство</strong><small>Приоритеты для базы</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
+<span class="art"><span class="painting"></span></span><span class="chapter-copy"><strong>Строительство</strong><small>Приоритеты для базы</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
 </a>
 <a href="#soldaty" class="chapter army">
-<span class="art"></span><span class="chapter-copy"><strong>Солдаты</strong><small>Казармы и обучение</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
+<span class="art"><span class="painting"></span></span><span class="chapter-copy"><strong>Солдаты</strong><small>Казармы и обучение</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
 </a>
+<a href="#shops" class="chapter treasury">
+<span class="art"><span class="painting"></span></span><span class="chapter-copy"><strong>Магазины</strong><small>Что стоит покупать</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
+</a>
+<a href="#daily" class="chapter sunrise">
+<span class="art"><span class="painting"></span></span><span class="chapter-copy"><strong>Ежедневная активность</strong><small>Что делает нас сильнее</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
+</a>
+<a href="#vedomye" class="chapter wingmen">
+<span class="art"><span class="painting"></span></span><span class="chapter-copy"><strong>Ведомые</strong><small>Каких дронов качать</small></span><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
+</a>
+<div class="chapter academy upcoming">
+<span class="art"><span class="painting"></span></span><span class="chapter-copy"><strong>Исследования</strong><small><svg aria-hidden="true" class="icon i-locked"><use href="#i-locked"></use></svg>Скоро</small></span>
+</div>
 </div>
 </section>
 <section class="wrap railway">
@@ -267,47 +334,549 @@
 <a class="back-to-top" href="#taktika"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Все гайды</a>
 </section>
 <section data-group="guides" class="view article guide army soldier-guide" id="soldaty">
-<header class="chapter-head"><span class="art"></span><h2>Солдаты</h2><p>Казармы · ранги P1–P10 · эффективное обучение</p></header>
-<button type="button" aria-expanded="false" class="topics-toggle"><svg aria-hidden="true" class="icon i-book"><use href="#i-book"></use></svg>В этом гайде<svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></button>
-<div class="gear-guide-inner soldier-guide-inner">
-<div class="soldier-note"><strong>Главная идея:</strong> для правильного и наиболее эффективного обучения солдат нужны четыре казармы разных уровней. В течение недели создаём солдат на один ранг ниже доступного для обучения, а в пятницу последовательно повышаем их ранг циклами.</div>
-<figure class="soldier-photo-main"><img loading="lazy" decoding="async" alt="Тренировочный лагерь солдат" src="images/troops/camp.webp?v=45c2baadf79b" width="1400" height="1038"><figcaption class="soldier-figure-caption">Тренировочный лагерь солдат</figcaption></figure>
-<div class="soldier-section-title" id="topic-1_barracks_levels_and_troop_ranks">1. Уровни казарм и ранги солдат</div>
-<p class="soldier-lead">Каждому рангу соответствует диапазон уровней казармы. Создавать солдат можно любого ранга, но обучать в конкретной казарме можно только до максимального ранга, доступного на её уровне.</p>
-<div class="soldier-table-wrap"><table class="soldier-table"><thead><tr><th>Ранг солдат</th><th>Уровень казармы</th></tr></thead><tbody>
-<tr><td><span class="soldier-rank-pill">P10</span></td><td>28–30</td></tr>
-<tr><td><span class="soldier-rank-pill">P9</span></td><td>25–27</td></tr>
-<tr><td><span class="soldier-rank-pill">P8</span></td><td>21–24</td></tr>
-<tr><td><span class="soldier-rank-pill">P7</span></td><td>18–20</td></tr>
-<tr><td><span class="soldier-rank-pill">P6</span></td><td>15–17</td></tr>
-<tr><td><span class="soldier-rank-pill">P5</span></td><td>12–14</td></tr>
-<tr><td><span class="soldier-rank-pill">P4</span></td><td>10–11</td></tr>
-<tr><td><span class="soldier-rank-pill">P3</span></td><td>6–9</td></tr>
-<tr><td><span class="soldier-rank-pill">P2</span></td><td>3–5</td></tr>
-<tr><td><span class="soldier-rank-pill">P1</span></td><td>1–2</td></tr>
-</tbody></table></div>
-<div class="soldier-rank-gallery">
-<figure class="soldier-rank-card"><img loading="lazy" decoding="async" alt="Солдаты рангов P1, P2, P3 и P4" src="images/troops/p1-p4.webp?v=03d81f899c25" width="1600" height="490"><figcaption>Начальные ранги – P1–P4</figcaption></figure>
-<figure class="soldier-rank-card"><img loading="lazy" decoding="async" alt="Солдаты рангов P5, P6 и P7" src="images/troops/p5-p7.webp?v=a6abb9d47a1b" width="1600" height="517"><figcaption>Средние ранги – P5–P7</figcaption></figure>
-<figure class="soldier-rank-card"><img loading="lazy" decoding="async" alt="Солдаты рангов P8, P9 и P10" src="images/troops/p8-p10.webp?v=1c1c64e6c94e" width="1600" height="531"><figcaption>Высокие ранги – P8–P10</figcaption></figure>
-</div>
-<div class="soldier-section-title" id="topic-2_training_in_cycles">2. Как обучать солдат циклами</div>
-<p class="soldier-lead">Всю неделю создавайте солдат на один уровень ниже максимального ранга, который можете обучать. В пятницу проводите четыре последовательных цикла повышения ранга.</p>
-<div class="soldier-training-visual"><div><div class="soldier-note"><strong>Кнопка «Обучить»:</strong> используйте её для повышения уже созданных солдат. Смысл схемы – получать очки за каждый шаг обучения, а не только за переход сразу к максимально доступному рангу.</div><p class="soldier-lead">Перед обучением проверьте ранг солдат и доступный уровень казарм: для каждого этапа цикла нужна подходящая казарма.</p></div><img loading="lazy" decoding="async" class="soldier-training-screenshot" alt="Кнопка обучения солдат в игровом интерфейсе" src="images/troops/training.webp?v=4b86223bbf2d" width="700" height="1517"></div>
-<div class="soldier-cycle-grid">
-<article class="soldier-cycle-card"><h4>База 27 уровня</h4><p>Доступны солдаты P9. В течение недели создавайте P5, а в пятницу обучайте по схеме:</p><span class="soldier-cycle-sequence">P5 → P6 → P7 → P8 → P9</span><p style="margin-top:8px">Каждый переход – отдельный цикл обучения.</p></article>
-<article class="soldier-cycle-card"><h4>База 24 уровня и ниже</h4><p>Схема сдвигается на ранг ниже: в течение недели создавайте P4, а затем проводите циклы:</p><span class="soldier-cycle-sequence">P4 → P5 → P6 → P7 → P8</span></article>
-</div>
-<div class="soldier-alert"><strong>Если нет четырёх казарм разных уровней:</strong> цикл будет короче или потребует повторить один из переходов. В исходном примере предлагается создавать P6 и обучать так: P6 → P7, затем ещё P6 → P7, после этого P7 → P8 и P8 → P9. Для перехода к P10 в гайде указаны казармы уровней <strong>30, 27, 24 и 20</strong>.</div>
-<div class="soldier-section-title" id="topic-3_benefits_of_staged_training">3. Почему выгодно обучать поэтапно</div>
-<div class="soldier-benefit-grid">
-<div class="soldier-benefit"><strong>Больше очков</strong><br>В примере прямое обучение P5 → P9 даёт условные <strong>100 очков</strong>. При пошаговом обучении начисляются очки за каждый этап: 70 + 80 + 90 + 100 = <strong>340 очков</strong>.</div>
-<div class="soldier-benefit"><strong>Удобнее распределяется время</strong><br>Основная и самая долгая часть создания солдат проходит в течение недели – примерно <strong>17–20 часов</strong>. На пятницу остаётся обучение – примерно <strong>2–4 часа</strong>.</div>
-</div>
-<div class="soldier-section-title" id="topic-quick_steps">Краткий порядок действий</div>
-<ol class="soldier-points"><li>Поддерживайте четыре казармы разных уровней.</li><li>В течение недели создавайте солдат на один ранг ниже максимального обучаемого.</li><li>В пятницу обучайте их последовательными циклами, получая очки за каждый переход.</li></ol>
-</div>
-<a class="back-to-top" href="#taktika"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Все гайды</a>
+ <header class="chapter-head">
+  <span class="art"></span><span class="army-tag">Гайды альянса · Пятница VS</span>
+  <h2>Солдаты</h2><p>Готовь солдат всю неделю. В пятницу повышай их по одному рангу и получай очки VS за каждый шаг.</p>
+ </header>
+ <button type="button" aria-expanded="false" class="topics-toggle"><svg aria-hidden="true" class="icon i-book"><use href="#i-book"></use></svg>В этом гайде<svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></button>
+ <div class="army-heading">
+  <h3 class="soldier-section-title" id="topic-2_training_in_cycles">Схема обучения</h3>
+  <div role="group" class="army-goals" aria-labelledby="army-goal-label"><span id="army-goal-label">Цель</span><button type="button" aria-controls="cycle-8" aria-pressed="false" data-goal="8">P8</button><button type="button" aria-controls="cycle-9" aria-pressed="true" data-goal="9">P9</button><button type="button" aria-controls="cycle-10" aria-pressed="false" data-goal="10">P10</button></div>
+ </div>
+ <div class="army-panel plan-panel">
+  <div class="army-phases"><div><b>Создай</b><span>≈ 17–20 ч</span></div><div><b>Повышай в пятницу</b><span>≈ 2–4 ч</span></div></div>
+  <div aria-live="polite" aria-atomic="true"><div id="cycle-8" class="army-plan" hidden>
+     <ol class="army-route"><li class="starter"><span class="unit-art unit-p4" aria-hidden="true"></span><b>P4</b><span class="unit-lvl">Старт</span></li><li class=""><span class="unit-art unit-p5" aria-hidden="true"></span><b>P5</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>12–14</span></li><li class=""><span class="unit-art unit-p6" aria-hidden="true"></span><b>P6</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>15–19</span></li><li class=""><span class="unit-art unit-p7" aria-hidden="true"></span><b>P7</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>20–23</span></li><li class="finish"><span class="unit-art unit-p8" aria-hidden="true"></span><b>P8</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>24–26</span></li></ol>
+     <p class="army-summary"><svg aria-hidden="true" class="icon i-shield"><use href="#i-shield"></use></svg><span>Создавай P4 в течение недели. В пятницу пройди четыре этапа и заверши обучение в казарме 24–26‑го уровня.</span></p>
+    </div><div id="cycle-9" class="army-plan">
+     <ol class="army-route"><li class="starter"><span class="unit-art unit-p5" aria-hidden="true"></span><b>P5</b><span class="unit-lvl">Старт</span></li><li class=""><span class="unit-art unit-p6" aria-hidden="true"></span><b>P6</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>15–19</span></li><li class=""><span class="unit-art unit-p7" aria-hidden="true"></span><b>P7</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>20–23</span></li><li class=""><span class="unit-art unit-p8" aria-hidden="true"></span><b>P8</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>24–26</span></li><li class="finish"><span class="unit-art unit-p9" aria-hidden="true"></span><b>P9</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>27–29</span></li></ol>
+     <p class="army-summary"><svg aria-hidden="true" class="icon i-shield"><use href="#i-shield"></use></svg><span>Создавай P5 в течение недели. В пятницу пройди четыре этапа и заверши обучение в казарме 27–29‑го уровня.</span></p>
+    </div><div id="cycle-10" class="army-plan" hidden>
+     <ol class="army-route"><li class="starter"><span class="unit-art unit-p6" aria-hidden="true"></span><b>P6</b><span class="unit-lvl">Старт</span></li><li class=""><span class="unit-art unit-p7" aria-hidden="true"></span><b>P7</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>20–23</span></li><li class=""><span class="unit-art unit-p8" aria-hidden="true"></span><b>P8</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>24–26</span></li><li class=""><span class="unit-art unit-p9" aria-hidden="true"></span><b>P9</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>27–29</span></li><li class="finish"><span class="unit-art unit-p10" aria-hidden="true"></span><b>P10</b><span class="unit-lvl"><span class="army-sr">Уровень казармы </span><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>30</span></li></ol>
+     <p class="army-summary"><svg aria-hidden="true" class="icon i-shield"><use href="#i-shield"></use></svg><span>Для P10 нужна казарма 30‑го уровня. Начни с P6. Пример уровней казарм для четырёх повышений — 20 → 24 → 27 → 30.</span></p>
+    </div></div>
+  <details class="army-alternate">
+   <summary>Нет четырёх казарм разных уровней?<svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></summary>
+   <p>Сократи цепочку или повтори один переход на другой партии. Например, создай две партии P6. Повысь обе до P7 по очереди. Затем переходи к P8 и P9.</p>
+   <div class="short-plan"><span>P6 → P7</span><span>P6 → P7</span><span>P7 → P8</span><span>P8 → P9</span></div>
+  </details>
+ </div>
+ <h3 class="soldier-section-title" id="topic-quick_steps">Что нажимать в игре</h3>
+ <div class="army-panel army-how">
+  <ol class="army-steps"><li><div><h4>Проверь казармы</h4><p>Для четырёх повышений нужны четыре казармы с разными максимальными рангами. Под портретами в схеме указаны уровни казарм.</p></div><button type="button" class="army-shot camp-photo" data-enlarge>
+       <img src="images/troops/camp.webp?v=45c2baadf79b" width="1400" height="1038" loading="lazy" decoding="async" alt="Тренировочный лагерь солдат">
+       <span class="zoom-mark"><svg aria-hidden="true" class="icon i-search"><use href="#i-search"></use></svg></span></button></li><li><div><h4>Подготовь солдат</h4><p><span data-example="8" hidden>Начни на один ранг ниже максимума первой казармы в цепочке. Если она обучает до P5, всю неделю создавай P4.</span><span data-example="9">Начни на один ранг ниже максимума первой казармы в цепочке. Если она обучает до P6, всю неделю создавай P5.</span><span data-example="10" hidden>Начни на один ранг ниже максимума первой казармы в цепочке. Если она обучает до P7, всю неделю создавай P6.</span></p></div></li><li><div><h4>В пятницу жми «Обучить»</h4><p>Выбери уже созданных солдат и проверь их ранг. На скриншоте обведена зелёная стрелка повышения. Жёлтая кнопка «Обучить» запускает цикл. Повтори в следующей казарме.</p></div></li></ol>
+  <button type="button" class="army-shot train-photo" data-enlarge>
+       <img src="images/troops/training.webp?v=4b86223bbf2d" width="700" height="1517" loading="lazy" decoding="async" alt="Кнопка обучения солдат в игровом интерфейсе">
+       <span class="zoom-mark"><svg aria-hidden="true" class="icon i-search"><use href="#i-search"></use></svg></span></button>
+ </div>
+ <h3 class="soldier-section-title" id="topic-3_benefits_of_staged_training">За что дают очки VS</h3>
+ <div class="army-panel army-score">
+  <div class="army-score-copy"><h4>В 3,4 раза больше очков</h4><p>Пример с условными очками для P5 → P9. Каждый переход даёт очки отдельно.</p></div>
+  <div class="point-chart">
+   <div class="direct-points"><span>Напрямую</span><div class="track"><b>100</b></div><strong>100 очков</strong></div>
+   <div class="staged-points"><span>Поэтапно</span><div class="track"><b>70</b><b>80</b><b>90</b><b>100</b></div><strong>340 очков</strong></div>
+  </div>
+ </div>
+ <h3 class="soldier-section-title" id="topic-1_barracks_levels_and_troop_ranks">Казармы и ранги</h3>
+ <div class="army-panel army-ranks">
+  <p>Создавать можно солдат любого доступного ранга. При обучении казарма повышает их сразу до своего максимума. Чтобы не пропустить ранг, сверь уровень казармы перед каждым шагом.</p>
+  <div class="rank-key"><svg aria-hidden="true" class="icon i-castle"><use href="#i-castle"></use></svg>Уровни казарм</div>
+  <div class="rank-atlas"><button type="button" data-enlarge title="Начальные ранги – P1–P4">
+    <span class="unit-art unit-p1" aria-hidden="true"></span><b>P1</b><span><span class="army-sr">Уровень казармы </span>1–2</span></button><button type="button" data-enlarge title="Начальные ранги – P1–P4">
+    <span class="unit-art unit-p2" aria-hidden="true"></span><b>P2</b><span><span class="army-sr">Уровень казармы </span>3–5</span></button><button type="button" data-enlarge title="Начальные ранги – P1–P4">
+    <span class="unit-art unit-p3" aria-hidden="true"></span><b>P3</b><span><span class="army-sr">Уровень казармы </span>6–9</span></button><button type="button" data-enlarge title="Начальные ранги – P1–P4">
+    <span class="unit-art unit-p4" aria-hidden="true"></span><b>P4</b><span><span class="army-sr">Уровень казармы </span>10–11</span></button><button type="button" data-enlarge title="Средние ранги – P5–P7">
+    <span class="unit-art unit-p5" aria-hidden="true"></span><b>P5</b><span><span class="army-sr">Уровень казармы </span>12–14</span></button><button type="button" data-enlarge title="Средние ранги – P5–P7">
+    <span class="unit-art unit-p6" aria-hidden="true"></span><b>P6</b><span><span class="army-sr">Уровень казармы </span>15–19</span></button><button type="button" data-enlarge title="Средние ранги – P5–P7">
+    <span class="unit-art unit-p7" aria-hidden="true"></span><b>P7</b><span><span class="army-sr">Уровень казармы </span>20–23</span></button><button type="button" data-enlarge title="Высокие ранги – P8–P10">
+    <span class="unit-art unit-p8" aria-hidden="true"></span><b>P8</b><span><span class="army-sr">Уровень казармы </span>24–26</span></button><button type="button" data-enlarge title="Высокие ранги – P8–P10">
+    <span class="unit-art unit-p9" aria-hidden="true"></span><b>P9</b><span><span class="army-sr">Уровень казармы </span>27–29</span></button><button type="button" data-enlarge title="Высокие ранги – P8–P10">
+    <span class="unit-art unit-p10" aria-hidden="true"></span><b>P10</b><span><span class="army-sr">Уровень казармы </span>30</span></button></div>
+ </div>
+ <div class="army-bottom"><a class="back-to-top" href="#taktika"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Все гайды</a><a href="#vs-week">Расписание VS<svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg></a></div>
+ <dialog class="army-viewer" aria-labelledby="army-caption">
+  <div class="army-viewer-row"><span id="army-caption"></span><button type="button" class="icon-button" aria-label="Закрыть" autofocus><svg aria-hidden="true" class="icon i-close"><use href="#i-close"></use></svg></button></div>
+  <div class="army-photo"></div>
+ </dialog>
+</section>
+<section id="shops" class="view guide resource-guide" data-group="guides" data-page="shops" aria-labelledby="title-shops">
+ <div class="cover">
+   <img class="goods-art" alt="" loading="lazy" src="images/kingdom/city.webp?v=6e95b69cffcf">
+   <span class="kicker"><span data-frequency="weekly">Гайды альянса · Раз в неделю</span><span data-frequency="monthly" hidden>Гайды альянса · Раз в месяц</span></span>
+   <h1 id="title-shops">Магазины</h1>
+   <p>Выбери магазин и проверь, что стоит выкупить до следующего обновления.</p>
+ </div>
+ <div class="stores" role="group" aria-label="Выбери магазин">
+  <a href="#shops" data-pick="alliance" aria-current="true"><svg aria-hidden="true"><use href="#banner"/></svg><span>Альянс</span></a>
+  <a href="#shops-vip" data-pick="vip"><svg aria-hidden="true"><use href="#crown"/></svg><span>VIP</span></a>
+  <a href="#shops-trials" data-pick="trials"><svg aria-hidden="true"><use href="#swords"/></svg><span>Испытания</span></a>
+  <a href="#shops-honor" data-pick="honor"><svg aria-hidden="true"><use href="#honor"/></svg><span>Честь</span></a>
+ </div>
+ <article data-store="alliance" aria-labelledby="name-alliance">
+   <div class="section-head alliance-title">
+    <h2 id="name-alliance">Магазин альянса</h2>
+    <span class="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v6h-6M3 19v-6h6M4 8a9 9 0 0 1 17 3M20 16a9 9 0 0 1-17-3"/></svg>Пополнение по понедельникам</span>
+   </div>
+   <p class="alliance-intro">За неделю активной игры монет обычно хватает на весь список. Если монет мало, покупай по порядку, начиная с сундуков дронов.</p>
+   <div class="alliance-grid">
+    <section class="card purchases" aria-labelledby="rank-head">
+     <h3 id="rank-head" class="goods-head">Порядок покупок</h3>
+     <ol class="goods primary-goods">
+       <li><span aria-hidden="true" class="loot loot-1"></span><div class="item-info"><strong>Сундуки дронов</strong></div></li>
+       <li><span aria-hidden="true" class="loot loot-2"></span><div class="item-info"><strong>Шестерёнки</strong></div></li>
+       <li><span aria-hidden="true" class="loot loot-3"></span><div class="item-info"><strong>Ускорения строительства</strong><span class="durations"><span>8 ч</span><span>60 мин</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-4"></span><div class="item-info"><strong>Ускорения науки</strong><span class="durations"><span>8 ч</span><span>60 мин</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-5"></span><div class="item-info"><strong>Монеты выживших</strong></div></li>
+       <li><span aria-hidden="true" class="loot loot-6"></span><div class="item-info"><strong>Боксы с фрагментами самолёта</strong><span class="durations"><span>3 шт.</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-7"></span><div class="item-info"><strong>Золотые фрагменты героя</strong></div></li>
+       <li><span aria-hidden="true" class="loot loot-8"></span><div class="item-info"><strong>Ускорения солдат</strong><span class="durations"><span>8 ч</span><span>60 мин</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-9"></span><div class="item-info"><strong>Общие ускорения</strong><span class="durations"><span>5 мин</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-10"></span><div class="item-info"><strong>Щиты</strong><small>Держи по два щита каждого вида (8, 12 и 24 ч). Докупай только недостающие.</small></div></li>
+     </ol>
+    </section>
+    <div class="shop-aside">
+     <section class="card extras" aria-labelledby="extra-head">
+      <h3 id="extra-head" class="goods-head">Необязательные покупки</h3>
+      <ul class="goods optional-goods">
+       <li><span aria-hidden="true" class="loot loot-11"></span><div class="item-info"><strong>Книги опыта для ведомых</strong></div></li>
+       <li><span aria-hidden="true" class="loot loot-12"></span><div class="item-info"><strong>Ускорения лечения</strong><span class="durations"><span>8 ч</span><span>60 мин</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-13"></span><div class="item-info"><strong>Телепорты</strong><small>Случайные и продвинутые</small></div></li>
+       <li><span aria-hidden="true" class="loot loot-14"></span><div class="item-info"><strong>Билеты найма выживших</strong></div></li>
+      </ul>
+     </section>
+     <section class="card rates" aria-labelledby="prices-head">
+      <h3 id="prices-head" class="goods-head"><span aria-hidden="true" class="loot loot-15"></span>Цены в монетах альянса</h3>
+      <div class="rate-lists">
+       <div class="rate-group">
+        <h4>Ускорения</h4>
+        <dl>
+         <div><dt>8 ч</dt><dd>6&thinsp;000</dd></div>
+         <div><dt>60 мин</dt><dd>900</dd></div>
+         <div><dt>5 мин · общие</dt><dd>75</dd></div>
+        </dl>
+       </div>
+       <div class="rate-group">
+        <h4>Щиты</h4>
+        <dl>
+         <div><dt>24 ч</dt><dd>20&thinsp;000</dd></div>
+         <div><dt>12 ч</dt><dd>10&thinsp;000</dd></div>
+         <div><dt>8 ч</dt><dd>7&thinsp;500</dd></div>
+        </dl>
+       </div>
+      </div>
+      <div class="rate-notes">
+       <p>8 ч вместо 8 × 60 мин — экономия <b>1&thinsp;200</b>.</p>
+       <p>По два щита каждого вида — <b>75&thinsp;000</b>.</p>
+      </div>
+     </section>
+    </div>
+   </div>
+  </article>
+  <article id="shops-vip" data-store="vip" aria-labelledby="name-vip" hidden>
+   <div class="section-head alliance-title">
+    <h2 id="name-vip">Магазин VIP</h2>
+    <span class="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v6h-6M3 19v-6h6M4 8a9 9 0 0 1 17 3M20 16a9 9 0 0 1-17-3"/></svg>Пополнение по понедельникам</span>
+   </div>
+   <p class="alliance-intro">Главный магазин для прокачки. Для покупок нужен активный VIP.</p>
+   <section class="vip-status" aria-labelledby="vip-status-title">
+    <div class="vip-intro">
+     <span aria-hidden="true" class="loot vip-pass"></span>
+     <div>
+      <h3 id="vip-status-title">Как поддерживать VIP</h3>
+      <p>VIP усиливает атаку и защиту, ускоряет строительство и добычу ресурсов.</p>
+     </div>
+    </div>
+    <div class="vip-plan">
+     <h4>Месячный пропуск <span>2&thinsp;290&nbsp;₽</span></h4>
+     <p>Советуем пропуск ради четвёртого отряда. В него также входят VIP на месяц, усиления и ежедневные ресурсы, включая энергию.</p>
+    </div>
+    <div class="vip-plan">
+     <h4>Без пропуска <span><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>10&thinsp;000</span></h4>
+     <p>Продлевай VIP каждый месяц. Алмазы на продление отложи отдельно от запаса на грузовики и спецоперации.</p>
+     <a class="more-spend" href="#diamonds">Приоритеты трат <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+   </section>
+   <div class="vip-grid">
+    <section class="card" aria-labelledby="vip-priorities">
+     <h3 id="vip-priorities" class="goods-head">Обязательные покупки <small>За шт.</small></h3>
+     <ol class="goods primary-goods vip-list">
+       <li>
+        <span aria-hidden="true" class="loot vip-energy"></span>
+        <div class="item-info"><strong>Энергия (+10)</strong><small>Около 600 алмазов за все банки</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>12<span class="vip-sr"> алмазов за штуку</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-9"></span>
+        <div class="item-info"><strong>Ускорение на 8 ч</strong><small>60 алмазов за час</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>480<span class="vip-sr"> алмазов за штуку</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-9"></span>
+        <div class="item-info"><strong>Ускорение на 3 ч</strong><small>64 алмаза за час</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>192<span class="vip-sr"> алмаза за штуку</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-9"></span>
+        <div class="item-info"><strong>Ускорение на 60 мин</strong><small>72 алмаза за час</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>72<span class="vip-sr"> алмаза за штуку</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-7"></span>
+        <div class="item-info"><strong>Золотые фрагменты героя</strong><small>11 шт. за 3 300 алмазов</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>300<span class="vip-sr"> алмазов за штуку</span></span>
+       </li>
+     </ol>
+    </section>
+    <section class="card extras" aria-labelledby="vip-extras">
+     <h3 id="vip-extras" class="goods-head">Если остались алмазы <small>За шт.</small></h3>
+     <ol start="6" class="goods primary-goods vip-list">
+       <li>
+        <span aria-hidden="true" class="loot loot-9"></span>
+        <div class="item-info"><strong>Ускорение на 5 мин</strong><small>96 алмазов за час</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>8<span class="vip-sr"> алмазов за штуку</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-1"></span>
+        <div class="item-info"><strong>Сундуки дронов</strong></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>800<span class="vip-sr"> алмазов за штуку</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot vip-decor"></span>
+        <div class="item-info"><strong>Карточки для улучшения декораций</strong><small>60 шт. за 6 000 алмазов</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>100<span class="vip-sr"> алмазов за штуку</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-16"></span>
+        <div class="item-info"><strong>Фиолетовые телепорты</strong><small>5 шт. за 3 000 алмазов</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>600<span class="vip-sr"> алмазов за штуку</span></span>
+       </li>
+     </ol>
+    </section>
+   </div>
+   <section class="vip-budget" aria-labelledby="vip-budget-title">
+    <span aria-hidden="true" class="loot vip-diamonds"></span>
+    <div class="vip-rule">
+     <h3 id="vip-budget-title">Трать только излишки</h3>
+     <p>На обновление грузовиков и спецопераций оставь минимум <b>5&thinsp;000</b> алмазов, а лучше <b>8&thinsp;000–10&thinsp;000</b>.</p>
+    </div>
+    <div class="vip-sum">
+     <label for="vip-wallet">Баланс после VIP
+      <input type="text" inputmode="numeric" id="vip-wallet" aria-label="Баланс после VIP, остаток алмазов за вычетом продления" placeholder="0" maxlength="11" autocomplete="off">
+     </label>
+     <span aria-hidden="true">−</span>
+     <label for="vip-hold">Запас
+      <select id="vip-hold" aria-label="Запас алмазов">
+       <option value="5000">5&thinsp;000</option>
+       <option value="8000">8&thinsp;000</option>
+       <option value="10000" selected>10&thinsp;000</option>
+      </select>
+     </label>
+     <span aria-hidden="true">=</span>
+     <div class="vip-limit">На покупки
+      <output for="vip-wallet vip-hold" aria-label="Алмазов на покупки" aria-live="polite"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><span id="vip-spend">—</span></output>
+     </div>
+    </div>
+   </section>
+  </article>
+  <article id="shops-trials" data-store="trials" aria-labelledby="name-trials" hidden>
+   <div class="section-head alliance-title">
+    <h2 id="name-trials">Магазин «Испытания»</h2>
+    <span class="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v6h-6M3 19v-6h6M4 8a9 9 0 0 1 17 3M20 16a9 9 0 0 1-17-3"/></svg>Пополнение по понедельникам</span>
+   </div>
+   <p class="alliance-intro">Валюты обычно хватает с запасом. Выкупай всё, кроме двух товаров из списка «Пропускаем».</p>
+   <div class="trials-grid">
+    <section class="card trials-first" aria-labelledby="trials-first-title">
+     <h3 id="trials-first-title"><svg aria-hidden="true"><use href="#check"/></svg>Берём в первую очередь</h3>
+     <ul class="goods">
+      <li><span class="loot trials-crate" aria-hidden="true"></span><strong>Ящики с ресурсами</strong></li>
+      <li><span class="loot trials-speed" aria-hidden="true"></span><strong>Ускорения</strong></li>
+     </ul>
+    </section>
+    <section class="card trials-skip" aria-labelledby="trials-skip-title">
+     <h3 id="trials-skip-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>Пропускаем</h3>
+     <ul class="goods">
+      <li><span class="loot trials-chip" aria-hidden="true"></span><strong>Боевые чипы для самолёта</strong></li>
+      <li><span class="loot trials-materials" aria-hidden="true"></span><strong>Материалы для создания снаряжения</strong></li>
+     </ul>
+    </section>
+   </div>
+  </article>
+  <article id="shops-honor" data-store="honor" aria-labelledby="name-honor" hidden>
+   <div class="section-head alliance-title">
+    <h2 id="name-honor">Магазин чести</h2>
+    <span class="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v6h-6M3 19v-6h6M4 8a9 9 0 0 1 17 3M20 16a9 9 0 0 1-17-3"/></svg>Обновляется ежемесячно</span>
+   </div>
+   <p class="alliance-intro">Золотые чертежи в дефиците, а валюту чести накопить сложнее, чем алмазы.</p>
+   <div class="honor-grid">
+    <section class="card honor-main" aria-labelledby="honor-plans">
+     <div class="honor-item">
+      <span class="honor-art honor-drawing" aria-hidden="true"></span>
+      <div>
+       <span class="honor-priority">В первую очередь</span>
+       <h3 id="honor-plans">Золотые чертежи</h3>
+       <div class="honor-price"><span class="honor-cost"><span class="honor-art honor-medal" aria-hidden="true"></span>10&thinsp;000</span> за штуку</div>
+      </div>
+     </div>
+     <p>Сразу после обновления выкупай <strong>все 50 чертежей</strong>, даже если они пока не нужны. Не хватает валюты? Докупай их в течение месяца.</p>
+     <div class="honor-total"><span>За все 50 чертежей</span><span class="honor-cost"><span class="honor-art honor-medal" aria-hidden="true"></span>500&thinsp;000</span></div>
+    </section>
+    <section class="card honor-extra" aria-labelledby="honor-drone">
+     <div class="honor-item">
+      <span class="honor-art honor-case" aria-hidden="true"></span>
+      <div>
+       <span class="honor-priority">Только на излишки</span>
+       <h3 id="honor-drone">Золотой сундук дрона</h3>
+       <div class="honor-price"><span class="honor-cost"><span class="honor-art honor-medal" aria-hidden="true"></span>50&thinsp;000</span> за штуку</div>
+      </div>
+     </div>
+     <p>Бери сундук, только если уже выкупил все 50 чертежей и осталось ещё 50 000. Лимит — <strong>один сундук в месяц</strong>.</p>
+     <div class="honor-total"><span>50 чертежей и сундук</span><span class="honor-cost"><span class="honor-art honor-medal" aria-hidden="true"></span>550&thinsp;000</span></div>
+    </section>
+   </div>
+  </article>
+ <a class="jump" href="#daily">Ежедневная активность <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <a class="back-to-top" href="#taktika"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Все гайды</a>
+</section>
+<section id="daily" class="view guide resource-guide" data-group="guides" data-page="daily" aria-labelledby="title-daily">
+ <div class="cover">
+  <picture><source media="(max-width:740px)" srcset="images/kingdom/dragon-compact.webp?v=936f7c194d4c"><img class="goods-art" loading="lazy" src="images/kingdom/dragon.webp?v=434bb32c8f68" alt=""></picture>
+  <span class="kicker">Гайды альянса · База 27+</span>
+  <h1 id="title-daily">Ежедневная активность</h1>
+  <a class="gem-jump" href="#diamonds"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>На что тратить алмазы<svg aria-hidden="true"><use href="#chevron"/></svg></a>
+ </div>
+ <section aria-labelledby="top-five">
+  <div class="section-head"><h2 id="top-five">Топ-5 на каждый день</h2></div>
+  <ol class="card daily-actions">
+   <li>
+    <h3>Запускай спецоперации</h3>
+    <p>Нажми «<em>Особое обновление</em>», чтобы все спецоперации стали золотыми. Затем отправь их все разом.</p>
+   </li>
+   <li>
+    <h3>Отправляй все грузовики</h3>
+    <p>Выпал <em>золотой грузовик (UR)</em> — сразу жми «В путь». По нашему опыту, обычно хватает <span style="white-space:nowrap">4–5 обновлений</span>. Каждый рейс приносит ресурсы.</p>
+   </li>
+   <li>
+    <h3>Закрывай этапы ГКМ</h3>
+    <p>В приоритете <em>выносливость, опыт героев и обучение солдат</em>. За три этапа — 4 800 книг навыков. <a href="#gkm">Расписание ГКМ ↓</a></p>
+   </li>
+   <li id="raids">
+    <h3>Грабь спецоперации</h3>
+    <div class="raid-rewards">
+     <div>
+      <span class="reward-art reward-stone" aria-hidden="true"></span>
+      <p><strong>Очищенный камень</strong>Больше всего «изоленты» в легендарных операциях на 3–5 звёзд.</p>
+     </div>
+     <div>
+      <span class="reward-art reward-book" aria-hidden="true"></span>
+      <p><strong>Книга навыков</strong>Смело бери вместо «изоленты». Книга повышает уровень навыков героя.</p>
+     </div>
+    </div>
+   </li>
+   <li>
+    <h3>Грабь грузовики</h3>
+    <p>Жми «Набег», только если в грузе есть <em>минимум 2 золотых фрагмента</em> или <em class="purple">фиолетовый ящик со снаряжением</em>.</p>
+   </li>
+  </ol>
+ </section>
+ <section id="gkm" aria-labelledby="gkm-title">
+  <div class="section-head"><h2 id="gkm-title">Готовность к миссии</h2></div>
+  <div class="card gkm-card">
+   <div class="gkm-clock">
+    <h3>
+     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+     6 этапов по 4 часа <span><time id="gkm-now"></time> МСК</span>
+    </h3>
+    <ol class="gkm-times" aria-label="Этапы ГКМ по московскому времени">
+     <li data-start="5">05:00–09:00</li>
+     <li data-start="9">09:00–13:00</li>
+     <li data-start="13">13:00–17:00</li>
+     <li data-start="17">17:00–21:00</li>
+     <li data-start="21">21:00–01:00</li>
+     <li data-start="1">01:00–05:00</li>
+    </ol>
+   </div>
+   <div class="gkm-details">
+    <div class="gkm-priority">
+     <h3>Какие этапы закрывать</h3>
+     <p><strong>Каждый день</strong> трать выносливость, давай опыт героям и обучай солдат в соответствующие часы ГКМ. Забирай все сундуки за эти три этапа.</p>
+     <p><strong>Если есть запас ускорений,</strong> добавь стройку или исследования. На один такой этап может уйти около 600 ускорений по 5 минут — это 50 часов. Если запаса нет, оба этапа можно пропустить.</p>
+    </div>
+    <div class="gkm-books">
+     <div class="gkm-reward">
+      <span class="reward-art reward-book" aria-hidden="true"></span>
+      <div>
+       <h3>Книги навыков героев</h3>
+       <p>В сундуках за полный этап — <strong>1 600 книг</strong>.</p>
+      </div>
+     </div>
+     <dl>
+      <div><dt>За 3 этапа</dt><dd>4&thinsp;800</dd></div>
+      <div><dt>За 4 этапа</dt><dd>6&thinsp;400</dd></div>
+      <div><dt>За все 6</dt><dd>9&thinsp;600</dd></div>
+     </dl>
+     <p>Ещё один способ добыть эти редкие книги — <a href="#raids">грабить спецоперации</a>. Понемногу их дают и в мини-событиях.</p>
+    </div>
+   </div>
+  </div>
+  <p class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>Участвуй и в других событиях. Перед тратой ресурсов сверься с <a href="#vs-week">расписанием VS →</a></span></p>
+ </section>
+ <section id="diamonds" aria-labelledby="spending-title">
+  <div class="section-head"><h2 id="spending-title">На что тратить алмазы</h2></div>
+  <ol class="spending">
+   <li><h3>VIP-статус</h3>
+    <p>Без пропуска отложи <strong class="blue"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>10 000 алмазов</strong> на месяц VIP. С пропуском статус уже включён.</p></li>
+   <li><h3>Спецоперации</h3>
+    <p>На <strong>особое обновление</strong> с 27-го уровня базы закладывай примерно <strong class="blue">1&thinsp;000–1&thinsp;500</strong> алмазов в день.</p>
+    <a class="build-link" href="#build-point-1">База ниже 27-го? Гайд по строительству →</a></li>
+   <li><h3>Грузовики</h3>
+    <p>Обновляй каждый грузовик до <strong>первого золотого</strong>. Не трать алмазы на поиск фрагмента. Лучше отложи их на завтра или на магазин VIP.</p></li>
+   <li><h3><a href="#shops-vip">Магазин VIP <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+    <p>Оставь минимум 5 000 алмазов. На излишки бери энергию, ускорения на 8 ч, 3 ч и 60 мин, затем золотые фрагменты.</p></li>
+  </ol>
+ </section>
+ <details class="planner">
+  <summary><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>Рассчитать расход алмазов</summary>
+  <p>Введи свои суммы. Для расчёта на неделю ежедневные траты повторяются семь раз.</p>
+  <div class="budget">
+   <div class="inputs">
+    <label class="money"><span>Сколько алмазов есть сейчас</span><span class="field"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><input type="text" id="wallet" maxlength="9" inputmode="numeric" placeholder="0" autocomplete="off"></span></label>
+    <div><label class="money"><span>Особое обновление спецопераций<small>Всего за день</small></span><span class="field"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><input type="text" id="so-cost" maxlength="9" inputmode="numeric" placeholder="0" autocomplete="off"></span></label></div>
+    <label class="money"><span>Грузовики<small>Всего за день</small></span><span class="field"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><input type="text" id="truck-cost" maxlength="9" inputmode="numeric" placeholder="0" autocomplete="off"></span></label>
+    <label class="money"><span>Магазин VIP<small>Всего за неделю</small></span><span class="field"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><input type="text" id="shop-cost" maxlength="9" inputmode="numeric" placeholder="0" autocomplete="off"></span></label>
+    <label class="reserve"><input type="checkbox" id="reserve" checked><span>Отложить 10 000 на VIP <small>Если есть месячный пропуск, сними галочку.</small></span></label>
+   </div>
+   <div class="totals" aria-live="polite" aria-atomic="true">
+    <div><span>На отправки за день</span><strong><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><span id="sum">0</span></strong></div>
+    <div><span>За 7 дней с магазином</span><strong><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><span id="week">0</span></strong></div>
+    <div class="balance"><span id="balance-label"><span>Остаток</span><span hidden>Не хватает</span></span><strong><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><span id="balance">—</span></strong></div>
+    <p id="explanation"><span>Введи свой запас алмазов, чтобы увидеть остаток.</span><span hidden>В расчёте отдельно отложено 10 000 на VIP.</span><span hidden>Расчёт без запаса на VIP.</span></p>
+    <button id="reset" type="button">Сбросить расчёт</button>
+   </div>
+  </div>
+ </details>
+ <a class="jump" href="#shops">Все магазины <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <a class="back-to-top" href="#taktika"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Все гайды</a>
+</section>
+<section data-group="guides" class="view article guide wing-guide" id="vedomye">
+  <header class="chapter-head">
+   <span class="art"></span><span class="army-tag">Небесный боец → План ведомого</span>
+   <h2>Ведомые</h2><p>Дроны усиливают только героев своей фракции. Начни с воинов и прокачай всех четырёх дронов до 2★.</p>
+  </header>
+  <button type="button" aria-expanded="false" class="topics-toggle"><svg aria-hidden="true" class="icon i-book"><use href="#i-book"></use></svg>В этом гайде<svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></button>
+  <h3 class="wing-title" id="topic-wings-priority">Кого качать первым</h3>
+  <div class="wing-panel">
+   <div class="wing-formation">
+    <div aria-hidden="true" class="wing-chart"><div class="wing-orbit"><span class="wing-crest"></span></div></div>
+    <ul class="wing-list">
+     <li class="wing-slot wing-up">
+     <div aria-hidden="true" class="wing-craft"><span class="wing-model"></span>
+      <span class="wing-plinth"><svg aria-hidden="true" class="icon i-wing-plane"><use href="#i-wing-plane"></use></svg></span>
+     </div>
+     <div class="wing-profile">
+      <span class="wing-glyph"><svg aria-hidden="true" class="icon i-wing-plane"><use href="#i-wing-plane"></use></svg></span>
+      <div class="wing-identity"><h4>Авангард</h4><span>Верхний</span></div>
+      <b class="wing-rank">Качай первым</b>
+      <p>Даёт щит, затем снижает входящий урон до конца боя.</p>
+     </div>
+    </li><li class="wing-slot wing-right">
+     <div aria-hidden="true" class="wing-craft"><span class="wing-model"></span>
+      <span class="wing-plinth"><svg aria-hidden="true" class="icon i-wing-armor"><use href="#i-wing-armor"></use></svg></span>
+     </div>
+     <div class="wing-profile">
+      <span class="wing-glyph"><svg aria-hidden="true" class="icon i-wing-armor"><use href="#i-wing-armor"></use></svg></span>
+      <div class="wing-identity"><h4>Оплот</h4><span>Правый</span></div>
+      <b class="wing-rank">Качай вторым</b>
+      <p>Усиливает защиту на весь бой. Особенно полезен танкам.</p>
+     </div>
+    </li><li class="wing-slot wing-down">
+     <div aria-hidden="true" class="wing-craft"><span class="wing-model"></span>
+      <span class="wing-plinth"><svg aria-hidden="true" class="icon i-wing-bullet"><use href="#i-wing-bullet"></use></svg></span>
+     </div>
+     <div class="wing-profile">
+      <span class="wing-glyph"><svg aria-hidden="true" class="icon i-wing-bullet"><use href="#i-wing-bullet"></use></svg></span>
+      <div class="wing-identity"><h4>Катаклизм</h4><span>Нижний</span></div>
+      <b class="wing-rank">После первых двух</b>
+      <p>При налёте самолёта ненадолго повышает атаку героев.</p>
+     </div>
+    </li><li class="wing-slot wing-left">
+     <div aria-hidden="true" class="wing-craft"><span class="wing-model"></span>
+      <span class="wing-plinth"><svg aria-hidden="true" class="icon i-wing-bolt"><use href="#i-wing-bolt"></use></svg></span>
+     </div>
+     <div class="wing-profile">
+      <span class="wing-glyph"><svg aria-hidden="true" class="icon i-wing-bolt"><use href="#i-wing-bolt"></use></svg></span>
+      <div class="wing-identity"><h4>Боевой клич</h4><span>Левый</span></div>
+      <b class="wing-rank">После первых двух</b>
+      <p>Во время налёта герои в тылу бьют сильнее и получают меньше урона от навыков.</p>
+     </div>
+    </li>
+    </ul>
+   </div>
+   <div class="wing-path">
+     <span aria-hidden="true" class="wing-stars">★★</span>
+     <div><h4>Дошёл до 2★ — переходи к следующему</h4><p>Нижнего и левого качай в любом порядке. Когда у всех четырёх будет по 2★, переходи к тактикам.</p></div>
+   </div>
+  </div>
+  <h3 class="wing-title" id="topic-wings-copies">Сколько нужно копий</h3>
+  <div class="wing-panel wing-upgrades">
+   <div class="wing-steps">
+    <h4>На каждую звезду</h4>
+    <ol><li data-cost="1"><span>1★</span><strong>1</strong></li><li data-cost="2"><span>2★</span><strong>2</strong></li><li data-cost="3"><span>3★</span><strong>3</strong></li><li data-cost="5"><span>4★</span><strong>5</strong></li><li data-cost="8"><span>5★</span><strong>8</strong></li></ol>
+    <p>Нужны копии того же типа и класса. Исходный дрон в расчёт не входит.</p>
+   </div>
+   <div class="wing-count">
+    <div class="wing-calc">
+     <label for="wing-start">Сейчас<span><select id="wing-start"><option value="0" selected>0★</option><option value="1">1★</option><option value="2">2★</option><option value="3">3★</option><option value="4">4★</option></select><svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></span></label><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg><label for="wing-end">Цель<span><select id="wing-end"><option value="1">1★</option><option value="2" selected>2★</option><option value="3">3★</option><option value="4">4★</option><option value="5">5★</option></select><svg aria-hidden="true" class="icon i-down"><use href="#i-down"></use></svg></span></label>
+     <label for="wing-total">Нужно копий<output id="wing-total" for="wing-start wing-end" aria-live="polite">3</output></label>
+    </div>
+    <h4>Когда идти на 5★</h4><p>На 2★ и 5★ прирост силы особенно заметен. С 2★ до 5★ уйдёт ещё 16 копий на одного дрона, поэтому оставь 5★ напоследок.</p>
+   </div>
+  </div>
+  <h3 class="wing-title" id="topic-wings-boxes">Где взять золотых дронов</h3>
+  <div class="wing-rarity">Золотые сундуки и сундуки на выбор встречаются редко. Обычно их получают за донат.</div>
+  <div class="wing-chests"><div class="wing-box wing-choose">
+       <span role="img" aria-label="Золотой сундук с надписью UR на крышке и крылатой звездой на замке" class="wing-treasure"></span>
+       <div><h4>Сундук на выбор</h4><p>Выбираешь конкретного дрона. Лучший вариант, если не хватает копий для следующей звезды.</p></div>
+      </div><div class="wing-box wing-gold">
+       <span role="img" aria-label="Золотой сундук с силуэтом дрона" class="wing-treasure"></span>
+       <div><h4>Золотой сундук</h4><p>Внутри случайный легендарный дрон. Если цены близки, бери сундук на выбор.</p></div>
+      </div><div class="wing-box wing-purple">
+       <span role="img" aria-label="Сиреневый сундук с розовым треугольным кристаллом" class="wing-treasure"></span>
+       <div><h4>Фиолетовый сундук</h4><p>Этот сундук можно получить и без доната. Шанс на золотого дрона небольшой.</p></div>
+      </div></div>
+  <h3 class="wing-title" id="topic-wings-deals">Если решишь донатить</h3>
+  <div class="wing-panel wing-deals">
+   <ol><li class="wing-offer wing-supply-offer">
+      <div class="wing-emblem">
+        <span class="wing-flag" aria-hidden="true">1</span>
+        <span class="wing-item wing-supply-art" role="img" aria-label="Золотые билеты со знаком биологической опасности"></span>
+      </div>
+      <div class="wing-offer-name"><h4>Операция снабжения</h4><span class="wing-store-path">Станция снабжения → Арсенал</span></div>
+      <p>В «Наборе припасов выжившего» за 449 ₽ лежат 16 золотых билетов. Бери его раз в день, а большой набор примерно за 5 000 ₽ — один раз за событие.</p><p>Собери 212 билетов из наборов и забери ещё 160 со шкалы наград. В «Арсенале» обменяй все 372 билета на пять дронов на выбор.</p><div class="wing-tickets">
+    <div><strong>20 + 40 + 100 = 160</strong><span>Бонусные билеты</span></div>
+    <svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
+    <div><strong>160 + 212 = 372</strong><span>Всего билетов</span></div>
+    <svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>
+    <div><strong>5</strong><span>Дронов на выбор</span></div>
+   </div>
+     </li><li class="wing-offer wing-oasis-offer">
+      <div class="wing-emblem">
+        <span class="wing-flag" aria-hidden="true">2</span>
+        <span class="wing-item wing-choose-art" role="img" aria-label="Золотой сундук с надписью UR на крышке и крылатой звездой на замке"></span>
+      </div>
+      <div class="wing-offer-name"><h4>«Оазис» и события с обликами</h4></div>
+      <p>В «Оазисе» и «Казино» бери по набору за 500 ₽ в день. В конце события обменяй накопленную валюту на сундуки на выбор.</p>
+     </li><li class="wing-offer wing-daily-offer">
+      <div class="wing-emblem">
+        <span class="wing-flag" aria-hidden="true">3</span>
+        <span class="wing-item wing-purple-art" role="img" aria-label="Сиреневый сундук с розовым треугольным кристаллом"></span>
+      </div>
+      <div class="wing-offer-name"><h4>Ежедневный набор ведомого истребителя</h4><span class="wing-store-path">Магазин → Выгодные ежедневные предложения</span></div>
+      <p>В наборе за 449 ₽ один фиолетовый сундук. Следующие наборы стоят примерно 900 ₽, 1 700 ₽ и дороже. Золотой дрон не гарантирован.</p>
+     </li></ol>
+   <p>Перед покупкой сверь цены, билеты и награды в текущем событии.</p>
+  </div>
+  <a class="back-to-top" href="#taktika"><svg aria-hidden="true" class="icon i-forward"><use href="#i-forward"></use></svg>Все гайды</a>
 </section>
 <article id="raspisanie" class="view article train-page" data-group="train">
 <header class="chapter-head"><span class="express-art"></span><h2>Поезд альянса</h2><p>Узнай, кто ведёт поезд, кому досталось место VIP и в какой день ты едешь.</p></header>
@@ -778,11 +1347,14 @@
 <a href="#alliance" data-quick="alliance"><svg aria-hidden="true" class="icon i-crown"><use href="#i-crown"></use></svg>Альянс</a>
 </div>
 <script type="application/json" id="gear-guide-data">{"intro":"Вероятны ситуации, когда у вас не будет в отряде перечисленных ниже героев, но тем не менее прокачивать снаряжение нужно в том же порядке, просто героям которые заменяют отсутствующих, так как рано или поздно вы раздобудете всех нужных воинов или тактиков.","warriors":[{"type":"steps","items":[{"hero":"Монро","actions":[{"gear":"пушка","target":"20лвл"},{"gear":"прицел","target":"20лвл"}]},{"hero":"Дирк","actions":[{"gear":"броник","target":"20лвл"}]},{"hero":"Арнольд","actions":[{"gear":"броник","target":"20 лвл"}]},{"hero":"Дирк","actions":[{"gear":"шлем","target":"20лвл"}]},{"hero":"Арнольд","actions":[{"gear":"шлем","target":"20лвл"}]},{"hero":"Люциан","actions":[{"gear":"пушка","target":"20 лвл"},{"gear":"броник","target":"20 лвл"}]},{"hero":"Картер","actions":[{"gear":"пушка","target":"10лвл"},{"gear":"прицел","target":"10лвл"},{"gear":"броник","target":"10лвл"},{"gear":"шлем","target":"10лвл"}]},{"hero":"Монро","actions":[{"gear":"броник","target":"20лвл"},{"gear":"шлем","target":"20лвл"}]},{"hero":"Дирк","actions":[{"gear":"прицел","target":"20лвл"}]},{"hero":"Арнольд","actions":[{"gear":"прицел","target":"20 лвл"}]},{"hero":"Люциан","actions":[{"gear":"прицел","target":"20 лвл"},{"gear":"шлем","target":"20 лвл"}]}],"label":"Базовая расстановка – до 20 уровня","start":1,"end":11},{"type":"steps","items":[{"hero":"Монро","actions":[{"gear":"пушка","target":"40лвл"}]},{"hero":"Дирк","actions":[{"gear":"броник","target":"40лвл"}]},{"hero":"Арнольд","actions":[{"gear":"броник","target":"40 лвл"}]},{"hero":"Монро","actions":[{"gear":"прицел","target":"40лвл"}]},{"hero":"Дирк","actions":[{"gear":"шлем","target":"40лвл"}]},{"hero":"Арнольд","actions":[{"gear":"шлем","target":"40 лвл"}]},{"hero":"Картер","actions":[{"gear":"пушка","target":"20лвл"},{"gear":"прицел","target":"20лвл"},{"gear":"броник","target":"20лвл"},{"gear":"шлем","target":"20лвл"}]}],"label":"Подъём ключевого снаряжения – до 40 уровня","start":12,"end":18},{"type":"steps","items":[{"hero":"Монро","actions":[{"gear":"пушка","target":"2 звезды"},{"gear":"броник","target":"40лвл"},{"gear":"шлем","target":"40 лвл"}]},{"hero":"Дирк","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"40 лвл"},{"gear":"прицел","target":"40лвл"}]},{"hero":"Арнольд","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"40 лвл"},{"gear":"прицел","target":"40лвл"}]},{"hero":"Люциан","actions":[{"gear":"пушка","target":"40 лвл"},{"gear":"броник","target":"40 лвл"},{"gear":"прицел","target":"40 лвл"},{"gear":"шлем","target":"40 лвл"}]},{"hero":"Дирк","actions":[{"gear":"шлем","target":"2 звезды"}]},{"hero":"Арнольд","actions":[{"gear":"шлем","target":"2 звезды"}]},{"hero":"Монро","actions":[{"gear":"пушка","target":"4 звезды"}]},{"hero":"Картер","actions":[{"gear":"пушка","target":"40лвл"},{"gear":"прицел","target":"40лвл"},{"gear":"броник","target":"40лвл"},{"gear":"шлем","target":"40лвл"}]}],"label":"Первые звёзды + добивка 40 уровня","start":19,"end":26},{"type":"switch","text":"На этом этапе лучше переходить качать тактиков (ссылка на гайд снаряжения для тактиков) или же прокачивать воинов далее:","label":"Точка выбора"},{"type":"steps","items":[{"hero":"Монро","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Люциан","actions":[{"gear":"пушка","target":"2 звезды"}]},{"hero":"Дирк","actions":[{"gear":"броник","target":"4 звезды"}]},{"hero":"Арнольд","actions":[{"gear":"броник","target":"4 звезды"}]},{"hero":"Дирк","actions":[{"gear":"шлем","target":"4 звезды"}]},{"hero":"Арнольд","actions":[{"gear":"шлем","target":"4 звезды"}]},{"hero":"Монро","actions":[{"gear":"прицел","target":"4 звезды"}]},{"hero":"Люциан","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Монро","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"2 звезды"}]},{"hero":"Дирк","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Арнольд","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Люциан","actions":[{"gear":"пушка","target":"4 звезды"},{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"2 звезды"}]}],"label":"Продолжение после точки перехода","start":27,"end":38}],"tacticians":[{"type":"steps","items":[{"hero":"Лия","actions":[{"gear":"пушка","target":"20лвл"},{"gear":"прицел","target":"20лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"броник","target":"20лвл"}]},{"hero":"Бекка","actions":[{"gear":"броник","target":"20 лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"шлем","target":"20лвл"}]},{"hero":"Бекка","actions":[{"gear":"шлем","target":"20лвл"}]},{"hero":"Сайлас","actions":[{"gear":"пушка","target":"20 лвл"},{"gear":"броник","target":"20 лвл"}]},{"hero":"Катя","actions":[{"gear":"пушка","target":"10лвл"},{"gear":"прицел","target":"10лвл"},{"gear":"броник","target":"10лвл"},{"gear":"шлем","target":"10лвл"}]},{"hero":"Лия","actions":[{"gear":"броник","target":"20лвл"},{"gear":"шлем","target":"20лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"прицел","target":"20лвл"}]},{"hero":"Бекка","actions":[{"gear":"прицел","target":"20 лвл"}]},{"hero":"Сайлас","actions":[{"gear":"прицел","target":"20 лвл"},{"gear":"шлем","target":"20 лвл"}]}],"label":"Базовая расстановка – до 20 уровня","start":1,"end":11},{"type":"steps","items":[{"hero":"Лия","actions":[{"gear":"пушка","target":"40лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"броник","target":"40лвл"}]},{"hero":"Бекка","actions":[{"gear":"броник","target":"40 лвл"}]},{"hero":"Лия","actions":[{"gear":"прицел","target":"40лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"шлем","target":"40лвл"}]},{"hero":"Бекка","actions":[{"gear":"шлем","target":"40 лвл"}]},{"hero":"Катя","actions":[{"gear":"пушка","target":"20лвл"},{"gear":"прицел","target":"20лвл"},{"gear":"броник","target":"20лвл"},{"gear":"шлем","target":"20лвл"}]}],"label":"Подъём ключевого снаряжения – до 40 уровня","start":12,"end":18},{"type":"steps","items":[{"hero":"Лия","actions":[{"gear":"пушка","target":"2 звезды"},{"gear":"броник","target":"40лвл"},{"gear":"шлем","target":"40 лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"40 лвл"},{"gear":"прицел","target":"40лвл"}]},{"hero":"Бекка","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"40 лвл"},{"gear":"прицел","target":"40лвл"}]},{"hero":"Катя","actions":[{"gear":"пушка","target":"40 лвл"},{"gear":"броник","target":"40 лвл"},{"gear":"прицел","target":"40 лвл"},{"gear":"шлем","target":"40 лвл"}]},{"hero":"Вирджилио","actions":[{"gear":"шлем","target":"2 звезды"}]},{"hero":"Бекка","actions":[{"gear":"шлем","target":"2 звезды"}]},{"hero":"Лия","actions":[{"gear":"пушка","target":"4 звезды"}]},{"hero":"Сайлас","actions":[{"gear":"пушка","target":"40лвл"},{"gear":"прицел","target":"40лвл"},{"gear":"броник","target":"40лвл"},{"gear":"шлем","target":"40лвл"}]}],"label":"Первые звёзды + добивка 40 уровня","start":19,"end":26},{"type":"switch","text":"На этом этапе лучше переходить качать воинов (ссылка на гайд снаряжения для воинов) или же прокачивать тактиков далее:","label":"Точка выбора"},{"type":"steps","items":[{"hero":"Лия","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Катя","actions":[{"gear":"пушка","target":"2 звезды"}]},{"hero":"Вирджилио","actions":[{"gear":"броник","target":"4 звезды"}]},{"hero":"Бекка","actions":[{"gear":"броник","target":"4 звезды"}]},{"hero":"Вирджилио","actions":[{"gear":"шлем","target":"4 звезды"}]},{"hero":"Бекка","actions":[{"gear":"шлем","target":"4 звезды"}]},{"hero":"Лия","actions":[{"gear":"прицел","target":"4 звезды"}]},{"hero":"Катя","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Сайлас","actions":[{"gear":"пушка","target":"2 звезды"},{"gear":"прицел","target":"2 звезды"}]},{"hero":"Лия","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"2 звезды"}]},{"hero":"Вирджилио","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Бекка","actions":[{"gear":"прицел","target":"2 звезды"}]},{"hero":"Катя","actions":[{"gear":"пушка","target":"4 звезды"},{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"2 звезды"}]},{"hero":"Сайлас","actions":[{"gear":"броник","target":"2 звезды"},{"gear":"шлем","target":"2 звезды"}]}],"label":"Продолжение после точки перехода","start":27,"end":40}],"images":{"Монро.png":"images/gear/monroe.webp?v=c92eca106491","Дирк.png":"images/gear/dirk.webp?v=fa9b7bfb5848","Арнольд.png":"images/gear/arnold.webp?v=92df68d23626","Люциан.png":"images/gear/lucian.webp?v=d1994387ca73","Картер.png":"images/gear/carter.webp?v=05e4a35aad29","Лия.png":"images/gear/leah.webp?v=ad598abc10be","Вирджилио.png":"images/gear/virgilio.webp?v=c8ac8bc80f01","Бекка.png":"images/gear/becca.webp?v=a25763716c05","Сайлас.png":"images/gear/silas.webp?v=0cf165187756","Катя.png":"images/gear/katya.webp?v=7ca56f883b0c","пушка.png":"images/gear/gun.webp?v=e3bfcb384833","прицел.png":"images/gear/scope.webp?v=868a174fd320","броник.png":"images/gear/armor.webp?v=5e7cf37df226","шлем.png":"images/gear/helmet.webp?v=31f46dc95f46","пушка_40лвл.png":"images/gear/gun40.webp?v=0a02c8ce9c0a","прицел_40лвл.png":"images/gear/scope40.webp?v=ad6f40798d97","броник_40лвл.png":"images/gear/armor40.webp?v=0b58c68944d8","шлем_40лвл.png":"images/gear/helmet40.webp?v=ef54d7cf6b68","пушка_со_звездами.png":"images/gear/gun-stars.webp?v=ed957894aa06","пушка_10лвл.png":"images/gear/gun10.webp?v=b8541a921f4e","пушка_20лвл.png":"images/gear/gun20.webp?v=1ad4b47fa776","прицел_10лвл.png":"images/gear/scope10.webp?v=825c211b4187","прицел_20лвл.png":"images/gear/scope20.webp?v=6e7f7f2cee8b","броник_10лвл.png":"images/gear/armor10.webp?v=d57715b37403","броник_20лвл.png":"images/gear/armor20.webp?v=73b3adb13771","шлем_10лвл.png":"images/gear/helmet10.webp?v=71f05d18a11d","шлем_20лвл.png":"images/gear/helmet20.webp?v=1538f1867bc3"}}</script>
-<script type="application/json" id="language-data">{"ru":"languages/ru.json?v=a6096cafa714","en":"languages/en.json?v=b7efccfe92b5","es":"languages/es.json?v=5f71752cd59a","tr":"languages/tr.json?v=fe4edfca23da"}</script>
+<script type="application/json" id="language-data">{"ru":"languages/ru.json?v=9d35f55697b5","en":"languages/en.json?v=9cd89afda04b","es":"languages/es.json?v=0e092c0f26c1","tr":"languages/tr.json?v=a23505cb36fa"}</script>
 <script defer src="js/gear.js?v=b97c4b674ced"></script>
 <script defer src="js/calendar.js?v=d7cc91fcc744"></script>
-<script defer src="js/navigation.js?v=6e55f0680b1f"></script>
+<script defer src="js/navigation.js?v=bfe47dcf7f16"></script>
 <script defer src="js/language.js?v=ac3266c54445"></script>
 <script defer src="js/effects.js?v=8c241a462c5f"></script>
+<script defer src="js/resources.js?v=f4bcbf771ca6"></script>
+<script defer src="js/troops.js?v=22665cf082b8"></script>
+<script defer src="js/drones.js?v=f11c86548d2f"></script>
 </body>
 </html>

@@ -11,8 +11,9 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS = ('fonts', 'main', 'guides', 'season', 'leadership', 'navigation', 'kingdom', 'reader', 'mobile')
-JS = ('gear', 'calendar', 'navigation', 'language', 'effects')
+CSS = ('fonts', 'main', 'guides', 'season', 'leadership', 'navigation', 'kingdom', 'reader', 'mobile',
+       'catalog', 'resources', 'daily', 'alliance', 'vip', 'trials', 'honor', 'troops', 'drones')
+JS = ('gear', 'calendar', 'navigation', 'language', 'effects', 'resources', 'troops', 'drones')
 DAYS = 'Понедельник Вторник Среда Четверг Пятница Суббота Воскресенье'.split()
 CLASSES = 'monday tuesday wednesday thursday friday weekend weekend'.split()
 CURRENT = 'backup/index.html'
@@ -93,7 +94,7 @@ def guide_views():
         theme = guide['theme']
         links.append(f'<a href="#{slug}">{icon}{title}</a>')
         cards.append(f'<a href="#{slug}" class="chapter {theme}">\n'
-                     f'<span class="art"></span><span class="chapter-copy"><strong>{title}</strong>'
+                     f'<span class="art"><span class="painting"></span></span><span class="chapter-copy"><strong>{title}</strong>'
                      f'<small>{description}</small></span>' + '{{icon:forward}}\n</a>')
     return {'guide_links': '\n'.join(links), 'guide_cards': '\n'.join(cards),
             'guide_sections': '\n'.join(sections)}
@@ -172,7 +173,7 @@ def render(page, fields, locales, offline):
         for license_file in sorted((ROOT / 'fonts').glob('*-OFL.txt')):
             styles.append('<!--\n' + license_file.read_text(encoding='utf-8') + '\n-->')
     # Expand only template image tags, never arbitrary player or news text.
-    page = re.sub(r'src="(images/[^"]+)"', lambda m: 'src="' + url(m[1], offline) + '"', page)
+    page = re.sub(r'(src|srcset)="(images/[^"]+)"', lambda m: m[1] + '="' + url(m[2], offline) + '"', page)
     return fill(page, dict(fields, favicon=url('images/alliance/favicon.png', offline),
                            styles='\n'.join(styles), gear=inline_json(gear),
                            languages=inline_json(languages),

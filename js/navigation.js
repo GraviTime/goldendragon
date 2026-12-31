@@ -6,10 +6,10 @@
   const folders = all('.nav-folder button');
   const views = all('.view');
   const home = $('#home');
-  const chapters = all('.chapter');
+  const chapters = all('a.chapter');
   const dialog = $('#search-box');
   const search = $('input', dialog);
-  const topics = '.hero-section-title,.build-section-title,.soldier-section-title';
+  const topics = '.hero-section-title,.build-section-title,.soldier-section-title,.wing-title';
   const topicButtons = all('.topics-toggle');
   for (const button of topicButtons) {
     button.addEventListener('click', () => {
@@ -52,6 +52,18 @@
   window.addEventListener('resize', updateProgress);
   new ResizeObserver(updateProgress).observe(document.body);
 
+  function selectStore(target) {
+    const store = target?.closest('[data-store]')?.dataset.store || 'alliance';
+    for (const link of all('[data-pick]')) {
+      if (link.dataset.pick === store) link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+    }
+    for (const panel of all('[data-store]')) panel.hidden = panel.dataset.store !== store;
+    for (const label of all('[data-frequency]')) {
+      label.hidden = label.dataset.frequency !== (store === 'honor' ? 'monthly' : 'weekly');
+    }
+  }
+
   // All pages are in the HTML so the original fragment links also work offline.
   function route() {
     setMenu(false);
@@ -59,6 +71,7 @@
     topicButtons.forEach(button => button.setAttribute('aria-expanded','false'));
     const id = location.hash.slice(1);
     const target = document.getElementById(id);
+    const wasInShop = view?.id === 'shops';
     view = target?.closest('.view') || home;
     const group = id === 'taktika' ? 'guides' : view.dataset.group;
     document.body.classList.toggle('in-reader', view !== home);
@@ -71,6 +84,7 @@
       if (a.hash === '#' + (id || 'home')) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
+    if (view.id === 'shops') selectStore(target);
     if (group === 'train') {
       const passengers = id === 'passengers';
       $('#vip').hidden = passengers;
@@ -85,10 +99,13 @@
       $('.gear-role-tab[data-role=' + target.dataset.panel + ']').click();
     }
     const anchor = target?.closest('.view') && target !== view && !['vip','passengers'].includes(id);
-    const shown = anchor ? target : view;
+    const shopTab = view.id === 'shops' && (target.matches('[data-store]') || (wasInShop && target === view));
+    const shown = shopTab ? $('.stores') : anchor ? target : view;
     shown.tabIndex = -1;
     shown.focus({preventScroll:true});
-    if (anchor) shown.scrollIntoView({block:'start',behavior:'instant'});
+    if (shopTab && wasInShop && shown.getBoundingClientRect().top >= nav.offsetHeight) {
+      $('.stores [aria-current]').focus({preventScroll:true});
+    } else if (anchor || shopTab) shown.scrollIntoView({block:'start',behavior:'instant'});
     else window.scrollTo({top:0,behavior:'instant'});
     updateProgress();
   }
@@ -146,6 +163,9 @@
       const name = $('strong',card).textContent;
       add(guide,name,guide.textContent);
       if (search.value.trim()) {
+        for (const panel of all('[data-store][id]',guide)) {
+          add(panel,$('h2',panel).textContent,panel.textContent,name);
+        }
         for (const heading of all(topics + ',.gear-role-panel',guide)) {
           const label = heading.matches('.gear-role-panel') ? $('h3',heading).textContent : heading.textContent;
           add(heading,label,heading.textContent,name);
@@ -217,6 +237,7 @@
     if (location.hash === initial && !dialog.open && !nav.classList.contains('menu-open')) {
       const target = document.getElementById(initial.slice(1));
       if (target === view || target?.matches('#vip,#passengers')) window.scrollTo(0,0);
+      else if (target?.matches('[data-store]')) $('.stores').scrollIntoView({block:'start'});
       else if (target?.closest('.view')) target.scrollIntoView({block:'start'});
     }
   }, {once:true});

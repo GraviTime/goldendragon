@@ -1,0 +1,120 @@
+<section id="daily" class="view guide resource-guide" data-group="guides" data-page="daily" aria-labelledby="title-daily">
+ <div class="cover">
+  <picture><source media="(max-width:740px)" srcset="images/kingdom/dragon-compact.webp"><img class="goods-art" loading="lazy" src="images/kingdom/dragon.webp" alt=""></picture>
+  <span class="kicker">{{text:daily_base}}</span>
+  <h1 id="title-daily">{{text:tile_day}}</h1>
+  <a class="gem-jump" href="#diamonds"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>{{text:daily_spending}}<svg aria-hidden="true"><use href="#chevron"/></svg></a>
+ </div>
+ <section aria-labelledby="top-five">
+  <div class="section-head"><h2 id="top-five">{{text:daily_top}}</h2></div>
+  <ol class="card daily-actions">
+   <li>
+    <h3>{{text:daily_send_ops}}</h3>
+    <p>{{text:daily_press}}<em>{{text:daily_refresh}}</em>{{text:daily_send_all}}</p>
+   </li>
+   <li>
+    <h3>{{text:daily_send_trucks}}</h3>
+    <p>{{text:daily_got}} <em>{{text:daily_gold_truck}}</em> {{text:daily_go}} <span style="white-space:nowrap">{{text:daily_rolls}}</span>{{text:daily_trip}}</p>
+   </li>
+   <li>
+    <h3>{{text:daily_finish}}</h3>
+    <p>{{text:daily_favor}} <em>{{text:daily_three_tasks}}</em>{{text:daily_three_books}} <a href="#gkm">{{text:daily_schedule}}</a></p>
+   </li>
+   <li id="raids">
+    <h3>{{text:daily_raid_ops}}</h3>
+    <div class="raid-rewards">
+     <div>
+      <span class="reward-art reward-stone" aria-hidden="true"></span>
+      <p><strong>{{text:daily_stone}}</strong>{{text:daily_legendary}}</p>
+     </div>
+     <div>
+      <span class="reward-art reward-book" aria-hidden="true"></span>
+      <p><strong>{{text:daily_book}}</strong>{{text:daily_book_desc}}</p>
+     </div>
+    </div>
+   </li>
+   <li>
+    <h3>{{text:daily_raid_trucks}}</h3>
+    <p>{{text:daily_condition}} <em>{{text:daily_two_shards}}</em> {{text:daily_or}} <em class="purple">{{text:daily_purple_gear}}</em>.</p>
+   </li>
+  </ol>
+ </section>
+ <section id="gkm" aria-labelledby="gkm-title">
+  <div class="section-head"><h2 id="gkm-title">{{text:daily_stages}}</h2></div>
+  <div class="card gkm-card">
+   <div class="gkm-clock">
+    <h3>
+     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+     {{text:daily_times}} <span><time id="gkm-now"></time> {{text:daily_moscow}}</span>
+    </h3>
+    <ol class="gkm-times" aria-label="{{text:daily_msk_label}}">
+     <li data-start="5">05:00–09:00</li>
+     <li data-start="9">09:00–13:00</li>
+     <li data-start="13">13:00–17:00</li>
+     <li data-start="17">17:00–21:00</li>
+     <li data-start="21">21:00–01:00</li>
+     <li data-start="1">01:00–05:00</li>
+    </ol>
+   </div>
+   <div class="gkm-details">
+    <div class="gkm-priority">
+     <h3>{{text:daily_which}}</h3>
+     <p><strong>{{text:daily_every_day}}</strong> {{text:daily_three_details}}</p>
+     <p><strong>{{text:daily_if_spare}}</strong> {{text:daily_extra_tasks}}</p>
+    </div>
+    <div class="gkm-books">
+     <div class="gkm-reward">
+      <span class="reward-art reward-book" aria-hidden="true"></span>
+      <div>
+       <h3>{{text:daily_hero_books}}</h3>
+       <p>{{text:daily_full_stage}} <strong>{{text:daily_books}}</strong>.</p>
+      </div>
+     </div>
+     <dl>
+      <div><dt>{{text:daily_for_three}}</dt><dd>4&thinsp;800</dd></div>
+      <div><dt>{{text:daily_for_four}}</dt><dd>6&thinsp;400</dd></div>
+      <div><dt>{{text:daily_for_six}}</dt><dd>9&thinsp;600</dd></div>
+     </dl>
+     <p>{{text:daily_another}} <a href="#raids">{{text:daily_raids}}</a>{{text:daily_mini}}</p>
+    </div>
+   </div>
+  </div>
+  <p class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>{{text:daily_events}} <a href="#vs-week">{{text:daily_vs}}</a></span></p>
+ </section>
+ <section id="diamonds" aria-labelledby="spending-title">
+  <div class="section-head"><h2 id="spending-title">{{text:daily_spending}}</h2></div>
+  <ol class="spending">
+   <li><h3>{{text:daily_vip_status}}</h3>
+    <p>{{text:daily_without}} <strong class="blue"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>{{text:daily_vip_cost}}</strong> {{text:daily_month}}</p></li>
+   <li><h3>{{text:daily_ops}}</h3>
+    <p>{{text:daily_for}} <strong>{{text:daily_special}}</strong> {{text:daily_level}} <strong class="blue">1&thinsp;000–1&thinsp;500</strong> {{text:daily_per_day}}</p>
+    <a class="build-link" href="#build-point-1">{{text:daily_build}}</a></li>
+   <li><h3>{{text:daily_trucks}}</h3>
+    <p>{{text:daily_reroll}} <strong>{{text:daily_first_gold}}</strong>{{text:daily_tomorrow}}</p></li>
+   <li><h3><a href="#shops-vip">{{text:shop_vip_name}} <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+    <p>{{text:daily_keep}}</p></li>
+  </ol>
+ </section>
+ <details class="planner">
+  <summary><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>{{text:daily_planner}}</summary>
+  <p>{{text:daily_explain}}</p>
+  <div class="budget">
+   <div class="inputs">
+    <label class="money"><span>{{text:daily_wallet}}</span><span class="field"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><input type="text" id="wallet" maxlength="9" inputmode="numeric" placeholder="0" autocomplete="off"></span></label>
+    <div><label class="money"><span>{{text:daily_refresh_ops}}<small>{{text:daily_day_total}}</small></span><span class="field"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><input type="text" id="so-cost" maxlength="9" inputmode="numeric" placeholder="0" autocomplete="off"></span></label></div>
+    <label class="money"><span>{{text:daily_trucks}}<small>{{text:daily_day_total}}</small></span><span class="field"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><input type="text" id="truck-cost" maxlength="9" inputmode="numeric" placeholder="0" autocomplete="off"></span></label>
+    <label class="money"><span>{{text:shop_vip_name}}<small>{{text:daily_week_total}}</small></span><span class="field"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><input type="text" id="shop-cost" maxlength="9" inputmode="numeric" placeholder="0" autocomplete="off"></span></label>
+    <label class="reserve"><input type="checkbox" id="reserve" checked><span>{{text:daily_set_aside}} <small>{{text:daily_uncheck}}</small></span></label>
+   </div>
+   <div class="totals" aria-live="polite" aria-atomic="true">
+    <div><span>{{text:daily_dispatch}}</span><strong><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><span id="sum">0</span></strong></div>
+    <div><span>{{text:daily_week_cost}}</span><strong><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><span id="week">0</span></strong></div>
+    <div class="balance"><span id="balance-label"><span>{{text:daily_left}}</span><span hidden>{{text:daily_short}}</span></span><strong><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><span id="balance">—</span></strong></div>
+    <p id="explanation"><span>{{text:daily_enter}}</span><span hidden>{{text:daily_renewal}}</span><span hidden>{{text:daily_no_renewal}}</span></p>
+    <button id="reset" type="button">{{text:daily_reset}}</button>
+   </div>
+  </div>
+ </details>
+ <a class="jump" href="#shops">{{text:daily_all_stores}} <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <a class="back-to-top" href="#taktika">{{icon:forward}}{{text:all_guides}}</a>
+</section>

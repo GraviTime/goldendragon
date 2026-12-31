@@ -97,7 +97,7 @@ def open_section(page, slug):
     page.wait_for_function('slug => !!document.getElementById(slug).offsetWidth', arg=slug)
 
 
-def check_navigation(page):
+def check_navigation(page, archived=False):
     assert page.locator('.hero .action').count() == 0
     if page.locator('.quick-bar').is_visible():
         page.locator('.quick-bar [data-quick="guides"]').click()
@@ -107,8 +107,10 @@ def check_navigation(page):
         page.locator('[aria-controls="guide-links"]').click()
         page.locator('#guide-links a[href="#taktika"]').click()
     page.wait_for_function("location.hash === '#taktika'")
+    expected = (page.locator('.view.guide').evaluate_all('nodes => nodes.map(n => n.id)')
+                if archived else list(data('data/guides')))
     for selector in ('.chapters a', '#guide-links a:not([href="#taktika"])', '.view.guide'):
-        assert page.locator(selector).evaluate_all('nodes => nodes.map(n => n.id || n.hash.slice(1))') == list(data('data/guides'))
+        assert page.locator(selector).evaluate_all('nodes => nodes.map(n => n.id || n.hash.slice(1))') == expected
     page.locator('a.chapter.heroes').click()
     page.locator('#geroi').wait_for()
     topics = page.locator('#geroi .topics-toggle')
@@ -127,6 +129,51 @@ def check_navigation(page):
     page.locator('[aria-controls="guide-links"]').click()
     page.locator('#guide-links a[href="#snaryazhenie"]').click()
     page.wait_for_function("location.hash === '#snaryazhenie'")
+
+
+def check_new_guides(page):
+    open_section(page, 'taktika')
+    page.locator('.chapters a[href="#shops"]').click()
+    page.locator('#shops').wait_for()
+    for store in ('honor', 'trials', 'alliance', 'vip'):
+        page.locator(f'.stores a[data-pick="{store}"]').click()
+        page.locator(f'[data-store="{store}"]').wait_for()
+        assert page.locator('[data-store]:visible').count() == 1
+        assert page.locator('.stores [aria-current]').get_attribute('data-pick') == store
+        expected = 'monthly' if store == 'honor' else 'weekly'
+        assert page.locator('[data-frequency]:visible').get_attribute('data-frequency') == expected
+    page.fill('#vip-wallet', '14500')
+    assert page.locator('#vip-spend').text_content() == '4\u202f500'
+    page.select_option('#vip-hold', '5000')
+    assert page.locator('#vip-spend').text_content() == '9\u202f500'
+
+    open_section(page, 'daily')
+    assert page.locator('.gkm-times li[aria-current="time"]').count() == 1
+    page.locator('#daily .planner').evaluate('el => el.open = true')
+    for control, value in [('wallet', 25000), ('so-cost', 1000), ('truck-cost', 200), ('shop-cost', 1200)]:
+        page.fill('#' + control, str(value))
+    assert page.locator('#sum').text_content() == '1\u202f200'
+    assert page.locator('#week').text_content() == '9\u202f600'
+    assert page.locator('#balance').text_content() == '5\u202f400'
+    page.fill('#wallet', '5000')
+    assert page.locator('#daily .balance.short').count() == 1
+    page.click('#reset')
+    assert page.locator('#balance').text_content() == '—'
+
+    open_section(page, 'vedomye')
+    page.select_option('#wing-end', '5')
+    page.select_option('#wing-start', '2')
+    assert page.locator('#wing-total').text_content() == '16'
+    open_section(page, 'soldaty')
+    page.click('[data-goal="10"]')
+    ranks = page.locator('.army-plan:visible .unit-lvl').evaluate_all(
+        'els => els.slice(-3).map(el => el.lastChild.textContent)')
+    assert ranks == ['24–26', '27–29', '30']
+    for photo in ('.camp-photo', '.rank-atlas button:last-child'):
+        page.locator('#soldaty ' + photo).click()
+        page.locator('.army-viewer[open] img').evaluate('el => el.decode()')
+        page.keyboard.press('Escape')
+        assert not page.locator('.army-viewer').is_visible()
 
 
 def check_train(page, check_title):
@@ -233,7 +280,7 @@ def check_page(browser, base, backup, width):
         check_data(page, rows)
     if modern:
         check_train(page, check_title=backup != 'previous')
-        check_navigation(page)
+        check_navigation(page, archived=backup == "previous")
     else:
         page.locator('#snaryazhenie .gear-guide-summary').click()
     for role in ('tacticians', 'warriors'):
@@ -248,6 +295,7 @@ def check_page(browser, base, backup, width):
         getComputedStyle(el).backgroundImage !== 'none')''')
     check_images(page)
     if modern and backup != 'previous':
+        check_new_guides(page)
         assert page.evaluate("""() => {
             const marks = document.querySelectorAll('.nav-logo,.cover-mark img,.signet img');
             return marks.length === 3 && [...marks].every(img =>
@@ -272,8 +320,10 @@ def check_page(browser, base, backup, width):
         if backup != 'previous':
             check_data(page, rows)
         if modern:
+            guides = () if backup == 'previous' else (
+                'shops', 'shops-vip', 'shops-trials', 'shops-honor', 'daily', 'vedomye')
             for section in ('home', 'geroi', 'snaryazhenie', 'stroitelstvo', 'soldaty',
-                            'alliance', 'ustav', 'vs-week', 'season-1', 'passengers', 'vip'):
+                            'alliance', 'ustav', 'vs-week', 'season-1', 'passengers', 'vip') + guides:
                 open_section(page, section)
                 if section == 'home':
                     assert page.locator('.regalia h1').inner_text() == 'Golden Dragon'

@@ -2,5 +2,8 @@
   "geroi":        {"section": "heroes",       "theme": "heroes", "icon": "crown",  "title": "heroes",       "description": "heroes_desc"},
   "snaryazhenie": {"section": "gear",         "theme": "gear",   "icon": "sword",  "title": "gear",         "description": "gear_desc"},
   "stroitelstvo": {"section": "construction", "theme": "city",   "icon": "castle", "title": "construction", "description": "city_desc"},
-  "soldaty":      {"section": "troops",       "theme": "army",   "icon": "shield", "title": "troops",       "description": "army_desc"}
+  "soldaty":      {"section": "troops",       "theme": "army",   "icon": "shield", "title": "troops",       "description": "army_desc"},
+  "shops":        {"section": "shops",        "theme": "treasury", "icon": "shop",   "title": "tile_shops", "description": "tile_shops_sub"},
+  "daily":        {"section": "daily",        "theme": "sunrise",  "icon": "day",    "title": "tile_day",   "description": "tile_day_sub"},
+  "vedomye":      {"section": "drones",       "theme": "wingmen",  "icon": "escort", "title": "tile_fly",   "description": "wing_caption"}
 }

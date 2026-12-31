@@ -1,0 +1,58 @@
+/* Trial store */
+.resource-guide .trials-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
+  --pad:22px;--icon:80px
+}
+.resource-guide .trials-grid .card{isolation:isolate;border-color:var(--rim)}
+.resource-guide .trials-first{
+  --rim:#3a5146;--ink:#b6efc8;--shade:#162b24;
+  --art:url('../images/kingdom/treasure-dawn.webp');
+  --position:center 15%;
+}
+.resource-guide .trials-skip{
+  --rim:#604039;--ink:#ffb69e;--shade:#361f1d;
+  --art:url('../images/kingdom/gear.webp');
+  --position:center 38%;
+}
+.resource-guide .trials-grid h3{
+  display:flex;align-items:center;gap:12px;isolation:isolate;position:relative;
+  min-height:86px;padding:15px var(--pad);border-bottom:1px solid var(--rim);
+  background:var(--shade);color:var(--ink);font-size:19px;text-shadow:0 2px 6px #000b
+}
+.resource-guide .trials-grid h3::before{
+  content:'';position:absolute;inset:0 0 0 25%;z-index:-1;
+  background:linear-gradient(90deg,var(--shade) 2%,transparent 94%),var(--art) var(--position)/cover no-repeat;
+  opacity:.82
+}
+.resource-guide .trials-grid h3 svg{width:24px;height:24px;flex:none}
+.resource-guide .trials-grid .goods{padding-inline:var(--pad)}
+.resource-guide .trials-grid li{gap:20px;min-height:calc(var(--icon) + 32px)}
+.resource-guide .trials-grid .goods strong{font-size:17px}
+.resource-guide .trials-grid .loot{
+  width:var(--icon);height:var(--icon);background-image:url('../images/guides/trials.webp');
+  background-size:200% 200%;--x:0%;--y:0%
+}
+.resource-guide .trials-grid .trials-speed,.resource-guide .trials-grid .trials-materials{--x:100%}
+.resource-guide .trials-grid .trials-chip,.resource-guide .trials-grid .trials-materials{--y:100%}
+@media(max-width:1050px){
+  .resource-guide .trials-grid{--pad:16px;--icon:66px;gap:14px}
+  .resource-guide .trials-grid li{gap:14px}
+  .resource-guide .trials-grid h3{min-height:74px;font-size:17px;gap:9px}
+  .resource-guide .trials-grid .goods strong{font-size:16px}
+}
+@media(max-width:800px){
+  .resource-guide .trials-grid{grid-template-columns:1fr;--icon:58px}
+  .resource-guide .trials-grid h3{min-height:60px;padding-block:12px}
+  .resource-guide .trials-grid h3 svg{width:20px;height:20px}
+  .resource-guide .trials-grid li{min-height:calc(var(--icon) + 19px);padding-block:8px;gap:12px}
+}
+@media(max-width:460px){
+  .resource-guide .trials-grid{--pad:13px;--icon:52px}
+  .resource-guide .trials-grid h3{font-size:16px;min-height:56px;gap:7px}
+  .resource-guide .trials-grid h3::before{inset-inline-start:32%;opacity:.65}
+  .resource-guide .trials-grid .goods strong{font-size:15px}
+}
+@media(max-width:359px){
+  .resource-guide .trials-grid{--pad:10px;--icon:46px}
+  .resource-guide .trials-grid li{gap:9px}
+}

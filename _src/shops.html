@@ -1,0 +1,238 @@
+<section id="shops" class="view guide resource-guide" data-group="guides" data-page="shops" aria-labelledby="title-shops">
+ <div class="cover">
+   <img class="goods-art" alt="" loading="lazy" src="images/kingdom/city.webp">
+   <span class="kicker"><span data-frequency="weekly">{{text:shop_weekly}}</span><span data-frequency="monthly" hidden>{{text:shop_monthly_tag}}</span></span>
+   <h1 id="title-shops">{{text:tile_shops}}</h1>
+   <p>{{text:shop_intro}}</p>
+ </div>
+ <div class="stores" role="group" aria-label="{{text:shop_pick}}">
+  <a href="#shops" data-pick="alliance" aria-current="true"><svg aria-hidden="true"><use href="#banner"/></svg><span>{{text:alliance}}</span></a>
+  <a href="#shops-vip" data-pick="vip"><svg aria-hidden="true"><use href="#crown"/></svg><span>VIP</span></a>
+  <a href="#shops-trials" data-pick="trials"><svg aria-hidden="true"><use href="#swords"/></svg><span>{{text:shop_trials}}</span></a>
+  <a href="#shops-honor" data-pick="honor"><svg aria-hidden="true"><use href="#honor"/></svg><span>{{text:shop_honor}}</span></a>
+ </div>
+ <article data-store="alliance" aria-labelledby="name-alliance">
+   <div class="section-head alliance-title">
+    <h2 id="name-alliance">{{text:shop_alliance_name}}</h2>
+    <span class="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v6h-6M3 19v-6h6M4 8a9 9 0 0 1 17 3M20 16a9 9 0 0 1-17-3"/></svg>{{text:shop_mondays}}</span>
+   </div>
+   <p class="alliance-intro">{{text:shop_alliance_intro}}</p>
+   <div class="alliance-grid">
+    <section class="card purchases" aria-labelledby="rank-head">
+     <h3 id="rank-head" class="goods-head">{{text:shop_order}}</h3>
+     <ol class="goods primary-goods">
+       <li><span aria-hidden="true" class="loot loot-1"></span><div class="item-info"><strong>{{text:shop_drone_chests}}</strong></div></li>
+       <li><span aria-hidden="true" class="loot loot-2"></span><div class="item-info"><strong>{{text:shop_gears}}</strong></div></li>
+       <li><span aria-hidden="true" class="loot loot-3"></span><div class="item-info"><strong>{{text:shop_construction}}</strong><span class="durations"><span>{{text:shop_eight_hours}}</span><span>{{text:shop_hour}}</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-4"></span><div class="item-info"><strong>{{text:shop_research}}</strong><span class="durations"><span>{{text:shop_eight_hours}}</span><span>{{text:shop_hour}}</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-5"></span><div class="item-info"><strong>{{text:shop_survivor_coins}}</strong></div></li>
+       <li><span aria-hidden="true" class="loot loot-6"></span><div class="item-info"><strong>{{text:shop_plane}}</strong><span class="durations"><span>{{text:shop_three}}</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-7"></span><div class="item-info"><strong>{{text:shop_hero_shards}}</strong></div></li>
+       <li><span aria-hidden="true" class="loot loot-8"></span><div class="item-info"><strong>{{text:shop_training}}</strong><span class="durations"><span>{{text:shop_eight_hours}}</span><span>{{text:shop_hour}}</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-9"></span><div class="item-info"><strong>{{text:shop_universal}}</strong><span class="durations"><span>{{text:shop_five_min}}</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-10"></span><div class="item-info"><strong>{{text:shop_shields}}</strong><small>{{text:shop_shields_note}}</small></div></li>
+     </ol>
+    </section>
+    <div class="shop-aside">
+     <section class="card extras" aria-labelledby="extra-head">
+      <h3 id="extra-head" class="goods-head">{{text:shop_optional}}</h3>
+      <ul class="goods optional-goods">
+       <li><span aria-hidden="true" class="loot loot-11"></span><div class="item-info"><strong>{{text:shop_drone_xp}}</strong></div></li>
+       <li><span aria-hidden="true" class="loot loot-12"></span><div class="item-info"><strong>{{text:shop_healing}}</strong><span class="durations"><span>{{text:shop_eight_hours}}</span><span>{{text:shop_hour}}</span></span></div></li>
+       <li><span aria-hidden="true" class="loot loot-13"></span><div class="item-info"><strong>{{text:shop_teleports}}</strong><small>{{text:shop_teleport_types}}</small></div></li>
+       <li><span aria-hidden="true" class="loot loot-14"></span><div class="item-info"><strong>{{text:shop_recruit}}</strong></div></li>
+      </ul>
+     </section>
+     <section class="card rates" aria-labelledby="prices-head">
+      <h3 id="prices-head" class="goods-head"><span aria-hidden="true" class="loot loot-15"></span>{{text:shop_coin_prices}}</h3>
+      <div class="rate-lists">
+       <div class="rate-group">
+        <h4>{{text:shop_speedups}}</h4>
+        <dl>
+         <div><dt>{{text:shop_eight_plain}}</dt><dd>6&thinsp;000</dd></div>
+         <div><dt>{{text:shop_hour_plain}}</dt><dd>900</dd></div>
+         <div><dt>{{text:shop_five_plain}}</dt><dd>75</dd></div>
+        </dl>
+       </div>
+       <div class="rate-group">
+        <h4>{{text:shop_shields}}</h4>
+        <dl>
+         <div><dt>{{text:shop_shield_day}}</dt><dd>20&thinsp;000</dd></div>
+         <div><dt>{{text:shop_shield_half}}</dt><dd>10&thinsp;000</dd></div>
+         <div><dt>{{text:shop_eight_plain}}</dt><dd>7&thinsp;500</dd></div>
+        </dl>
+       </div>
+      </div>
+      <div class="rate-notes">
+       <p>{{text:shop_saving}} <b>1&thinsp;200</b>.</p>
+       <p>{{text:shop_shield_pair}} <b>75&thinsp;000</b>.</p>
+      </div>
+     </section>
+    </div>
+   </div>
+  </article>
+  <article id="shops-vip" data-store="vip" aria-labelledby="name-vip" hidden>
+   <div class="section-head alliance-title">
+    <h2 id="name-vip">{{text:shop_vip_name}}</h2>
+    <span class="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v6h-6M3 19v-6h6M4 8a9 9 0 0 1 17 3M20 16a9 9 0 0 1-17-3"/></svg>{{text:shop_mondays}}</span>
+   </div>
+   <p class="alliance-intro">{{text:shop_vip_intro}}</p>
+   <section class="vip-status" aria-labelledby="vip-status-title">
+    <div class="vip-intro">
+     <span aria-hidden="true" class="loot vip-pass"></span>
+     <div>
+      <h3 id="vip-status-title">{{text:shop_maintain}}</h3>
+      <p>{{text:shop_bonuses}}</p>
+     </div>
+    </div>
+    <div class="vip-plan">
+     <h4>{{text:shop_pass}} <span>2&thinsp;290&nbsp;₽</span></h4>
+     <p>{{text:shop_benefits}}</p>
+    </div>
+    <div class="vip-plan">
+     <h4>{{text:shop_no_pass}} <span><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>10&thinsp;000</span></h4>
+     <p>{{text:shop_renew}}</p>
+     <a class="more-spend" href="#diamonds">{{text:shop_spend}} <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+   </section>
+   <div class="vip-grid">
+    <section class="card" aria-labelledby="vip-priorities">
+     <h3 id="vip-priorities" class="goods-head">{{text:shop_essential}} <small>{{text:shop_unit}}</small></h3>
+     <ol class="goods primary-goods vip-list">
+       <li>
+        <span aria-hidden="true" class="loot vip-energy"></span>
+        <div class="item-info"><strong>{{text:shop_energy}}</strong><small>{{text:shop_energy_price}}</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>12<span class="vip-sr"> {{text:shop_each}}</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-9"></span>
+        <div class="item-info"><strong>{{text:shop_speed_8}}</strong><small>{{text:shop_hour_60}}</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>480<span class="vip-sr"> {{text:shop_each}}</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-9"></span>
+        <div class="item-info"><strong>{{text:shop_speed_3}}</strong><small>{{text:shop_hour_64}}</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>192<span class="vip-sr"> {{text:shop_each_alt}}</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-9"></span>
+        <div class="item-info"><strong>{{text:shop_speed_60}}</strong><small>{{text:shop_hour_72}}</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>72<span class="vip-sr"> {{text:shop_each_alt}}</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-7"></span>
+        <div class="item-info"><strong>{{text:shop_hero_shards}}</strong><small>{{text:shop_shard_price}}</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>300<span class="vip-sr"> {{text:shop_each}}</span></span>
+       </li>
+     </ol>
+    </section>
+    <section class="card extras" aria-labelledby="vip-extras">
+     <h3 id="vip-extras" class="goods-head">{{text:shop_extra}} <small>{{text:shop_unit}}</small></h3>
+     <ol start="6" class="goods primary-goods vip-list">
+       <li>
+        <span aria-hidden="true" class="loot loot-9"></span>
+        <div class="item-info"><strong>{{text:shop_speed_5}}</strong><small>{{text:shop_hour_96}}</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>8<span class="vip-sr"> {{text:shop_each}}</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-1"></span>
+        <div class="item-info"><strong>{{text:shop_drone_chests}}</strong></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>800<span class="vip-sr"> {{text:shop_each}}</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot vip-decor"></span>
+        <div class="item-info"><strong>{{text:shop_decor}}</strong><small>{{text:shop_decor_price}}</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>100<span class="vip-sr"> {{text:shop_each}}</span></span>
+       </li>
+       <li>
+        <span aria-hidden="true" class="loot loot-16"></span>
+        <div class="item-info"><strong>{{text:shop_purple_teleports}}</strong><small>{{text:shop_teleport_price}}</small></div>
+        <span class="vip-price"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg>600<span class="vip-sr"> {{text:shop_each}}</span></span>
+       </li>
+     </ol>
+    </section>
+   </div>
+   <section class="vip-budget" aria-labelledby="vip-budget-title">
+    <span aria-hidden="true" class="loot vip-diamonds"></span>
+    <div class="vip-rule">
+     <h3 id="vip-budget-title">{{text:shop_surplus}}</h3>
+     <p>{{text:shop_reserve_min}} <b>5&thinsp;000</b> {{text:shop_reserve_best}} <b>8&thinsp;000–10&thinsp;000</b>.</p>
+    </div>
+    <div class="vip-sum">
+     <label for="vip-wallet">{{text:shop_net}}
+      <input type="text" inputmode="numeric" id="vip-wallet" aria-label="{{text:shop_net_label}}" placeholder="0" maxlength="11" autocomplete="off">
+     </label>
+     <span aria-hidden="true">−</span>
+     <label for="vip-hold">{{text:shop_reserve}}
+      <select id="vip-hold" aria-label="{{text:shop_hold}}">
+       <option value="5000">5&thinsp;000</option>
+       <option value="8000">8&thinsp;000</option>
+       <option value="10000" selected>10&thinsp;000</option>
+      </select>
+     </label>
+     <span aria-hidden="true">=</span>
+     <div class="vip-limit">{{text:shop_available}}
+      <output for="vip-wallet vip-hold" aria-label="{{text:shop_spendable}}" aria-live="polite"><svg class="gem" aria-hidden="true"><use href="#gem"/></svg><span id="vip-spend">—</span></output>
+     </div>
+    </div>
+   </section>
+  </article>
+  <article id="shops-trials" data-store="trials" aria-labelledby="name-trials" hidden>
+   <div class="section-head alliance-title">
+    <h2 id="name-trials">{{text:shop_trials_name}}</h2>
+    <span class="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v6h-6M3 19v-6h6M4 8a9 9 0 0 1 17 3M20 16a9 9 0 0 1-17-3"/></svg>{{text:shop_mondays}}</span>
+   </div>
+   <p class="alliance-intro">{{text:shop_trials_intro}}</p>
+   <div class="trials-grid">
+    <section class="card trials-first" aria-labelledby="trials-first-title">
+     <h3 id="trials-first-title"><svg aria-hidden="true"><use href="#check"/></svg>{{text:shop_first}}</h3>
+     <ul class="goods">
+      <li><span class="loot trials-crate" aria-hidden="true"></span><strong>{{text:shop_resources}}</strong></li>
+      <li><span class="loot trials-speed" aria-hidden="true"></span><strong>{{text:shop_speedups}}</strong></li>
+     </ul>
+    </section>
+    <section class="card trials-skip" aria-labelledby="trials-skip-title">
+     <h3 id="trials-skip-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>{{text:shop_skip}}</h3>
+     <ul class="goods">
+      <li><span class="loot trials-chip" aria-hidden="true"></span><strong>{{text:shop_chips}}</strong></li>
+      <li><span class="loot trials-materials" aria-hidden="true"></span><strong>{{text:shop_materials}}</strong></li>
+     </ul>
+    </section>
+   </div>
+  </article>
+  <article id="shops-honor" data-store="honor" aria-labelledby="name-honor" hidden>
+   <div class="section-head alliance-title">
+    <h2 id="name-honor">{{text:shop_honor_name}}</h2>
+    <span class="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v6h-6M3 19v-6h6M4 8a9 9 0 0 1 17 3M20 16a9 9 0 0 1-17-3"/></svg>{{text:shop_monthly}}</span>
+   </div>
+   <p class="alliance-intro">{{text:shop_honor_intro}}</p>
+   <div class="honor-grid">
+    <section class="card honor-main" aria-labelledby="honor-plans">
+     <div class="honor-item">
+      <span class="honor-art honor-drawing" aria-hidden="true"></span>
+      <div>
+       <span class="honor-priority">{{text:shop_priority}}</span>
+       <h3 id="honor-plans">{{text:shop_blueprints}}</h3>
+       <div class="honor-price"><span class="honor-cost"><span class="honor-art honor-medal" aria-hidden="true"></span>10&thinsp;000</span> {{text:shop_per_piece}}</div>
+      </div>
+     </div>
+     <p>{{text:shop_restock}} <strong>{{text:shop_all_plans}}</strong>{{text:shop_more}}</p>
+     <div class="honor-total"><span>{{text:shop_plans_total}}</span><span class="honor-cost"><span class="honor-art honor-medal" aria-hidden="true"></span>500&thinsp;000</span></div>
+    </section>
+    <section class="card honor-extra" aria-labelledby="honor-drone">
+     <div class="honor-item">
+      <span class="honor-art honor-case" aria-hidden="true"></span>
+      <div>
+       <span class="honor-priority">{{text:shop_only_spare}}</span>
+       <h3 id="honor-drone">{{text:shop_gold_chest}}</h3>
+       <div class="honor-price"><span class="honor-cost"><span class="honor-art honor-medal" aria-hidden="true"></span>50&thinsp;000</span> {{text:shop_per_piece}}</div>
+      </div>
+     </div>
+     <p>{{text:shop_after}} <strong>{{text:shop_limit}}</strong>.</p>
+     <div class="honor-total"><span>{{text:shop_combined}}</span><span class="honor-cost"><span class="honor-art honor-medal" aria-hidden="true"></span>550&thinsp;000</span></div>
+    </section>
+   </div>
+  </article>
+ <a class="jump" href="#daily">{{text:tile_day}} <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <a class="back-to-top" href="#taktika">{{icon:forward}}{{text:all_guides}}</a>
+</section>

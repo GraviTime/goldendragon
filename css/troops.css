@@ -1,0 +1,295 @@
+/* Shared guide header and typography, followed by soldier-specific content. */
+:is(#soldaty,#vedomye) {
+  scroll-margin-top:80px;
+  --parchment:#f8edda;--honey:#efc482;--brass:#56402c;
+  --pad:clamp(18px,2.1vw,28px);--step-gap:clamp(12px,2vw,26px);
+  font:500 15px/1.55 var(--sans);color:#d5cfc9;
+}
+:is(#soldaty,#vedomye) p,:is(#soldaty,#vedomye) h4,:is(#soldaty,#vedomye) ol,:is(#soldaty,#vedomye) li{margin:0}
+:is(#soldaty,#vedomye) p{text-wrap:pretty}
+:is(#soldaty,#vedomye) ol{padding:0;list-style:none}
+:is(#soldaty,#vedomye) button,:is(#soldaty,#vedomye) a,:is(#soldaty,#vedomye) summary{touch-action:manipulation}
+:is(#soldaty,#vedomye) h4{color:var(--parchment);font:800 18px/1.33 var(--sans);letter-spacing:-.02em}
+:is(#soldaty,#vedomye) .chapter-head{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  min-height:234px;padding:32px 4%;margin:0;border-radius:6px;border-color:#715335;
+  box-shadow:0 10px 32px #0003
+}
+:is(#soldaty,#vedomye) .chapter-head .art{background-position:50% 13%;left:33%}
+:is(#soldaty,#vedomye) .chapter-head::before{
+  background:linear-gradient(90deg,#100f13 0%,#100f13 33%,#100f13b8 49%,transparent 78%),
+    linear-gradient(0deg,#09090d85,transparent 58%)
+}
+:is(#soldaty,#vedomye) .chapter-head::after{content:"";position:absolute;inset:5px;border:1px solid #f3bd602b;border-radius:3px;pointer-events:none}
+.army-tag{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.17em;font-size:11px;line-height:1.5;color:var(--honey);text-transform:uppercase}
+.army-tag::before{content:"";width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--honey);background:#d09841;box-shadow:0 0 16px #d9943e,inset 0 0 0 2px #1d1716;margin-left:1px}
+:is(#soldaty,#vedomye) .chapter-head h2{color:#ffebc8;font:600 clamp(54px,5.5vw,74px)/1 var(--display);margin:10px 0 14px;letter-spacing:-.025em}
+:is(#soldaty,#vedomye) .chapter-head p{max-width:min(50%,465px);font-size:17px;color:#f2e7d8}
+@media(min-width:721px){
+  :is(#soldaty,#vedomye) .topic-links{margin:0;gap:0 22px;padding:8px 0;border-bottom:1px solid #3a3026;font-size:14px}
+  :is(#soldaty,#vedomye) .topic-links a{background:none;border:none;color:#e2bd86;padding:9px 4px 9px 0;display:flex;align-items:center;gap:8px}
+  :is(#soldaty,#vedomye) .topic-links a::after{content:"";height:5px;width:5px;transform:rotate(45deg) translateY(-2px);border-right:1px solid currentColor;border-bottom:1px solid currentColor}
+  :is(#soldaty,#vedomye) .topic-links a:hover{color:#ffe3ad}
+}
+:is(#soldaty,#vedomye) :is(.soldier-section-title,.wing-title),.army-heading{
+  display:flex;align-items:center;gap:18px;background:none;border:0;padding:0;margin:30px 0 16px;
+  font:600 38px/1.04 var(--display);color:var(--parchment);text-wrap:balance;
+}
+:is(#soldaty,#vedomye) :is(.soldier-section-title,.wing-title)::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#9e7544,transparent)}
+#soldaty .army-heading .soldier-section-title{flex:auto;margin:0}
+.army-heading{margin-top:23px;justify-content:space-between}
+.army-goals{
+  display:flex;align-items:center;gap:4px;flex:none;font:750 15px/1.3 var(--sans);color:#d2c5b7
+}
+.army-goals span{margin-right:10px;font-size:14px;font-weight:600}
+.army-goals button{
+  min-height:42px;padding:8px 18px;background:linear-gradient(150deg,#222228,#111116);border:1px solid #44382f;
+  border-radius:4px;font-weight:800;position:relative
+}
+.army-goals button:hover{border-color:#a47a4a;color:#ffe2ac}
+.army-goals [aria-pressed=true]{
+  color:#ffdda5;border-color:#c79250;
+  background:radial-gradient(ellipse at 50% 112%,#a15f2259,transparent 68%),linear-gradient(170deg,#34271c,#181519);
+  box-shadow:inset 0 0 0 2px #151110,inset 0 0 0 3px #af7d4e50
+}
+.army-goals [aria-pressed=true]::after{
+  content:"";position:absolute;width:7px;height:7px;bottom:-5px;left:calc(50% - 4px);transform:rotate(45deg);
+  background:#fbcb7c;border:1px solid #ffe2a1;box-shadow:inset 0 0 0 2px #613e22,0 0 10px #f1954677
+}
+.army-panel{
+  border:1px solid #443729;border-radius:6px;background:linear-gradient(110deg,#211d1a66,transparent 48%),#131419;overflow:hidden
+}
+.army-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.plan-panel{background:linear-gradient(120deg,#231f25 0%,#14151a 39%,#1c1918);border-color:#5d4733}
+.army-phases,#soldaty .army-route{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--step-gap);
+  padding-inline:var(--pad);text-align:center
+}
+.army-phases{padding-top:19px;align-items:center;font-weight:700;color:#dcd1f7}
+.army-phases>div{display:flex;align-items:center;justify-content:center;gap:7px 12px;flex-wrap:wrap;line-height:1.3}
+.army-phases>div+div{grid-column:2/-1;color:#ffda97;flex-wrap:nowrap}
+.army-phases>div+div::before,.army-phases>div+div::after{
+  content:"";height:1px;flex:1;background:linear-gradient(90deg,#60472e,#e7aa67)
+}
+.army-phases>div+div::after{transform:rotate(180deg)}
+.army-phases b{font-weight:800}
+.army-phases span{font-size:13px;font-weight:600;color:#c4bbae;white-space:nowrap}
+#soldaty .army-route{padding-block:17px 19px;}
+.army-route li{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.army-route li+li::before{
+  content:"";position:absolute;top:39%;left:calc(var(--step-gap) / -2);height:20px;width:22px;transform:translate(-50%,-50%);
+  clip-path:polygon(0 0,26% 0,66% 50%,26% 100%,0 100%,40% 50%,0 0,40% 0,63% 0,100% 50%,63% 100%,40% 100%,78% 50%,40% 0);
+  background:linear-gradient(#ffde9e,#cc8a44);filter:drop-shadow(0 2px 3px #0007)
+}
+/* The same in-game rank strips supply the five steps and the full reference. */
+.unit-art{
+  --edge:#d1a360;--tint:#543820;
+  width:min(78%,122px);aspect-ratio:1.18;position:relative;display:block;
+  background:linear-gradient(140deg,#fff0b988,var(--edge) 45%,#503922 84%,var(--edge));
+  clip-path:polygon(9% 0,91% 0,100% 10%,100% 100%,0 100%,0 10%)
+}
+.unit-art::before{
+  content:"";position:absolute;inset:2px;clip-path:inherit;
+  background:linear-gradient(to top,#0c0b10 0%,#100f1444 18%,transparent 44%),
+    var(--faces) var(--left) var(--top) / var(--zoom) auto no-repeat,var(--tint)
+}
+.unit-p1,.unit-p2,.unit-p3,.unit-p4{--faces:url(../images/troops/p1-p4.webp);--zoom:571.43%;--top:27.7%}
+.unit-p1{--left:5.91%;--edge:#aaa}
+.unit-p2{--left:35.61%;--edge:#68bd8e}
+.unit-p3{--left:65.3%;--edge:#6ba7f4}
+.unit-p4{--left:95%;--edge:#6ba7f4}
+.unit-p5,.unit-p6,.unit-p7{--faces:url(../images/troops/p5-p7.webp);--zoom:410.26%;--top:19.3%}
+.unit-p5{--left:5.78%;--edge:#bc8ce8}
+.unit-p6{--left:52%;--zoom:452%;--top:24%;--edge:#bc8ce8}
+.unit-p7{--left:92.48%}
+.unit-p8,.unit-p9,.unit-p10{--faces:url(../images/troops/p8-p10.webp);--zoom:410.26%;--top:25.9%}
+.unit-p8{--left:5.54%}
+.unit-p9{--left:49.67%}
+.unit-p10{--left:93.8%}
+.army-route b,.rank-atlas b{
+  position:relative;min-width:60px;margin-top:-13px;padding:4px 11px;
+  font:800 18px/1.2 var(--sans);color:#fff0cf;letter-spacing:-.035em;
+  background:linear-gradient(110deg,#3c3026,#261d18);border-block:1px solid #956842;
+  clip-path:polygon(0 0,100% 0,90% 50%,100% 100%,0 100%,10% 50%)
+}
+.army-route .starter b{background:linear-gradient(135deg,#413354,#292231);color:#ecd3ff;border-color:#9d75bd}
+.army-route .finish{background:radial-gradient(ellipse 64% 76% at 50% 41%,#bd701a66,transparent 79%)}
+.army-route .finish b{background:linear-gradient(135deg,#e8aa4c,#ffe9ae,#de993d);color:#41220e;border-color:#ffe197}
+.unit-lvl{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;margin-top:9px;color:#f0e1ce;white-space:nowrap}
+.unit-lvl .icon{color:#d4a361;width:17px}
+.starter .unit-lvl{color:#c9b9d5;font-weight:600;font-size:14px}
+.army-summary,.army-alternate{padding:15px var(--pad);border-top:1px solid #423729}
+.army-summary{
+  display:flex;align-items:center;gap:12px;background:linear-gradient(100deg,#30251c,#1e1a18);color:#f6e0bd
+}
+.army-summary .icon{font-size:18px;color:var(--gold)}
+.army-alternate{padding-block:0;background:#121318}
+.army-alternate summary{display:flex;align-items:center;justify-content:space-between;gap:13px;list-style:none;font-weight:700;color:#e4d8c7;cursor:pointer;padding-block:14px}
+.army-alternate summary::-webkit-details-marker{display:none}
+.army-alternate summary:hover{color:var(--gold-hot)}
+.army-alternate[open] .icon{transform:rotate(180deg)}
+.short-plan{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0 21px;text-align:center}
+.short-plan span{border:1px solid #483831;border-radius:3px;padding:9px 0;color:var(--gold-hot);font-weight:750;background:#211d19}
+/* In-game controls */
+.army-how{display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
+#soldaty .army-steps{counter-reset:army-step;padding:0 var(--pad)}
+.army-steps li{display:flex;align-items:center;counter-increment:army-step;gap:14px;padding:20px 0}
+.army-steps li+li{border-top:1px solid #39332e}
+.army-steps li::before{
+  content:counter(army-step);flex:none;align-self:flex-start;display:grid;place-items:center;width:34px;height:38px;padding-bottom:5px;box-sizing:border-box;
+  font:750 17px/1 var(--sans);clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%);
+  background:linear-gradient(145deg,#604331,#362418 64%,#8d5d31);border-top:2px solid #d5a861;color:#ffdc97
+}
+.army-steps li:first-child::before{color:#351e0b;background:linear-gradient(120deg,#e1a34f,#ffe4a3 40%,#db9937 80%,#ffc677);border-color:#ffe8b7}
+#soldaty .army-steps h4{margin-bottom:5px}
+.army-shot{position:relative;display:block;isolation:isolate;overflow:hidden;border-radius:4px;border:1px solid #795939;flex:none}
+.army-shot img{display:block;width:100%;height:100%;object-fit:cover}
+.camp-photo{width:23%;aspect-ratio:1.35}
+.train-photo{width:min(calc(100% - var(--pad)),365px);margin:20px var(--pad) 20px auto;aspect-ratio: .89}
+.train-photo img{object-position:center 49%}
+.zoom-mark{position:absolute;right:5px;top:5px;padding:6px;display:flex;border-radius:3px;color:#ffe3aa;background:#09090cd9;border:1px solid #dca85e85;font-size:14px}
+.army-shot:hover .zoom-mark{background:#442915}
+.army-shot,.rank-atlas button{cursor:zoom-in}
+.army-viewer{
+  max-height:95dvh;max-width:94vw;width:fit-content;border-radius:6px;border:1px solid #8d6b45;background:#141519;padding:0;
+  color:var(--parchment);box-shadow:0 18px 80px #000a
+}
+.army-viewer::backdrop{background:#06070bea;backdrop-filter:blur(5px)}
+.army-viewer img{display:block;max-height:calc(95dvh - 62px);object-fit:contain;width:auto;max-width:min(94vw - 2px,1200px);margin:auto}
+.army-viewer-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 15px;font:650 14px/1.3 var(--sans)}
+.army-viewer-row button{flex:none}
+/* Conditional example from the original guide. */
+.army-score{display:grid;grid-template-columns:37% 1fr;gap:4%;align-items:center;padding:24px var(--pad);background:linear-gradient(105deg,#302219,#151417 70%)}
+#soldaty .army-score h4{font:700 clamp(24px,2.25vw,32px)/1.05 var(--display);color:#ffdc99;margin-bottom:10px}
+.point-chart{display:grid;gap:13px}
+.point-chart>div{display:grid;grid-template-columns:94px 1fr 100px;align-items:center;gap:10px;font-size:14px;font-weight:650}
+.track{display:flex;align-items:center;background:#08080c99;border:1px solid #352e28;border-radius:3px;overflow:hidden;line-height:32px;text-align:center}
+.track b{font-weight:800}
+.direct-points b{width:29.411765%;color:#f6f5ff;background:linear-gradient(#5b6271,#3c404b)}
+.staged-points b{flex:70;color:#34210c;background:linear-gradient(145deg,#ffdda2,#ce8734)}
+.staged-points b:nth-child(2){flex:80}
+.staged-points b:nth-child(3){flex:90}
+.staged-points b:nth-child(4){flex:100}
+.staged-points b+b{border-left:1px solid #694516}
+.point-chart strong{text-align:right;font-size:16px;color:#f6f2e9;white-space:nowrap}
+.staged-points strong{color:var(--gold-hot)}
+/* Reference by barracks level */
+.army-ranks{padding:22px var(--pad);background:#14151a}
+.rank-key{display:flex;align-items:center;gap:8px;color:var(--honey);font-size:14px;font-weight:750;margin:17px 0 13px}
+.rank-atlas{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
+.rank-atlas button{display:flex;flex-direction:column;align-items:center;color:#fcf0dd;font-weight:750;font-size:16px}
+.rank-atlas .unit-art{width:100%;max-width:85px}
+.rank-atlas b{font-size:15px;min-width:52px;padding:3px 8px;margin:-11px 0 6px}
+.rank-atlas button:hover b{color:#ffe6a3;background:#4b331d}
+.army-bottom{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+#soldaty .army-bottom a{display:inline-flex;gap:8px;align-items:center;font:700 15px/1.35 var(--sans);margin:0;padding:9px 0}
+@media(max-width:1060px){
+  .army-phases>div:first-child{flex-direction:column;gap:2px}
+  .army-how{grid-template-columns:1.2fr 1fr}
+  .army-steps li{gap:11px;padding:16px 0}
+  .army-score{grid-template-columns:36% 1fr;gap:3%}
+  .point-chart>div{grid-template-columns:auto 1fr;gap:5px 12px}
+  .point-chart .track{grid-column:1/-1;grid-row:2;line-height:28px}
+  .rank-atlas{gap:8px}
+  :is(#soldaty,#vedomye) .chapter-head p{font-size:16px;max-width:53%}
+}
+@media(max-width:900px){
+  .army-how{grid-template-columns:1.13fr 1fr}
+  .army-steps li{font-size:14px}
+  .army-steps li::before{width:28px;height:33px;font-size:15px}
+  :is(#soldaty,#vedomye) h4{font-size:16px}
+  .army-steps li:first-child{display:grid;grid-template-columns:auto 1fr 88px;gap:4px 11px}
+  .army-steps li:first-child>div{display:contents}
+  .army-steps li:first-child h4{grid-column:2;margin:0}
+  .army-steps li:first-child p{grid-column:2/-1;margin-top:5px}
+  .camp-photo{grid-area:1/3;width:100%}
+  .rank-atlas{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 8px}
+  .army-phases>div+div{flex-wrap:wrap}
+}
+@media(max-width:720px){
+  :is(#soldaty,#vedomye){--pad:16px;--step-gap:3.5vw;font-size:14px}
+  :is(#soldaty,#vedomye) .chapter-head{min-height:225px;padding:90px 19px 19px;justify-content:flex-end;margin-bottom:12px}
+  :is(#soldaty,#vedomye) .chapter-head .art{left:0;background-position:center top}
+  :is(#soldaty,#vedomye) .chapter-head::before{background:linear-gradient(0deg,#0c0c11 0%,#0c0c11eb 23%,#0c0c1170 58%,transparent 96%),linear-gradient(90deg,#0c0c1185,transparent 70%)}
+  :is(#soldaty,#vedomye) .chapter-head h2{font-size:clamp(43px,9vw,55px);margin:7px 0 8px}
+  :is(#soldaty,#vedomye) .chapter-head p{max-width:min(430px,100%);font-size:14px}
+  .army-tag{font-size:10px;letter-spacing:.12em;text-shadow:0 1px 4px #000}
+  :is(#soldaty,#vedomye) .topics-toggle{min-height:44px;font-size:13px;gap:9px;padding:10px 14px}
+  :is(#soldaty,#vedomye) .topic-links{margin-bottom:0}
+  :is(#soldaty,#vedomye) :is(.soldier-section-title,.wing-title),.army-heading{font-size:clamp(27px,7.35vw,32px);gap:10px;margin:24px 0 13px}
+  .army-heading{flex-wrap:wrap;margin-top:20px}
+  #soldaty .army-heading .soldier-section-title{white-space:nowrap}
+  .army-goals button{padding:7px 15px;font-size:14px;min-height:42px}
+  .army-phases,#soldaty .army-route{padding-inline:12px}
+  .army-phases{padding-top:14px;font-size:13px}
+  .army-phases>div{gap:4px 8px}
+  .army-phases span{font-size:12px}
+  .army-phases>div+div{flex-wrap:nowrap}
+  .army-phases>div+div::before,.army-phases>div+div::after{min-width:0}
+  #soldaty .army-route{padding-block:13px 14px}
+  .army-route li+li::before{width:clamp(10px,2.7vw,15px);height:clamp(10px,2.7vw,15px);top:34%}
+  .army-route .unit-art{width:100%}
+  .army-route b,.rank-atlas b{min-width:clamp(40px,11.3vw,54px);font-size:14px;padding:2px 7px;margin-top:-7px}
+  .unit-lvl,.starter .unit-lvl{font-size:13px;gap:3px;margin-top:6px}
+  .unit-lvl .icon{width:14px}
+  .army-summary{font-size:14px;gap:9px;align-items:flex-start;padding-block:12px}
+  .army-summary .icon{font-size:15px;margin-top:2px}
+  .army-alternate summary{padding-block:13px}
+  .short-plan{grid-template-columns:1fr 1fr;font-size:14px}
+  .army-how{display:block}
+  #soldaty .army-steps h4{font-size:16px}
+  .train-photo{margin:0 auto 16px;width:min(350px,100% - 2 * var(--pad))}
+  .army-score{grid-template-columns:1fr;gap:16px;padding-block:16px}
+  #soldaty .army-score h4{font-size:26px;margin-bottom:6px}
+  .point-chart>div{gap:4px}
+  .army-ranks{padding-block:15px}
+  .rank-atlas{gap:15px 9px}
+  .rank-atlas button{font-size:14px}
+  #soldaty .army-bottom a{font-size:14px}
+  .army-bottom{gap:10px;margin-top:13px}
+}
+@media(max-width:540px){
+  .army-goals{width:100%;gap:6px}
+  .army-goals button{flex:1}
+  .army-goals span{font-size:14px}
+  .army-phases>div+div{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 8px}
+  .army-phases>div+div b,.army-phases>div+div span{grid-column:2}
+  .army-phases>div+div::before,.army-phases>div+div::after{grid-row:1/3;grid-column:1}
+  .army-phases>div+div::after{grid-column:3}
+  .army-phases>div:first-child{white-space:nowrap;margin-inline:-6px;font-size:clamp(11px,3.2vw,13px)}
+  .unit-lvl,.starter .unit-lvl{font-size:12px}
+  .unit-lvl .icon{width:12px}
+}
+@media(max-width:385px){
+  :is(#soldaty,#vedomye){--pad:12px;--step-gap:3.2vw}
+  :is(#soldaty,#vedomye) .chapter-head{padding-inline:16px}
+  #soldaty .army-route,.army-phases{padding-inline:9px}
+  .army-phases span{font-size:11px}
+  .army-phases{font-size:12px}
+  .unit-lvl .icon{display:none}
+  .rank-atlas{column-gap:6px}
+  .rank-atlas button{font-size:13px}
+  #soldaty .army-steps li:first-child{grid-template-columns:auto 1fr 70px}
+  #soldaty .army-bottom a{font-size:13px;gap:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  :is(#soldaty,#vedomye) .chapter-head .art{animation:army-arrive 12s ease-out both}
+  .army-plan:not([hidden]) .army-route li{animation:army-reveal .25s both ease-out}
+  .army-route li:nth-child(2){animation-delay:35ms!important}
+  .army-route li:nth-child(3){animation-delay:70ms!important}
+  .army-route li:nth-child(4){animation-delay:105ms!important}
+  .army-route li:nth-child(5){animation-delay:140ms!important}
+  .army-shot img,.rank-atlas .unit-art{transition:transform .25s ease-out}
+  .army-shot:hover img{transform:scale(1.025)}
+  .rank-atlas button:hover .unit-art{transform:translateY(-3px)}
+  @keyframes army-arrive{from{transform:scale(1.035)}}
+  @keyframes army-reveal{from{transform:translateY(5px);opacity:0}}
+}
+@media(max-width:900px){
+  .camp-photo .zoom-mark{top:2px;right:2px;font-size:10px;padding:3px}
+  .army-steps li:first-child::before{align-self:center}
+}
+@media(max-width:540px){
+  #soldaty .army-heading .soldier-section-title{white-space:normal}
+  .army-phases>div+div b{text-align:center;text-wrap:balance}
+}

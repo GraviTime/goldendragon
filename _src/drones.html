@@ -1,0 +1,120 @@
+<section data-group="guides" class="view article guide wing-guide" id="vedomye">
+  <header class="chapter-head">
+   <span class="art"></span><span class="army-tag">{{text:wing_tag}}</span>
+   <h2>{{text:tile_fly}}</h2><p>{{text:wing_intro}}</p>
+  </header>
+  <button type="button" aria-expanded="false" class="topics-toggle">{{icon:book}}{{text:guide_topics}}{{icon:down}}</button>
+  <h3 class="wing-title" id="topic-wings-priority">{{text:wing_priority}}</h3>
+  <div class="wing-panel">
+   <div class="wing-formation">
+    <div aria-hidden="true" class="wing-chart"><div class="wing-orbit"><span class="wing-crest"></span></div></div>
+    <ul class="wing-list">
+     <li class="wing-slot wing-up">
+     <div aria-hidden="true" class="wing-craft"><span class="wing-model"></span>
+      <span class="wing-plinth">{{icon:wing-plane}}</span>
+     </div>
+     <div class="wing-profile">
+      <span class="wing-glyph">{{icon:wing-plane}}</span>
+      <div class="wing-identity"><h4>{{text:wing_vanguard}}</h4><span>{{text:wing_up}}</span></div>
+      <b class="wing-rank">{{text:wing_first}}</b>
+      <p>{{text:wing_vanguard_fx}}</p>
+     </div>
+    </li><li class="wing-slot wing-right">
+     <div aria-hidden="true" class="wing-craft"><span class="wing-model"></span>
+      <span class="wing-plinth">{{icon:wing-armor}}</span>
+     </div>
+     <div class="wing-profile">
+      <span class="wing-glyph">{{icon:wing-armor}}</span>
+      <div class="wing-identity"><h4>{{text:wing_bastion}}</h4><span>{{text:wing_right}}</span></div>
+      <b class="wing-rank">{{text:wing_second}}</b>
+      <p>{{text:wing_bastion_fx}}</p>
+     </div>
+    </li><li class="wing-slot wing-down">
+     <div aria-hidden="true" class="wing-craft"><span class="wing-model"></span>
+      <span class="wing-plinth">{{icon:wing-bullet}}</span>
+     </div>
+     <div class="wing-profile">
+      <span class="wing-glyph">{{icon:wing-bullet}}</span>
+      <div class="wing-identity"><h4>{{text:wing_cataclysm}}</h4><span>{{text:wing_down}}</span></div>
+      <b class="wing-rank">{{text:wing_later}}</b>
+      <p>{{text:wing_cataclysm_fx}}</p>
+     </div>
+    </li><li class="wing-slot wing-left">
+     <div aria-hidden="true" class="wing-craft"><span class="wing-model"></span>
+      <span class="wing-plinth">{{icon:wing-bolt}}</span>
+     </div>
+     <div class="wing-profile">
+      <span class="wing-glyph">{{icon:wing-bolt}}</span>
+      <div class="wing-identity"><h4>{{text:wing_warcry}}</h4><span>{{text:wing_left}}</span></div>
+      <b class="wing-rank">{{text:wing_later}}</b>
+      <p>{{text:wing_warcry_fx}}</p>
+     </div>
+    </li>
+    </ul>
+   </div>
+   <div class="wing-path">
+     <span aria-hidden="true" class="wing-stars">★★</span>
+     <div><h4>{{text:wing_route}}</h4><p>{{text:wing_advice}}</p></div>
+   </div>
+  </div>
+  <h3 class="wing-title" id="topic-wings-copies">{{text:wing_copies}}</h3>
+  <div class="wing-panel wing-upgrades">
+   <div class="wing-steps">
+    <h4>{{text:wing_step}}</h4>
+    <ol><li data-cost="1"><span>1★</span><strong>1</strong></li><li data-cost="2"><span>2★</span><strong>2</strong></li><li data-cost="3"><span>3★</span><strong>3</strong></li><li data-cost="5"><span>4★</span><strong>5</strong></li><li data-cost="8"><span>5★</span><strong>8</strong></li></ol>
+    <p>{{text:wing_match}}</p>
+   </div>
+   <div class="wing-count">
+    <div class="wing-calc">
+     <label for="wing-start">{{text:wing_start}}<span><select id="wing-start"><option value="0" selected>0★</option><option value="1">1★</option><option value="2">2★</option><option value="3">3★</option><option value="4">4★</option></select>{{icon:down}}</span></label>{{icon:forward}}<label for="wing-end">{{text:army_target}}<span><select id="wing-end"><option value="1">1★</option><option value="2" selected>2★</option><option value="3">3★</option><option value="4">4★</option><option value="5">5★</option></select>{{icon:down}}</span></label>
+     <label for="wing-total">{{text:wing_result}}<output id="wing-total" for="wing-start wing-end" aria-live="polite">3</output></label>
+    </div>
+    <h4>{{text:wing_late_title}}</h4><p>{{text:wing_late}}</p>
+   </div>
+  </div>
+  <h3 class="wing-title" id="topic-wings-boxes">{{text:wing_boxes}}</h3>
+  <div class="wing-rarity">{{text:wing_rarity}}</div>
+  <div class="wing-chests"><div class="wing-box wing-choose">
+       <span role="img" aria-label="{{text:wing_choose_art}}" class="wing-treasure"></span>
+       <div><h4>{{text:wing_choose}}</h4><p>{{text:wing_choose_fx}}</p></div>
+      </div><div class="wing-box wing-gold">
+       <span role="img" aria-label="{{text:wing_gold_art}}" class="wing-treasure"></span>
+       <div><h4>{{text:wing_gold}}</h4><p>{{text:wing_gold_fx}}</p></div>
+      </div><div class="wing-box wing-purple">
+       <span role="img" aria-label="{{text:wing_purple_art}}" class="wing-treasure"></span>
+       <div><h4>{{text:wing_purple}}</h4><p>{{text:wing_purple_fx}}</p></div>
+      </div></div>
+  <h3 class="wing-title" id="topic-wings-deals">{{text:wing_deals}}</h3>
+  <div class="wing-panel wing-deals">
+   <ol><li class="wing-offer wing-supply-offer">
+      <div class="wing-emblem">
+        <span class="wing-flag" aria-hidden="true">1</span>
+        <span class="wing-item wing-supply-art" role="img" aria-label="{{text:wing_supply_art}}"></span>
+      </div>
+      <div class="wing-offer-name"><h4>{{text:wing_supply}}</h4><span class="wing-store-path">{{text:wing_supply_path}}</span></div>
+      <p>{{text:wing_packs}}</p><p>{{text:wing_exchange}}</p><div class="wing-tickets">
+    <div><strong>20 + 40 + 100 = 160</strong><span>{{text:wing_free}}</span></div>
+    {{icon:forward}}
+    <div><strong>160 + 212 = 372</strong><span>{{text:wing_tickets}}</span></div>
+    {{icon:forward}}
+    <div><strong>5</strong><span>{{text:wing_reward}}</span></div>
+   </div>
+     </li><li class="wing-offer wing-oasis-offer">
+      <div class="wing-emblem">
+        <span class="wing-flag" aria-hidden="true">2</span>
+        <span class="wing-item wing-choose-art" role="img" aria-label="{{text:wing_choose_art}}"></span>
+      </div>
+      <div class="wing-offer-name"><h4>{{text:wing_oasis}}</h4></div>
+      <p>{{text:wing_oasis_fx}}</p>
+     </li><li class="wing-offer wing-daily-offer">
+      <div class="wing-emblem">
+        <span class="wing-flag" aria-hidden="true">3</span>
+        <span class="wing-item wing-purple-art" role="img" aria-label="{{text:wing_purple_art}}"></span>
+      </div>
+      <div class="wing-offer-name"><h4>{{text:wing_daily}}</h4><span class="wing-store-path">{{text:wing_daily_path}}</span></div>
+      <p>{{text:wing_daily_fx}}</p>
+     </li></ol>
+   <p>{{text:wing_verify}}</p>
+  </div>
+  <a class="back-to-top" href="#taktika">{{icon:forward}}{{text:all_guides}}</a>
+</section>

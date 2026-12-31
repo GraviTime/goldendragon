@@ -25,6 +25,9 @@
 | Главная страница и список гайдов | `#home`, `#taktika` |
 | Герои и снаряжение | `#geroi`, `#snaryazhenie` |
 | Строительство и солдаты | `#stroitelstvo`, `#soldaty` |
+| Магазины альянса, VIP, испытания и чести | `#shops`, `#shops-vip`, `#shops-trials`, `#shops-honor` |
+| Ежедневная активность, ГКМ и алмазы | `#daily`, `#gkm`, `#diamonds` |
+| Ведомые | `#vedomye` |
 | Календарь поезда и списки пассажиров | `#raspisanie` или `#vip`, `#passengers` |
 | События | `#vs-week`, `#season-1`, `#season-1-daily` |
 | Альянс | `#alliance`, `#rukovodstvo`, `#ustav`, `#novosti` |
